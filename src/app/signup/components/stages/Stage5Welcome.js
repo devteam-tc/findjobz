@@ -1,4 +1,17 @@
+"use client";
+
+import { useRouter } from 'next/navigation';
+
 export default function Stage5Welcome({ formData }) {
+  const router = useRouter();
+
+  const handleGoToProfile = () => {
+    router.push('/candidate/profile');
+  };
+
+  const handleCompleteProfile = () => {
+    router.push('/candidate/profile');
+  };
   return (
     <div className="flex items-center justify-center min-h-screen p-4 sm:p-6 lg:p-8">
       <div className="w-full max-w-full lg:w-[38rem] bg-white rounded-2xl shadow-2xl p-6 sm:p-8">
@@ -72,6 +85,7 @@ export default function Stage5Welcome({ formData }) {
         <div className="flex flex-col gap-4">
           <button
             type="button"
+            onClick={handleGoToProfile}
             className="w-full bg-blue-500 text-white py-3 px-6 rounded-lg hover:bg-blue-600 transition-all duration-200 font-medium shadow-md hover:shadow-lg"
           >
             Go to Profile
@@ -79,6 +93,7 @@ export default function Stage5Welcome({ formData }) {
           
           <button
             type="button"
+            onClick={handleCompleteProfile}
             className="w-full border-2 border-blue-500 text-blue-500 py-3 px-6 rounded-lg hover:bg-blue-50 transition-all duration-200 font-medium"
           >
             Complete profile (recommended)

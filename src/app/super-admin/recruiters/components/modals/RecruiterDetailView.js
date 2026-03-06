@@ -9,6 +9,10 @@ export default function RecruiterDetailView({
   onDelete, 
   onSuspend 
 }) {
+  if (!recruiter) {
+    return null;
+  }
+
   return (
     <BaseModal onClose={onClose} wide>
       <div className="space-y-6">
@@ -23,40 +27,40 @@ export default function RecruiterDetailView({
           <div className="space-y-4">
             <div>
               <p className="text-sm text-gray-500">Full Name</p>
-              <p className="font-medium text-gray-900">{recruiter.name}</p>
+              <p className="font-medium text-gray-900">{recruiter.name || 'N/A'}</p>
             </div>
             <div>
               <p className="text-sm text-gray-500">Company</p>
-              <p className="font-medium text-gray-900">{recruiter.company}</p>
+              <p className="font-medium text-gray-900">{recruiter.company || 'N/A'}</p>
             </div>
             <div>
               <p className="text-sm text-gray-500">Email</p>
-              <p className="font-medium text-gray-900">{recruiter.email}</p>
+              <p className="font-medium text-gray-900">{recruiter.email || 'N/A'}</p>
             </div>
             <div>
               <p className="text-sm text-gray-500">Phone</p>
-              <p className="font-medium text-gray-900">{recruiter.phone}</p>
+              <p className="font-medium text-gray-900">{recruiter.phone || 'N/A'}</p>
             </div>
           </div>
           
           <div className="space-y-4">
             <div>
               <p className="text-sm text-gray-500">Subscription Plan</p>
-              <p className="font-medium text-gray-900">{recruiter.plan}</p>
+              <p className="font-medium text-gray-900">{recruiter.plan || 'N/A'}</p>
             </div>
             <div>
               <p className="text-sm text-gray-500">Status</p>
               <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(recruiter.status)}`}>
-                {recruiter.status}
+                {recruiter.status || 'N/A'}
               </span>
             </div>
             <div>
               <p className="text-sm text-gray-500">Last Login</p>
-              <p className="font-medium text-gray-900">{recruiter.lastLogin}</p>
+              <p className="font-medium text-gray-900">{recruiter.lastLogin || 'N/A'}</p>
             </div>
             <div>
               <p className="text-sm text-gray-500">Active Jobs</p>
-              <p className="font-medium text-gray-900">{recruiter.jobs}</p>
+              <p className="font-medium text-gray-900">{recruiter.jobs || 'N/A'}</p>
             </div>
           </div>
         </div>

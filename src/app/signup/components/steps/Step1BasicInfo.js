@@ -5,7 +5,8 @@ export default function Step1BasicInfo({
   handleChange, 
   showPassword, 
   setShowPassword, 
-  onNextStep 
+  onNextStep,
+  fieldErrors = {}
 }) {
   const PasswordToggleIcon = () => (
     <button
@@ -72,10 +73,15 @@ export default function Step1BasicInfo({
           name="fullName"
           value={formData.fullName}
           onChange={handleChange}
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all duration-200 placeholder:text-gray-500"
+          className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all duration-200 placeholder:text-gray-500 text-gray-500 ${
+            fieldErrors.fullName ? 'border-red-500' : 'border-gray-300'
+          }`}
           placeholder="Enter your Full name"
           required
         />
+        {fieldErrors.fullName && (
+          <span className="text-red-500 text-xs mt-1">{fieldErrors.fullName}</span>
+        )}
       </div>
 
       <div className="mb-6">
@@ -91,11 +97,16 @@ export default function Step1BasicInfo({
           name="email"
           value={formData.email}
           onChange={handleChange}
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all duration-200 placeholder:text-gray-500"
+          className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all duration-200 placeholder:text-gray-500 text-gray-500 ${
+            fieldErrors.email ? 'border-red-500' : 'border-gray-300'
+          }`}
           placeholder="Email Address"
           autoComplete="off"
           required
         />
+        {fieldErrors.email && (
+          <span className="text-red-500 text-xs mt-1">{fieldErrors.email}</span>
+        )}
       </div>
 
       <div className="mb-6">
@@ -112,13 +123,42 @@ export default function Step1BasicInfo({
             name="password"
             value={formData.password}
             onChange={handleChange}
-            className="w-full px-4 py-3 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all duration-200 placeholder:text-gray-500"
+            className={`w-full px-4 py-3 pr-10 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all duration-200 placeholder:text-gray-500 text-gray-500 ${
+              fieldErrors.password ? 'border-red-500' : 'border-gray-300'
+            }`}
             placeholder="Create a strong password"
             autoComplete="new-password"
             required
           />
           <PasswordToggleIcon />
         </div>
+        {fieldErrors.password && (
+          <span className="text-red-500 text-xs mt-1">{fieldErrors.password}</span>
+        )}
+        {formData.password && (
+          <div className="mt-2 text-xs">
+            <p className="text-gray-600 mb-1">Password requirements:</p>
+            <ul className="space-y-1">
+              <li className={formData.password.length >= 8 && formData.password.length <= 20 ? 'text-green-600' : 'text-red-600'}>
+                {formData.password.length >= 8 && formData.password.length <= 20 ? '✓' : '✗'} 8-20 characters
+                {formData.password.length < 8 && ` (${formData.password.length}/8)`}
+                {formData.password.length > 20 && ` (exceeds 20)`}
+              </li>
+              <li className={/[a-z]/.test(formData.password) ? 'text-green-600' : 'text-red-600'}>
+                {/[a-z]/.test(formData.password) ? '✓' : '✗'} One lowercase letter
+              </li>
+              <li className={/[A-Z]/.test(formData.password) ? 'text-green-600' : 'text-red-600'}>
+                {/[A-Z]/.test(formData.password) ? '✓' : '✗'} One uppercase letter
+              </li>
+              <li className={/\d/.test(formData.password) ? 'text-green-600' : 'text-red-600'}>
+                {/\d/.test(formData.password) ? '✓' : '✗'} One number
+              </li>
+              <li className={/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(formData.password) ? 'text-green-600' : 'text-red-600'}>
+                {/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(formData.password) ? '✓' : '✗'} One special character
+              </li>
+            </ul>
+          </div>
+        )}
       </div>
 
       <div className="mb-6">
@@ -135,13 +175,18 @@ export default function Step1BasicInfo({
             name="confirmPassword"
             value={formData.confirmPassword}
             onChange={handleChange}
-            className="w-full px-4 py-3 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all duration-200 placeholder:text-gray-500"
+            className={`w-full px-4 py-3 pr-10 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all duration-200 placeholder:text-gray-500 text-gray-500 ${
+              fieldErrors.confirmPassword ? 'border-red-500' : 'border-gray-300'
+            }`}
             placeholder="Confirm your password"
             autoComplete="new-password"
             required
           />
           <PasswordToggleIcon />
         </div>
+        {fieldErrors.confirmPassword && (
+          <span className="text-red-500 text-xs mt-1">{fieldErrors.confirmPassword}</span>
+        )}
       </div>
 
       <div className="mb-8">

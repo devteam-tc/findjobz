@@ -158,7 +158,7 @@ export default function BrowseCategories() {
             </div>
 
             {/* Third Row - 2 cards */}
-            <div className="grid grid-cols-2 gap-4 sm:gap-6 max-w-2xl mx-auto">
+            <div className="grid grid-cols-2 gap-4 sm:gap-6 max-w-[38rem] mx-auto">
               {categories.slice(6, 8).map((category, index) => {
                 const Icon = category.icon;
                 return (

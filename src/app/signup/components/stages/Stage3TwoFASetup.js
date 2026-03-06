@@ -1,3 +1,4 @@
+
 import { TWO_FA_METHODS } from '../../constants';
 
 export default function Stage3TwoFASetup({ 
@@ -6,6 +7,14 @@ export default function Stage3TwoFASetup({
   onEnable2FA, 
   onSkip2FA 
 }) {
+  const handleEnable2FA = () => {
+    if (!formData.twoFAMethod) {
+      // This will be handled by validation in the parent component
+      return;
+    }
+    onEnable2FA();
+  };
+
   return (
     <div className="flex items-center justify-center min-h-screen p-4 sm:p-6 lg:p-8">
       <div className="max-w-md w-full bg-white rounded-2xl shadow-2xl p-6 sm:p-8">
@@ -86,6 +95,11 @@ export default function Stage3TwoFASetup({
               </div>
             ))}
           </div>
+          {!formData.twoFAMethod && (
+            <div className="mt-2 text-xs text-red-600">
+              ✗ Please select a 2FA method
+            </div>
+          )}
         </div>
 
         <div className="mb-6 p-4 rounded-lg border border-blue-200 bg-gradient-to-br from-[#F0FDFA] to-[#EEF2FF]">
@@ -113,7 +127,7 @@ export default function Stage3TwoFASetup({
         <div className="flex flex-col gap-4">
           <button
             type="button"
-            onClick={onEnable2FA}
+            onClick={handleEnable2FA}
             className="w-full bg-blue-500 text-white py-3 px-6 rounded-lg hover:bg-blue-600 transition-all duration-200 font-medium shadow-md hover:shadow-lg"
           >
             Enable 2FA

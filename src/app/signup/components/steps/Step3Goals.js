@@ -54,6 +54,11 @@ export default function Step3Goals({
           </div>
         ))}
       </div>
+      {formData.goals.length === 0 && (
+        <div className="mb-6 text-xs text-red-600">
+          Please select at least one goal
+        </div>
+      )}
 
       <div className="flex gap-4">
         <button
