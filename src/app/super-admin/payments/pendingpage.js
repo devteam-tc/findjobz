@@ -3,7 +3,7 @@ import { FaClock, FaTimes } from 'react-icons/fa';
 
 const PaymentPendingModal = () => {
   return (
-    <div className=" bg-white rounded-2xl shadow-xl w-full max-w-xl overflow-hidden border border-gray-100 max-h-[90vh] flex flex-col">
+    <div className="bg-white rounded-2xl shadow-xl w-full max-w-2xl overflow-hidden border border-gray-100 max-h-[90vh] flex flex-col">
       
       {/* Header */}
       <div className="flex justify-between items-center px-6 py-4 flex-shrink-0">
@@ -64,7 +64,7 @@ const PaymentPendingModal = () => {
           </div>
           <div>
             <p className="text-orange-700 font-bold">Payment Pending</p>
-            <p className="text-orange-600 text-sm">Payment is being processed. We'll notify you once the payment is completed.</p>
+            <p className="text-orange-600 text-sm">Payment is being processed. We'll notify you once the payment is completed. Customer will receive an email confirmation shortly.</p>
           </div>
         </div>
 

@@ -38,10 +38,10 @@ export default function CallUserModal({ onClose, user }) {
                   </div>
                   <div>
                     <div className="font-semibold text-lg text-gray-900">{user?.name}</div>
-                    <div className="text-gray-600">{user?.phone}</div>
+                    <div className="justify-center text-gray-600">{user?.phone}</div>
                     <button
                       onClick={handleClickToCall}
-                      className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700"
+                      className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
                     >
                       Click to Call
                     </button>

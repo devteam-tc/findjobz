@@ -105,7 +105,7 @@ export default function SignupForm({
       </div>
 
       {/* Right Side - Form */}
-      <div className="flex-1 flex items-center justify-center bg-white rounded-2xl shadow-[0_20px_25px_-5px_rgba(0,0,0,0.1),0_10px_10px_-5px_rgba(0,0,0,0.04)] p-4 sm:p-6 lg:p-8 lg:p-12 transition-all duration-300 hover:translate-y-[-4px] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)]">
+      <div className="flex-1 flex items-start justify-center bg-white rounded-2xl shadow-[0_20px_25px_-5px_rgba(0,0,0,0.1),0_10px_10px_-5px_rgba(0,0,0,0.04)] p-4 sm:p-6 lg:p-8 lg:p-12 transition-all duration-300 hover:translate-y-[-4px] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)]">
         <div className="w-full max-w-full lg:max-w-[38rem]">
           {/* Back to Login Button - Only show for sub-stage 1 */}
           {currentStep === 1 && (

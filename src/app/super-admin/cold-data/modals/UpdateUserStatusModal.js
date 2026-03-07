@@ -54,6 +54,7 @@ export default function UpdateUserStatusModal({ onClose }) {
               name="status"
               value={form.status}
               onChange={handleChange}
+              placeholder='Enter status'
               className="w-full mt-1 border rounded-lg p-2 outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
@@ -64,6 +65,7 @@ export default function UpdateUserStatusModal({ onClose }) {
               name="priority"
               value={form.priority}
               onChange={handleChange}
+              placeholder='Enter priority'
               className="w-full mt-1 border rounded-lg p-2 outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>

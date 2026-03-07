@@ -2,13 +2,43 @@ import React from 'react';
 import { STATUS_FILTERS } from './constants';
 
 export default function StatusFilterSidebar({ selectedStatus, onSelectStatus, applications, onMobileFilterClick }) {
-  const getStatusCount = (statusKey) => {
-    if (statusKey === 'all') return applications.length;
-    return applications.filter(app => 
-      statusKey === statusKey.toLowerCase() || 
-      app.status.toLowerCase().includes(statusKey.toLowerCase())
-    ).length;
+  // Get unique statuses from applications and count them
+  const getStatusCounts = () => {
+    const statusCounts = {};
+    applications.forEach(app => {
+      const status = app.status.toLowerCase();
+      statusCounts[status] = (statusCounts[status] || 0) + 1;
+    });
+    return statusCounts;
   };
+
+  // Create dynamic filters based on actual application statuses
+  const createDynamicFilters = () => {
+    const statusCounts = getStatusCounts();
+    const filters = [];
+    
+    // Always show "All" filter
+    filters.push({ key: 'all', label: 'All', color: 'bg-gray-400', count: applications.length });
+    
+    // Add filters for statuses that exist in applications
+    Object.entries(statusCounts).forEach(([status, count]) => {
+      const statusKey = status.toLowerCase();
+      const statusConfig = STATUS_FILTERS.find(filter => filter.key === statusKey);
+      
+      if (statusConfig) {
+        filters.push({
+          key: statusKey,
+          label: statusConfig.label,
+          color: statusConfig.color,
+          count: count
+        });
+      }
+    });
+    
+    return filters;
+  };
+
+  const dynamicFilters = createDynamicFilters();
 
   return (
     <div className="w-full lg:w-64 flex-shrink-0">
@@ -23,7 +53,7 @@ export default function StatusFilterSidebar({ selectedStatus, onSelectStatus, ap
           </button>
         </div>
         <div className="space-y-1 max-h-96 overflow-y-auto">
-          {STATUS_FILTERS.map(filter => (
+          {dynamicFilters.map(filter => (
             <button
               key={filter.key}
               onClick={() => onSelectStatus(filter.key)}
@@ -37,7 +67,7 @@ export default function StatusFilterSidebar({ selectedStatus, onSelectStatus, ap
                 <div className={`w-2 h-2 ${filter.color} rounded-full`}></div>
                 <span>{filter.label}</span>
               </div>
-              <span className="text-sm text-gray-500">{getStatusCount(filter.key)}</span>
+              <span className="text-sm text-gray-500">{filter.count}</span>
             </button>
           ))}
         </div>

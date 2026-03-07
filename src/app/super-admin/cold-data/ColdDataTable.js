@@ -1,6 +1,6 @@
 import React from 'react';
-import { FiUserCheck, FiCalendar, FiUser, FiBriefcase, FiUsers } from 'react-icons/fi';
-import { HiOutlineUpload } from "react-icons/hi";
+import { FiUserCheck, FiCalendar, FiUser, FiBriefcase, FiUsers,FiDownload  } from 'react-icons/fi';
+
 
 // Function to get issue type color
 const getIssueTypeColor = (issueType) => {
@@ -51,13 +51,13 @@ export default function ColdDataTable({
           onClick={onExportResults}
           className="flex items-center gap-2 bg-white border border-gray-300 text-gray-700 text-sm px-4 py-2 rounded-lg shadow-sm hover:bg-gray-50 transition"
         >
-          <HiOutlineUpload className="w-4 h-4" />
+          <FiDownload className="w-4 h-4" />
           Export Results
         </button>
       </div>
 
       {/* Users Table */}
-      <div className="bg-white rounded-lg shadow p-8 overflow-hidden">
+      <div className="bg-white rounded-2xl shadow p-8 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[800px]">
             <thead className="bg-gray-50 border-b border-gray-200">

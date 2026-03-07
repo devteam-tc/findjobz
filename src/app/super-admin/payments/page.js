@@ -6,7 +6,6 @@ import {
   FaCheckCircle,
   FaClock,
   FaTimesCircle,
-  FaDownload,
   FaSearch,
   FaFilter,
   FaChartLine,
@@ -14,15 +13,15 @@ import {
   FaCalendarAlt,
   FaCreditCard,
   FaSync,
-  FaEllipsisV,
-  FaChevronDown,
   FaEye,
   FaTimes,
 } from "react-icons/fa";
+import { FiDownload } from "react-icons/fi";
 
 import PaymentSuccessModal from "./sucesspage";
 import PaymentPendingModal from "./pendingpage";
 import PaymentFailedModal from "./failedpage";
+import PaymentDetailsModal from "./PaymentDetailsModal";
 
 const PaymentsPage = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -31,6 +30,8 @@ const PaymentsPage = () => {
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [showPendingModal, setShowPendingModal] = useState(false);
   const [showFailedModal, setShowFailedModal] = useState(false);
+  const [showPaymentDetailsModal, setShowPaymentDetailsModal] = useState(false);
+  const [selectedPayment, setSelectedPayment] = useState(null);
 
   const transactions = [
     {
@@ -163,8 +164,17 @@ const PaymentsPage = () => {
     setSearchTerm(value);
   };
 
-  const handleViewTransaction = (id, status) => {
+  const handleViewTransaction = (id, status, paymentData = null) => {
     console.log("View transaction:", id, "Status:", status);
+    
+    // If paymentData is provided, it's from EMI table - show payment details modal
+    if (paymentData) {
+      setSelectedPayment(paymentData);
+      setShowPaymentDetailsModal(true);
+      return;
+    }
+    
+    // Original logic for transaction table
     if (status === "Success") {
       setShowSuccessModal(true);
     } else if (status === "Pending") {
@@ -228,7 +238,7 @@ const PaymentsPage = () => {
             onClick={handleExport}
             className="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg shadow-sm transition w-full sm:w-auto"
           >
-            <FaDownload size={18} />
+            <FiDownload size={18} />
             <span className="hidden sm:inline">Export Report</span>
             <span className="sm:hidden">Export</span>
           </button>
@@ -288,7 +298,6 @@ const PaymentsPage = () => {
                 <option value="pending">Pending</option>
                 <option value="failed">Failed</option>
               </select>
-              <FaChevronDown size={16} className="text-gray-400" />
             </div>
           </div>
         </div>
@@ -539,11 +548,11 @@ const PaymentsPage = () => {
                     <td className="px-2 sm:px-4 py-3 sm:py-4">
                       <button
                         onClick={() =>
-                          handleViewTransaction(item.name, item.status)
+                          handleViewTransaction(item.name, item.status, item)
                         }
-                        className="flex items-center gap-1 text-blue-600 hover:underline text-sm"
+                        className="flex items-center gap-1 text-blue-600 text-sm"
                       >
-                        <FaEllipsisV size={14} />
+                        <FaEye size={14} />
                         <span className="hidden sm:inline">View</span>
                       </button>
                     </td>
@@ -646,28 +655,100 @@ const PaymentsPage = () => {
           </div>
         </div>
 
-        {/* Pagination */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-8">
-          <p className="text-sm text-gray-600 text-center sm:text-left">
-            Showing 1 to 4 of 1,234 transactions
-          </p>
-          <div className="flex gap-2 justify-center sm:justify-start">
-            <button
-              className="px-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
-              disabled
-            >
-              Previous
-            </button>
-            <button className="px-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">
-              Next
-            </button>
+        {/* Two Column Sections */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
+          {/* Top Subscription Plans */}
+          <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+            <h3 className="text-lg font-semibold text-gray-900 mb-6">Top Subscription Plans</h3>
+            <div className="space-y-4">
+              <div className="flex items-center gap-4">
+                <div className="flex-1">
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="text-sm font-medium text-gray-700">Enterprise Plan</span>
+                    <span className="text-sm font-semibold text-gray-900">5 payments</span>
+                  </div>
+                  <div className="w-full bg-gray-200 rounded-full h-2">
+                    <div className="bg-green-500 h-2 rounded-full" style={{width: '100%'}}></div>
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="flex-1">
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="text-sm font-medium text-gray-700">Professional Plan</span>
+                    <span className="text-sm font-semibold text-gray-900">5 payments</span>
+                  </div>
+                  <div className="w-full bg-gray-200 rounded-full h-2">
+                    <div className="bg-blue-500 h-2 rounded-full" style={{width: '100%'}}></div>
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="flex-1">
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="text-sm font-medium text-gray-700">Basic Plan</span>
+                    <span className="text-sm font-semibold text-gray-900">3 payments</span>
+                  </div>
+                  <div className="w-full bg-gray-200 rounded-full h-2">
+                    <div className="bg-purple-500 h-2 rounded-full" style={{width: '60%'}}></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Recent Activity */}
+          <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+            <h3 className="text-lg font-semibold text-gray-900 mb-6">Recent Activity</h3>
+            <div className="space-y-3">
+              <div className="flex items-start gap-3 p-3 rounded-lg">
+                <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0"></div>
+                <div className="flex-1">
+                  <p className="text-sm font-medium text-gray-900">Success payment from John Smith </p>
+                  <p className="text-sm text-gray-400">Professional Plan - $79.00</p>
+                  <p className="text-xs text-gray-500 mt-1">Feb 18, 2026</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 p-3 rounded-lg">
+                <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0"></div>
+                <div className="flex-1">
+                  <p className="text-sm font-medium text-gray-900">Success payment from Sarah Johnson</p>
+                  <p className="text-sm text-gray-400">Enterprise Plan - $899.00</p>
+                  <p className="text-xs text-gray-500 mt-1">Feb 18, 2026</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 p-3 rounded-lg">
+                <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0"></div>
+                <div className="flex-1">
+                  <p className="text-sm font-medium text-gray-900">Pending payment from Mike Davis</p>
+                  <p className="text-sm text-gray-400">Basic Plan - $29.00</p>
+                  <p className="text-xs text-gray-500 mt-1">Feb 17, 2026</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 p-3 rounded-lg">
+                <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0"></div>
+                <div className="flex-1">
+                  <p className="text-sm font-medium text-gray-900">Failed payment from Emily Chen</p>
+                  <p className="text-sm text-gray-400">Professional Plan - $79.00</p>
+                  <p className="text-xs text-gray-500 mt-1">Feb 17, 2026</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 p-3 rounded-lg">
+                <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0"></div>
+                <div className="flex-1">
+                  <p className="text-sm font-medium text-gray-900">Success payment from Robert Taylor</p>
+                  <p className="text-sm text-gray-400">Basic Plan - $29.00</p>
+                  <p className="text-xs text-gray-500 mt-1">Feb 16, 2026</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
         {/* Success Modal */}
         {showSuccessModal && (
           <div className="fixed inset-0 z-[70] backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="relative w-full max-w-md max-h-[90vh] overflow-auto">
+            <div className="relative w-full max-w-2xl max-h-[90vh] overflow-auto">
               <PaymentSuccessModal />
               <button
                 onClick={() => setShowSuccessModal(false)}
@@ -682,7 +763,7 @@ const PaymentsPage = () => {
         {/* Pending Modal */}
         {showPendingModal && (
           <div className="fixed inset-0 z-[70] backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="relative w-full max-w-md max-h-[90vh] overflow-auto">
+            <div className="relative w-full max-w-2xl max-h-[90vh] overflow-auto">
               <PaymentPendingModal />
               <button
                 onClick={() => setShowPendingModal(false)}
@@ -697,7 +778,7 @@ const PaymentsPage = () => {
         {/* Failed Modal */}
         {showFailedModal && (
           <div className="fixed inset-0 z-[70] backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="relative w-full max-w-md max-h-[90vh] overflow-auto">
+            <div className="relative w-full max-w-2xl max-h-[90vh] overflow-auto">
               <PaymentFailedModal />
               <button
                 onClick={() => setShowFailedModal(false)}
@@ -708,6 +789,13 @@ const PaymentsPage = () => {
             </div>
           </div>
         )}
+
+        {/* Payment Details Modal */}
+        <PaymentDetailsModal
+          isOpen={showPaymentDetailsModal}
+          onClose={() => setShowPaymentDetailsModal(false)}
+          paymentData={selectedPayment}
+        />
       </div>
     </div>
   );
