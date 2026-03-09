@@ -76,7 +76,7 @@ export default function PreferencesPage() {
             </Link>
           </div>
 
-          <section className="bg-white rounded-2xl shadow-sm border border-slate-200 max-w-3xl mx-auto">
+          <section className="bg-white rounded-2xl shadow-sm border border-slate-200 max-w-1xl mx-auto">
             <div className="px-6 pt-6 pb-4 border-b border-slate-200">
               <h2 className="text-sm font-semibold text-slate-900">System Preferences</h2>
               <p className="mt-1 text-xs text-slate-500 max-w-md">
