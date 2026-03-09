@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FaTimes } from 'react-icons/fa';
 
 export default function BulkCallAssignmentModal({ onClose, users }) {
   const [assignee, setAssignee] = useState('');
@@ -17,28 +18,31 @@ export default function BulkCallAssignmentModal({ onClose, users }) {
       <div className="bg-white rounded-xl shadow-2xl w-full max-w-2xl transform transition-all">
         <div className="flex justify-between items-center p-6 border-b">
           <h2 className="text-xl font-semibold text-gray-900">Bulk Call Assignment</h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
+          <button onClick={onClose} className="bg-gray-100 hover:bg-gray-200 rounded-full p-2 shadow-md transition-colors">
+            <FaTimes size={16} className="text-gray-600" />
           </button>
         </div>
         
         <div className="p-6">
           <div className="mb-4">
             <label className="block text-sm font-medium text-gray-900 mb-2">Selected Users ({users.length})</label>
-            <div className="max-h-32 overflow-y-auto border border-gray-200 rounded-lg p-3">
-              {users.map((user) => (
-                <div key={user.id} className="flex justify-between items-center py-1">
-                  <div>
-                    <span className="font-medium text-gray-900">{user.name}</span>
-                    <span className="text-gray-600 ml-2">{user.phone}</span>
+            <div className="max-h-32 overflow-y-auto border border-gray-200 bg-gray-100 rounded-lg p-3">
+              {users.map((user, index) => (
+                <div key={user.id}>
+                  <div className="flex justify-between items-center py-3">
+                    <div>
+                      <span className="font-medium text-gray-900">{user.name}</span>
+                      <span className="text-gray-600 ml-2">{user.phone}</span>
+                    </div>
+                    <button className="text-red-500 hover:text-red-700">
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                    </button>
                   </div>
-                  <button className="text-red-500 hover:text-red-700">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                  </button>
+                  {index < users.length - 1 && (
+                    <div className="border-b border-gray-300 my-1"></div>
+                  )}
                 </div>
               ))}
             </div>
@@ -46,26 +50,39 @@ export default function BulkCallAssignmentModal({ onClose, users }) {
 
           <div className="mb-4">
             <label className="block text-sm font-medium text-gray-900 mb-2">Assignee</label>
-            <input
-              type="text"
-              value={assignee}
-              onChange={(e) => setAssignee(e.target.value)}
-              placeholder="Enter the name of the team member..."
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
+            <div className="relative">
+              <input
+                type="text"
+                value={assignee}
+                onChange={(e) => setAssignee(e.target.value)}
+                placeholder="Enter the name of the team member..."
+                className="w-full px-3 py-2 pl-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+              <svg className="w-5 h-5 absolute left-3 top-2.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+            </div>
           </div>
 
           <div className="mb-6">
             <label className="block text-sm font-medium text-gray-900 mb-2">Call Priority</label>
-            <select
-              value={priority}
-              onChange={(e) => setPriority(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              <option value="High">High</option>
-              <option value="Medium">Medium</option>
-              <option value="Low">Low</option>
-            </select>
+            <div className="relative">
+              <select
+                value={priority}
+                onChange={(e) => setPriority(e.target.value)}
+                className="w-full px-3 py-2 pl-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none"
+              >
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+              <svg className="w-5 h-5 absolute left-3 top-2.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <svg className="w-4 h-4 absolute right-3 top-3 text-gray-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
           </div>
 
           <div className="flex justify-end gap-3">

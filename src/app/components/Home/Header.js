@@ -81,7 +81,7 @@ export default function Header() {
           <div className="hidden lg:flex items-center gap-3 lg:gap-5 flex-shrink-0">
             <Link
               href="/signup"
-              className="px-4 lg:px-6 py-2.5 text-gray-700 border-2 border-gray-200 rounded-lg font-semibold text-sm lg:text-base bg-white transition-all hover:bg-slate-50 hover:border-blue-600 hover:text-blue-600 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(37,99,235,0.15)]"
+              className="px-4 lg:px-6 py-2.5 text-gray-700 border-2 border-gray-200 rounded-lg font-semibold text-sm lg:text-base bg-white transition-all hover:bg-slate-50 hover:border-gray-300 hover:-translate-y-0.5 hover:shadow-xl"
             >
               Sign Up
             </Link>
@@ -115,19 +115,19 @@ export default function Header() {
               </button>
               <div className="absolute right-0 top-full mt-4 w-56 bg-white rounded-xl shadow-2xl py-2 z-50 opacity-0 invisible transform transition-all duration-300 border border-gray-200/70 group-hover:opacity-100 group-hover:visible group-hover:-translate-y-1">
                 <Link
-                  href="/employees/dashboard"
+                  href="/candidate/dashboard"
                   className="block px-5 py-3 text-sm text-gray-700 font-semibold transition-all hover:bg-slate-50 hover:text-blue-600 hover:pl-6"
                 >
                   Dashboard
                 </Link>
                 <Link
-                  href="/employees/profile"
+                  href="/candidate/profile"
                   className="block px-5 py-3 text-sm text-gray-700 font-semibold transition-all hover:bg-slate-50 hover:text-blue-600 hover:pl-6"
                 >
                   My Profile
                 </Link>
                 <Link
-                  href="/employees/applied-jobs"
+                  href="/candidate/applied-jobs"
                   className="block px-5 py-3 text-sm text-gray-700 font-semibold transition-all hover:bg-slate-50 hover:text-blue-600 hover:pl-6"
                 >
                   My Applications

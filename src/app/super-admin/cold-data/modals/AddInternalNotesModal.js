@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { FiX, FiEdit2, FiSave } from 'react-icons/fi';
+import { FaTimes } from 'react-icons/fa';
+import { FiEdit2, FiSave } from 'react-icons/fi';
 
 export default function AddInternalNotesModal({ onClose }) {
   const [notes, setNotes] = useState("");
@@ -21,7 +22,9 @@ export default function AddInternalNotesModal({ onClose }) {
         {/* HEADER */}
         <div className="flex justify-between items-center px-6 py-4 border-b">
           <h2 className="font-semibold text-lg">Add Internal Notes</h2>
-          <FiX className="cursor-pointer" onClick={onClose} />
+          <button onClick={onClose} className="bg-gray-100 hover:bg-gray-200 rounded-full p-2 shadow-md transition-colors">
+            <FaTimes size={16} className="text-gray-600" />
+          </button>
         </div>
 
         {/* BODY */}

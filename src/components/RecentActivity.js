@@ -10,25 +10,24 @@ export default function RecentActivity() {
   ];
 
   return (
-    <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
-      <h3 className="text-lg font-semibold text-gray-800 mb-4">Recent Activity</h3>
-      <div className="space-y-3">
+    <div className="bg-white h-full overflow-y-auto rounded-xl shadow-sm p-6 border border-gray-200 mb-5">
+      <div className="flex items-center justify-between mb-4">
+        <h3 className="text-lg font-semibold text-gray-800">Recent Activity</h3>
+        <a href="#" className="text-blue-600 hover:text-blue-700 text-sm font-medium">
+          View All
+        </a>
+      </div>
+      <div className="space-y-2">
         {activities.map((activity, index) => (
           <div key={index} className="flex items-center justify-between py-2 border-b border-gray-100 last:border-0">
-            <div className="flex items-center">
-              <div className="w-2 h-2 bg-blue-500 rounded-full mr-3"></div>
-              <div>
-                <div className="text-sm font-medium text-gray-800">{activity.action}</div>
-                <div className="text-xs text-gray-500">{activity.entity}</div>
-              </div>
+            <div className="flex-1 space-y-2">
+              <div className="text-sm font-medium text-gray-800">{activity.action}</div>
+              <div className="text-xs text-gray-500">{activity.entity}</div>
             </div>
-            <span className="text-xs text-gray-400">{activity.time}</span>
+            <span className="text-xs text-gray-500">{activity.time}</span>
           </div>
         ))}
       </div>
-      <button className="mt-4 text-blue-600 hover:text-blue-700 font-medium text-sm">
-        View All
-      </button>
     </div>
   );
 }

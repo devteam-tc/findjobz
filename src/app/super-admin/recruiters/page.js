@@ -38,8 +38,10 @@ export default function RecruitersPage() {
 
   // Handle view user actions
   const handleViewEdit = () => {
-    openEdit(viewUser);
-    closeView();
+    if (viewUser) {
+      openEdit(viewUser);
+      closeView();
+    }
   };
 
   const handleViewDelete = () => {

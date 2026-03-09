@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FaTimes } from 'react-icons/fa';
 
 export default function SendEmailModal({ onClose, user }) {
   const [template, setTemplate] = useState('Payment Reminder');
@@ -18,10 +19,8 @@ export default function SendEmailModal({ onClose, user }) {
       <div className="bg-white rounded-xl shadow-2xl w-full max-w-2xl transform transition-all">
         <div className="flex justify-between items-center p-6 border-b">
           <h2 className="text-xl font-semibold text-gray-900">Send Email</h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
+          <button onClick={onClose} className="bg-gray-100 hover:bg-gray-200 rounded-full p-2 shadow-md transition-colors">
+            <FaTimes size={16} className="text-gray-600" />
           </button>
         </div>
         

@@ -9,7 +9,7 @@ export default function HeroSection() {
   const [category, setCategory] = useState('');
 
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative overflow-hidden overflow-x-hidden">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -22,7 +22,7 @@ export default function HeroSection() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen py-16 sm:py-20 md:py-24 lg:py-28 sm:px-0">
+      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen py-16 sm:py-20 md:py-24 lg:py-28 max-w-full overflow-hidden">
         {/* Main Title */}
         <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white text-center mb-4 sm:mb-6 leading-tight drop-shadow-md px-4">
           Find Your Dream Job Today!
@@ -33,9 +33,10 @@ export default function HeroSection() {
           Connecting Talent with Opportunity: Your Gateway to Career Success
         </p>
 
-        {/* Search Bar */}
-        <div className="w-full max-w-2xl sm:max-w-2xl md:max-w-3xl lg:max-w-5xl xl:max-w-4xl bg-white rounded-xl sm:rounded-2xl shadow-2xl mb-12 sm:mb-16 lg:mb-20">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 divide-x divide-gray-200">
+        {/* Search Bar */} 
+        <div className="w-full max-w-full sm:max-w-2xl md:max-w-4xl lg:max-w-5xl xl:max-w-4xl">
+          <div className="bg-white rounded-xl sm:rounded-2xl shadow-2xl mb-12 sm:mb-16 lg:mb-20">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 divide-x divide-gray-200 rounded-xl sm:rounded-2xl overflow-hidden">
             {/* Job Title Input */}
             <div className="p-2 sm:p-3 flex items-center">
               <input
@@ -86,7 +87,7 @@ export default function HeroSection() {
 
             {/* Search Button */}
             <div className="col-span-1 sm:col-span-2 lg:col-span-1">
-              <button className="w-full h-full bg-[#0163D7] hover:bg-blue-600 text-white py-3 sm:py-4 lg:py-6 rounded-tr-xl sm:rounded-tr-2xl rounded-br-xl sm:rounded-br-2xl font-semibold text-sm sm:text-base lg:text-lg flex items-center justify-center transition-colors duration-200 border-none cursor-pointer">
+              <button className="w-full h-full bg-[#0163D7] hover:bg-blue-600 text-white py-3 sm:py-4 lg:py-6 font-semibold text-sm sm:text-base lg:text-lg flex items-center justify-center transition-colors duration-200 border-none cursor-pointer">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5 mr-2">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
@@ -94,6 +95,7 @@ export default function HeroSection() {
                 <span className="sm:hidden">Search</span>
               </button>
             </div>
+          </div>
           </div>
         </div>
 

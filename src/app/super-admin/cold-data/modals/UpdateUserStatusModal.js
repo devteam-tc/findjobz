@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { FiX, FiUser, FiSave } from 'react-icons/fi';
+import { FaTimes } from 'react-icons/fa';
+import { FiUser, FiSave } from 'react-icons/fi';
 
 export default function UpdateUserStatusModal({ onClose }) {
   const [form, setForm] = useState({
@@ -25,12 +26,14 @@ export default function UpdateUserStatusModal({ onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+    <div className="fixed inset-0 bg-black/20 backdrop-blur-sm flex items-center justify-center z-50">
       <div className="w-[520px] bg-white rounded-lg shadow-xl">
         {/* HEADER */}
         <div className="flex items-center justify-between px-6 py-4 ">
           <h2 className="text-lg font-semibold">Update User Status</h2>
-          <FiX className="cursor-pointer" onClick={onClose} />
+          <button onClick={onClose} className="bg-gray-100 hover:bg-gray-200 rounded-full p-2 shadow-md transition-colors">
+            <FaTimes size={16} className="text-gray-600" />
+          </button>
         </div>
 
         {/* BODY */}
@@ -51,6 +54,7 @@ export default function UpdateUserStatusModal({ onClose }) {
               name="status"
               value={form.status}
               onChange={handleChange}
+              placeholder='Enter status'
               className="w-full mt-1 border rounded-lg p-2 outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
@@ -61,6 +65,7 @@ export default function UpdateUserStatusModal({ onClose }) {
               name="priority"
               value={form.priority}
               onChange={handleChange}
+              placeholder='Enter priority'
               className="w-full mt-1 border rounded-lg p-2 outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>

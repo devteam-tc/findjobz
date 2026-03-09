@@ -7,7 +7,7 @@ export default function CtaSection() {
     <section className="bg-white py-8 sm:py-12 lg:py-16 px-4 sm:px-6">
       <div className="max-w-5xl mx-auto">
         <div className="bg-[#0163D6] rounded-2xl p-6 sm:p-8 lg:p-12">
-          <div className="grid grid-cols-1 gap-8 lg:gap-12 items-center lg:grid-cols-2">
+          <div className="grid grid-cols-1 items-center lg:grid-cols-2">
             {/* Left - Content */}
             <div className="text-white text-center lg:text-left">
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-4 sm:mb-6 leading-tight">
@@ -27,7 +27,7 @@ export default function CtaSection() {
                 <img
                   src="/assets/home/cta.png"
                   alt="Woman pointing towards text"
-                  className="rounded-md translate-y-6 sm:translate-y-12 w-full h-auto w-32 sm:w-40 lg:w-full"
+                  className="rounded-md translate-y-6 sm:translate-y-12 md:translate-y-8 lg:translate-y-12 min-w-[30rem] w-full h-auto lg:min-w-[34rem]"
                 />
               </div>
             </div>

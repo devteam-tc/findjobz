@@ -6,7 +6,7 @@ export default function Step1BasicInfo({
   showPassword, 
   setShowPassword, 
   onNextStep,
-  fieldErrors = {}
+  fieldErrors
 }) {
   const PasswordToggleIcon = () => (
     <button

@@ -4,22 +4,23 @@ export const SIGNUP_STAGES = ["Create", "Verify", "Secure", "Ready"];
 
 export const INITIAL_FORM_DATA = {
   fullName: "",
-  email: "john.doe@example.com", // Dummy email for now
+  email: "", 
   password: "",
   confirmPassword: "",
   phone: "",
   currentRole: "",
   location: "",
   experienceLevel: "",
-  verificationCode: "",
   goals: [],
   agreeToTerms: false,
   twoFAMethod: "",
+  verificationCode: "",
+  twoFACode: "",
 };
 
 export const EXPERIENCE_LEVELS = [
-  { value: "entry", label: "Freshers" },
-  { value: "mid", label: "Experienced" },
+  { value: "entry", label: "Freshers", description: "0-2 years" },
+  { value: "mid", label: "Experienced", description: "3-5 years" },
 ];
 
 export const GOALS = [

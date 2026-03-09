@@ -70,7 +70,7 @@ export default function ColdData() {
   };
 
   return (
-    <div className="p-6">
+    <div className="p-3">
       <ColdDataHeader
         selectedUsers={selectedUsers}
         onExportData={handleExportData}

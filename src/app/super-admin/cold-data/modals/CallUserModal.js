@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FaTimes } from 'react-icons/fa';
 
 export default function CallUserModal({ onClose, user }) {
   const [callStatus, setCallStatus] = useState('Connected');
@@ -20,17 +21,15 @@ export default function CallUserModal({ onClose, user }) {
       <div className="bg-white rounded-xl shadow-2xl w-full max-w-2xl transform transition-all">
         <div className="flex justify-between items-center p-6 border-b">
           <h2 className="text-xl font-semibold text-gray-900">Call User</h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
+          <button onClick={onClose} className="bg-gray-100 hover:bg-gray-200 rounded-full p-2 shadow-md transition-colors">
+            <FaTimes size={16} className="text-gray-600" />
           </button>
         </div>
         
         <div className="p-6">
           <div className="mb-6">
             <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <div className="flex items-center justify-center justify-between">
+              <div className="flex items-center justify-center">
                 <div className="flex flex-col items-center gap-3">
                   <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
                     <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -39,10 +38,10 @@ export default function CallUserModal({ onClose, user }) {
                   </div>
                   <div>
                     <div className="font-semibold text-lg text-gray-900">{user?.name}</div>
-                    <div className="text-gray-600">{user?.phone}</div>
+                    <div className="justify-center text-gray-600">{user?.phone}</div>
                     <button
                       onClick={handleClickToCall}
-                      className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700"
+                      className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
                     >
                       Click to Call
                     </button>

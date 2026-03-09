@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { validateForm, vendorValidationSchema, displayFieldError, getFieldClassName } from '../../../utils/validation';
+import { validateForm, vendorValidationSchema, displayFieldError, getFieldClassName } from '../../../../utils/validation';
 
 export default function VendorDetailPage() {
   const params = useParams();
@@ -829,7 +829,7 @@ export default function VendorDetailPage() {
                     <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
                     <select 
                       name="status" 
-                      value={vendor.status}
+                      defaultValue={vendor.status}
                       onChange={(e) => {
                         // Update vendor state for controlled component
                         const updatedVendors = vendors.map(v => 
@@ -842,9 +842,9 @@ export default function VendorDetailPage() {
                       className={getFieldClassName('status', editFormErrors, 'w-full px-3 py-2 border rounded-lg focus:ring-2 focus:border-blue-500 text-gray-900')}
                     >
                       <option value="">Select Status</option>
-                      <option value="Active" selected={vendor.status === 'Active'}>Active</option>
-                      <option value="Inactive" selected={vendor.status === 'Inactive'}>Inactive</option>
-                      <option value="Pending" selected={vendor.status === 'Pending'}>Pending</option>
+                      <option value="Active">Active</option>
+                      <option value="Inactive">Inactive</option>
+                      <option value="Pending">Pending</option>
                     </select>
                     {displayFieldError('status', editFormErrors)}
                   </div>
@@ -864,9 +864,9 @@ export default function VendorDetailPage() {
                       }}
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900"
                     >
-                      <option value="Standard Plan" selected={vendor.subscription === 'Standard Plan'}>Standard Plan</option>
-                      <option value="Premium Plan" selected={vendor.subscription === 'Premium Plan'}>Premium Plan</option>
-                      <option value="Basic Plan" selected={vendor.subscription === 'Basic Plan'}>Basic Plan</option>
+                      <option value="Standard Plan">Standard Plan</option>
+                      <option value="Premium Plan">Premium Plan</option>
+                      <option value="Basic Plan">Basic Plan</option>
                     </select>
                   </div>
                 </div>

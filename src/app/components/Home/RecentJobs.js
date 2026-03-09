@@ -10,6 +10,7 @@ import {
   FiChevronDown,
 } from "react-icons/fi";
 import { useRouter } from 'next/navigation';
+import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 
 export default function RecentJobs({ isJobsPage = false }) {
   const router = useRouter();
@@ -340,9 +341,7 @@ export default function RecentJobs({ isJobsPage = false }) {
             disabled={currentPage === 1}
             className="flex items-center gap-2 px-4 py-2 text-gray-600 hover:text-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7 7" />
-            </svg>
+            <FaChevronLeft />
             Previous
           </button>
 
@@ -368,9 +367,7 @@ export default function RecentJobs({ isJobsPage = false }) {
             className="flex items-center gap-2 px-4 py-2 text-gray-600 hover:text-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             Next
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
+            <FaChevronRight />
           </button>
         </div>
       </div>

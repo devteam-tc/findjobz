@@ -8,18 +8,11 @@ export default function Stage2EmailVerification({
   fieldErrors,
   validationError
 }) {
-  // Add null check for formData and verificationCode
-  const safeFormData = formData || {
-    verificationCode: "",
-    email: ""
-  };
-  const safeFieldErrors = fieldErrors || {};
-
   const handleInputChange = (e, index) => {
     const value = e.target.value;
     if (value.length <= 1 && /^\d*$/.test(value)) {
       // Update the verification code in form data
-      const newCode = safeFormData.verificationCode.split('');
+      const newCode = formData.verificationCode.split('');
       newCode[index] = value;
       const fullCode = newCode.join('');
       
@@ -68,7 +61,7 @@ export default function Stage2EmailVerification({
           <div className="text-sm text-gray-500">
             We sent a 6-digit code to{" "}
           </div>
-          <div className="text-sm text-gray-500">{safeFormData.email}</div>
+          <div className="text-sm text-gray-500">{formData.email}</div>
         </div>
 
         {/* Validation Error Message */}
@@ -107,11 +100,11 @@ export default function Stage2EmailVerification({
                 id={`code-${index}`}
                 type="text"
                 maxLength="1"
-                value={safeFormData.verificationCode[index] || ''}
+                value={formData.verificationCode[index] || ''}
                 onChange={(e) => handleInputChange(e, index)}
                 onKeyDown={(e) => handleKeyDown(e, index)}
                 className={`w-12 h-12 text-center text-lg font-semibold border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all duration-200 ${
-                  safeFieldErrors.verificationCode 
+                  fieldErrors.verificationCode 
                     ? 'border-red-500 text-red-600' 
                     : 'border-gray-300 text-gray-800'
                 }`}
@@ -119,12 +112,12 @@ export default function Stage2EmailVerification({
               />
             ))}
           </div>
-          {safeFieldErrors.verificationCode && (
+          {fieldErrors.verificationCode && (
             <span className="text-red-500 text-xs text-center block">
-              {safeFieldErrors.verificationCode}
+              {fieldErrors.verificationCode}
             </span>
           )}
-          {safeFormData.verificationCode && safeFormData.verificationCode.length < 6 && (
+          {formData.verificationCode && formData.verificationCode.length < 6 && (
             <div className="mt-2 text-xs text-red-600 text-center">
               ✗ Please enter all 6 digits
             </div>

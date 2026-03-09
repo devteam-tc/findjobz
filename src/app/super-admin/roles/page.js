@@ -63,6 +63,20 @@ const rolesData = [
       system: { settings: false, securityLogs: false, technicalSupport: true }
     }
   },
+  {
+    id: 5,
+    title: 'Vendor Manager',
+    description: 'Vendor account management',
+    usersAssigned: 12,
+    iconColor: 'border-orange-500',
+    protected: false,
+    permissions: {
+      userManagement: { create: false, edit: false, delete: false, view: false },
+      vendorManagement: { create: true, edit: true, delete: true, fullAccess: false },
+      financial: { viewData: false, manageSubscriptions: false, generateReports: false, approvePayments: false },
+      system: { settings: false, securityLogs: false, technicalSupport: false }
+    }
+  },
   
 ];
 

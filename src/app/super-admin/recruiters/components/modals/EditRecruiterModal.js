@@ -11,7 +11,7 @@ export default function EditRecruiterModal({
   if (!isOpen) return null;
 
   return (
-    <BaseModal title="Edit Recruiter" onClose={onClose}>
+    <BaseModal title="Edit Recruiter" onClose={onClose} wide>
       <RecruiterForm form={form} onChange={onChange} />
       <div className="flex gap-3 mt-6">
         <button

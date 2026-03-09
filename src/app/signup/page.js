@@ -3,7 +3,7 @@
 import { Suspense } from "react";
 import { useSignupData } from './useSignupData';
 import ProgressBar from './components/ProgressBar';
-import StepProgress from './components/StepProgress';
+// import StepProgress from './components/StepProgress';
 import SignupForm from './components/SignupForm';
 import Stage2EmailVerification from './components/stages/Stage2EmailVerification';
 import Stage3TwoFASetup from './components/stages/Stage3TwoFASetup';
@@ -19,6 +19,8 @@ function SignupContent() {
     setShowPassword,
     countdown,
     canResend,
+    validationError,
+    fieldErrors,
     handleChange,
     handleGoalToggle,
     handleExperienceLevelSelect,
@@ -55,6 +57,8 @@ function SignupContent() {
             onCompleteSetup={handleCompleteSetup}
             currentMainStage={currentMainStage}
             handleSubmit={handleSubmit}
+            validationError={validationError}
+            fieldErrors={fieldErrors}
           />
         )}
 
@@ -65,6 +69,9 @@ function SignupContent() {
             canResend={canResend}
             onVerifyEmail={handleVerifyEmail}
             onResendCode={handleResendCode}
+            handleChange={handleChange}
+            fieldErrors={fieldErrors}
+            validationError={validationError}
           />
         )}
 
@@ -80,6 +87,10 @@ function SignupContent() {
         {currentMainStage === 4 && (
           <Stage4TwoFAConfirmation
             onConfirm2FA={handleConfirm2FA}
+            formData={formData}
+            handleChange={handleChange}
+            fieldErrors={fieldErrors}
+            validationError={validationError}
           />
         )}
 

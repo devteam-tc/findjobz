@@ -116,13 +116,13 @@ export default function CandiateAuth() {
           </form>
 
           {/* Divider */}
-          <div className="text-center my-8 relative">
+          {/* <div className="text-center my-8 relative">
             <div className="absolute top-1/2 left-0 right-0 h-px bg-gray-200"></div>
             <span className="bg-white px-4 text-gray-600 text-sm relative z-10">Or continue with email</span>
-          </div>
+          </div> */}
 
           {/* Google Login Button */}
-          <button onClick={handleGoogleLogin} className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-gray-300 rounded-lg bg-white text-gray-700 font-medium cursor-pointer transition-all duration-200 hover:bg-gray-50 hover:border-gray-400">
+          {/* <button onClick={handleGoogleLogin} className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-gray-300 rounded-lg bg-white text-gray-700 font-medium cursor-pointer transition-all duration-200 hover:bg-gray-50 hover:border-gray-400">
             <svg
               className="w-5 h-5"
               viewBox="0 0 24 24"
@@ -134,7 +134,7 @@ export default function CandiateAuth() {
               <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
             </svg>
             Continue with Google
-          </button>
+          </button> */}
         </div>
       </div>
 
@@ -178,7 +178,7 @@ export default function CandiateAuth() {
 
       {/* MFA Verification Modal */}
       {showMFAModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div className="fixed inset-0 backdrop-blur-sm bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md">
             {/* Header */}
             <h2 className="text-2xl font-bold text-gray-800 mb-2">{useBackupCode ? 'Backup Code' : 'MFA Verification'}</h2>
@@ -191,7 +191,7 @@ export default function CandiateAuth() {
                 value={mfaCode}
                 onChange={(e) => setMfaCode(e.target.value)}
                 placeholder={useBackupCode ? 'Enter backup code' : '000000'}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg text-center text-xl font-mono focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                className="w-full px-4 py-3 text-gray-600 border border-gray-300 rounded-lg text-center text-xl font-mono focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
               />
             </div>
 
@@ -259,7 +259,7 @@ export default function CandiateAuth() {
 
       {/* Re-enroll MFA Modal */}
       {showReenrollMFAModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div className="fixed inset-0 backdrop-blur-sm bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md">
             {/* Header */}
             <h2 className="text-2xl font-bold text-gray-800 mb-2">Re-enroll MFA</h2>
@@ -275,7 +275,7 @@ export default function CandiateAuth() {
                 value={reenrollBackupCode}
                 onChange={(e) => setReenrollBackupCode(e.target.value)}
                 placeholder="Enter your backup code"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                className="w-full px-4 py-3 text-gray-600 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
               />
             </div>
 
@@ -299,7 +299,7 @@ export default function CandiateAuth() {
                   setReenrollBackupCode('');
                   // You can add navigation to QR code scanning page here
                 }}
-                className="flex-1 px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-medium"
+                className="flex-1 px-6 py-3 bg-purple-600 text-sm text-white rounded-lg hover:bg-purple-700 transition-colors font-medium"
               >
                 Start Re-enrollment
               </button>

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { FaShieldAlt, FaCheckCircle, FaExclamationTriangle, FaTimesCircle, FaInfoCircle, FaDownload, FaFilter, FaEye, FaSearch, FaChevronDown } from 'react-icons/fa';
+import { FaCheckCircle, FaExclamationTriangle, FaTimesCircle, FaInfoCircle, FaDownload, FaFilter, FaEye, FaSearch, FaChevronDown } from 'react-icons/fa';
 import { IoMdClose, IoMdCheckmarkCircleOutline } from 'react-icons/io';
 import AuditLogs from './AuditLogs';
 

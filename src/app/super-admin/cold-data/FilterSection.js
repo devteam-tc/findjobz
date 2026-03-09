@@ -29,12 +29,12 @@ export default function FilterSection({
 
       {/* ISSUE TYPE BUTTONS */}
       <p className="text-sm text-gray-600 mb-3">Issue Type</p>
-      <div className="flex flex-wrap gap-2 sm:gap-2 shadow mb-6">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:flex gap-3 mb-6">
         {FILTERS.map((filter) => (
           <button 
             key={filter}
             onClick={() => setSelectedFilter(filter)}
-            className={`px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm shadow ${
+            className={`px-2 py-2 rounded-lg text-sm shadow ${
               selectedFilter === filter
                 ? 'bg-blue-600 text-white'
                 : 'bg-gray-200 text-gray-700'
@@ -55,8 +55,8 @@ export default function FilterSection({
               type="text"
               placeholder="Name, email, issue..."
               value={searchTerm}
+              className="w-full pl-10 pr-3 py-1.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
             />
             <svg className="w-4 h-4 absolute left-3 top-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <circle cx="11" cy="11" r="8" strokeWidth="2"/>

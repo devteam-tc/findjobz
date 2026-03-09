@@ -25,7 +25,7 @@ export default function RecruitersTable({
 
         <tbody>
           {filteredRecruiters.map((recruiter) => (
-            <tr key={recruiter.id} className="border-t">
+            <tr key={recruiter.id} className="border-t border-gray-100">
               <td className="p-4 font-medium text-gray-700">{recruiter.name}</td>
               <td className="text-gray-700">{recruiter.company}</td>
               <td className="text-gray-700">{recruiter.email}</td>
@@ -35,8 +35,8 @@ export default function RecruitersTable({
                   {recruiter.status}
                 </span>
               </td>
-              <td className="text-gray-700">{recruiter.lastLogin}</td>
-              <td className="text-gray-700">{recruiter.jobs}</td>
+              <td className="text-gray-700 text-center">{recruiter.lastLogin}</td>
+              <td className="text-gray-700 text-center">{recruiter.jobs}</td>
 
               <td className="flex justify-end gap-3 p-4 text-gray-700">
                 <button 

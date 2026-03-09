@@ -3,7 +3,7 @@ import { FaTimesCircle, FaTimes } from 'react-icons/fa';
 
 const PaymentFailedModal = () => {
   return (
-    <div className="bg-white rounded-2xl shadow-xl w-full max-w-xl overflow-hidden border border-gray-100 max-h-[90vh] flex flex-col">
+    <div className="bg-white rounded-2xl shadow-xl w-full max-w-2xl overflow-hidden border border-gray-100 max-h-[90vh] flex flex-col">
       
       {/* Header */}
       <div className="flex justify-between items-center px-6 py-4 flex-shrink-0">
@@ -62,9 +62,12 @@ const PaymentFailedModal = () => {
           <div className="bg-red-100 p-1 rounded-full mt-0.5">
             <FaTimesCircle size={18} className="text-red-600" />
           </div>
-          <div>
+          <div className="flex-1">
             <p className="text-red-700 font-bold">Payment Failed</p>
-            <p className="text-red-600 text-sm">Payment could not be processed. Please check your payment details and try again.</p>
+            <p className="text-red-600 text-sm mb-3">Payment could not be processed. Please check your payment details and try again. Customer has been notified about the payment failure.</p>
+            <button className="py-2 px-4 bg-red-600 rounded-lg font-semibold text-white hover:bg-red-700 shadow-md shadow-red-200 transition-colors">
+              Retry Payment
+            </button>
           </div>
         </div>
 
@@ -73,8 +76,8 @@ const PaymentFailedModal = () => {
           <button className="flex-1 py-3 px-4 border border-gray-200 rounded-xl font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
             View Details
           </button>
-          <button className="flex-1 py-3 px-4 bg-red-600 rounded-xl font-semibold text-white hover:bg-red-700 shadow-md shadow-red-200 transition-colors">
-            Retry Payment
+          <button className="flex-1 py-3 px-4 bg-blue-600 rounded-xl font-semibold text-white hover:bg-blue-700 shadow-md shadow-blue-200 transition-colors">
+            Send Receipt
           </button>
         </div>
 

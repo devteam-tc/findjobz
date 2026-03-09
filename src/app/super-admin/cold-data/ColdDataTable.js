@@ -1,5 +1,31 @@
 import React from 'react';
-import { FiUserCheck, FiCalendar } from 'react-icons/fi';
+import { FiUserCheck, FiCalendar, FiUser, FiBriefcase, FiUsers,FiDownload  } from 'react-icons/fi';
+
+
+// Function to get issue type color
+const getIssueTypeColor = (issueType) => {
+  const colors = {
+    'All Cold Data': 'bg-blue-100 text-blue-800',
+    'Payment Pending': 'bg-orange-100 text-orange-800',
+    'Registration Issues': 'bg-red-100 text-red-800',
+    'Email/OTP Failure': 'bg-purple-100 text-purple-800',
+    'Profile Incomplete': 'bg-yellow-100 text-yellow-800',
+    'Inactive Users': 'bg-gray-100 text-gray-800',
+    'Subscription Expired': 'bg-indigo-100 text-indigo-800',
+    'System Errors': 'bg-pink-100 text-pink-800'
+  };
+  return colors[issueType] || 'bg-gray-100 text-gray-800';
+};
+
+// Function to get role icon and color
+const getRoleIcon = (role) => {
+  const roles = {
+    'Client': { icon: FiUser, color: 'text-blue-600', bgColor: 'bg-blue-100' },
+    'Recruiter': { icon: FiBriefcase, color: 'text-green-600', bgColor: 'bg-green-100' },
+    'Franchise': { icon: FiUsers, color: 'text-purple-600', bgColor: 'bg-purple-100' }
+  };
+  return roles[role] || { icon: FiUserCheck, color: 'text-gray-600', bgColor: 'bg-gray-100' };
+};
 
 export default function ColdDataTable({
   filteredUsers,
@@ -16,29 +42,27 @@ export default function ColdDataTable({
   return (
     <>
       {/* Table Section */}
-      <div className="w-full bg-gray-100 border-t border-gray-200 px-6 py-4 flex items-center justify-between">
+      <div className="w-full px-6 py-4 flex items-center justify-between">
         <p className="text-sm text-gray-600">
           Showing <span className="font-medium">{filteredUsers.length}</span> of
-          <span className="font-medium">{coldUsers.length}</span> cold users
+          <span className="font-medium"> {coldUsers.length}</span> cold users
         </p>
         <button
           onClick={onExportResults}
           className="flex items-center gap-2 bg-white border border-gray-300 text-gray-700 text-sm px-4 py-2 rounded-lg shadow-sm hover:bg-gray-50 transition"
         >
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 16v-8m0 0l-3 3m3-3l3 3M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
-          </svg>
+          <FiDownload className="w-4 h-4" />
           Export Results
         </button>
       </div>
 
       {/* Users Table */}
-      <div className="bg-white rounded-lg shadow p-8 overflow-hidden">
+      <div className="bg-white rounded-2xl shadow p-8 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[800px]">
             <thead className="bg-gray-50 border-b border-gray-200">
               <tr>
-                <th className="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">
+                <th className="px-2 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">
                   <input
                     type="checkbox"
                     onChange={(e) => {
@@ -51,7 +75,7 @@ export default function ColdDataTable({
                     className="rounded border-gray-300"
                   />
                 </th>
-                <th className="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">
+                <th className="px-2 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">
                   User Name
                 </th>
                 <th className="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">
@@ -88,42 +112,48 @@ export default function ColdDataTable({
                       className="rounded border-gray-300"
                     />
                   </td>
-                  <td className="px-4 sm:px-6 py-4 whitespace-nowrap">
+                  <td className="px-2 sm:px-6 py-4 whitespace-nowrap">
                     <div className="text-sm font-medium text-gray-900">{user.name}</div>
                     <div className="text-xs sm:text-sm text-gray-500">{user.email}</div>
                   </td>
                   <td className="px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                     <div className="flex items-center gap-2">
-                      <FiUserCheck className="w-4 h-4 text-gray-600" />
+                      {(() => {
+                        const roleConfig = getRoleIcon(user.role);
+                        const Icon = roleConfig.icon;
+                        return (
+                          <Icon className={`w-8 h-8 ${roleConfig.color} ${roleConfig.bgColor} p-2 rounded-lg`} />
+                        );
+                      })()}
                       {user.role}
                     </div>
                   </td>
-                  <td className="px-4 sm:px-6 py-4 whitespace-nowrap">
-                    <span className="px-2 py-1 text-xs font-medium bg-orange-100 text-orange-800 rounded-full">
+                  <td className="px-2 sm:px-6 py-4 whitespace-nowrap">
+                    <span className={`px-2 py-1 text-xs font-medium rounded-full ${getIssueTypeColor(user.issueType)}`}>
                       {user.issueType}
                     </span>
                   </td>
-                  <td className="px-4 sm:px-6 py-4 text-sm text-gray-900 max-w-xs truncate">
+                  <td className="px-2 sm:px-6 py-4 text-sm text-gray-900 max-w-xs truncate">
                     <span className="hidden sm:inline">{user.issueDescription}</span>
                     <span className="sm:hidden">{user.issueDescription.substring(0, 30)}...</span>
                   </td>
-                  <td className="px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                  <td className="px-2 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                     <div className="flex items-center gap-2">
                       <FiCalendar className="w-4 h-4 text-gray-600" />
                       <span>{user.lastActivity}</span>
                     </div>
                   </td>
-                  <td className="px-4 sm:px-6 py-4 whitespace-nowrap">
+                  <td className="px-2 sm:px-6 py-4 whitespace-nowrap">
                     <span className={`px-2 py-1 text-xs font-medium rounded-full ${getPriorityColor(user.priority)}`}>
                       {user.priority}
                     </span>
                   </td>
-                  <td className="px-4 sm:px-6 py-4 whitespace-nowrap">
+                  <td className="px-2 sm:px-6 py-4 whitespace-nowrap">
                     <span className={`px-2 py-1 text-xs font-medium rounded-full ${getStatusColor(user.status)}`}>
                       {user.status}
                     </span>
                   </td>
-                  <td className="px-4 sm:px-6 py-4 whitespace-nowrap text-sm font-medium">
+                  <td className="px-2 sm:px-6 py-4 whitespace-nowrap text-sm font-medium">
                     <div className="flex gap-1 sm:gap-2">
                       <button
                         onClick={() => handleViewDetails(user)}
