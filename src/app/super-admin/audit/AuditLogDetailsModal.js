@@ -15,7 +15,7 @@ const AuditLogDetailsModal = ({
   if (!showModal || !selectedLog) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50">
+    <div className="fixed inset-0 bg-black bg-opacity-60 flex items-start justify-center z-50 pt-8 sm:pt-12 lg:pt-16">
       <div className="bg-white rounded-xl shadow-2xl w-full max-w-lg mx-4 border border-gray-200">
         <div className="p-6">
           {/* Modal Header */}
