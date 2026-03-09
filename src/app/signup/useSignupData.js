@@ -258,14 +258,6 @@ export const useSignupData = () => {
         setValidationError('Please fill all required fields');
         return;
       }
-    } else if (currentStep === 3) {
-      // Step 3 validation: goals (at least one goal should be selected)
-      const isStep3Valid = formData.goals && formData.goals.length > 0;
-      
-      if (!isStep3Valid) {
-        setValidationError('Please select at least one goal');
-        return;
-      }
     }
     
     if (currentStep < 3) setCurrentStep(currentStep + 1);

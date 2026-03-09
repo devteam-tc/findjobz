@@ -19,10 +19,8 @@ export const INITIAL_FORM_DATA = {
 };
 
 export const EXPERIENCE_LEVELS = [
-  { value: "entry", label: "Entry Level", description: "0-2 years" },
-  { value: "mid", label: "Mid Level", description: "3-5 years" },
-  { value: "senior", label: "Senior", description: "6-10 years" },
-  { value: "lead", label: "Lead/Principal", description: "10+ years" },
+  { value: "entry", label: "Freshers", description: "0-2 years" },
+  { value: "mid", label: "Experienced", description: "3-5 years" },
 ];
 
 export const GOALS = [

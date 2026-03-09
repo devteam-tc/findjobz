@@ -82,65 +82,7 @@ export default function Step2ProfessionalInfo({
           </div>
         )}
       </div>
-
-      <div className="mb-6">
-        <label
-          htmlFor="location"
-          className="block text-sm font-medium text-gray-700 mb-2"
-        >
-          Location
-        </label>
-        <div className="relative">
-          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-            <svg
-              className="h-5 w-5 text-gray-400"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-              />
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-              />
-            </svg>
-          </div>
-          <input
-            type="text"
-            id="location"
-            name="location"
-            value={formData.location}
-            onChange={handleChange}
-            className={`w-full pl-10 pr-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all duration-200 placeholder:text-gray-500 text-gray-500 ${
-              fieldErrors.location ? 'border-red-500' : 'border-gray-300'
-            }`}
-            placeholder="e.g., San Francisco, CA"
-            required
-          />
-        </div>
-        {fieldErrors.location && (
-          <span className="text-red-500 text-xs mt-1">{fieldErrors.location}</span>
-        )}
-        {formData.location && (
-          <div className="mt-1 text-xs">
-            <span className={formData.location.length >= 2 && formData.location.length <= 50 ? 'text-green-600' : 'text-red-600'}>
-              {formData.location.length >= 2 && formData.location.length <= 50 ? '✓' : '✗'} 
-              {formData.location.length < 2 ? `Minimum 2 characters (${formData.location.length}/2)` : 
-               formData.location.length > 50 ? `Maximum 50 characters (exceeds by ${formData.location.length - 50})` :
-               `${formData.location.length}/50 characters`}
-            </span>
-          </div>
-        )}
-      </div>
-
-      <div className="mb-8">
+ <div className="mb-8">
         <label className="block text-sm font-medium text-gray-700 mb-4">
           Experience Level
         </label>
@@ -169,6 +111,98 @@ export default function Step2ProfessionalInfo({
         )}
       </div>
 
+      {formData.experienceLevel === "entry" && (
+        <div className="mb-6">
+          <label
+            htmlFor="location"
+            className="block text-sm font-medium text-gray-700 mb-2"
+          >
+            Location
+          </label>
+          <div className="relative">
+            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <svg
+                className="h-5 w-5 text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+              </svg>
+            </div>
+            <input
+              type="text"
+              id="location"
+              name="location"
+              value={formData.location}
+              onChange={handleChange}
+              className={`w-full pl-10 pr-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all duration-200 placeholder:text-gray-500 text-gray-500 ${
+                fieldErrors.location ? 'border-red-500' : 'border-gray-300'
+              }`}
+              placeholder="e.g., San Francisco, CA"
+              required
+            />
+          </div>
+          {fieldErrors.location && (
+            <span className="text-red-500 text-xs mt-1">{fieldErrors.location}</span>
+          )}
+          {formData.location && (
+            <div className="mt-1 text-xs">
+              <span className={formData.location.length >= 2 && formData.location.length <= 50 ? 'text-green-600' : 'text-red-600'}>
+                {formData.location.length >= 2 && formData.location.length <= 50 ? '✓' : '✗'} 
+                {formData.location.length < 2 ? `Minimum 2 characters (${formData.location.length}/2)` : 
+                 formData.location.length > 50 ? `Maximum 50 characters (exceeds by ${formData.location.length - 50})` :
+                 `${formData.location.length}/50 characters`}
+              </span>
+            </div>
+          )}
+        </div>
+      )}
+
+      {formData.experienceLevel === "mid" && (
+        <div className="mb-6">
+          <label
+            htmlFor="resume"
+            className="block text-sm font-medium text-gray-700 mb-2"
+          >
+            Resume
+          </label>
+          <div className="relative">
+            <input
+              type="file"
+              id="resume"
+              name="resume"
+              accept=".pdf,.doc,.docx"
+              onChange={handleChange}
+              className={`w-full py-3 px-4 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all duration-200 ${
+                fieldErrors.resume ? 'border-red-500' : 'border-gray-300'
+              }`}
+              required
+            />
+          </div>
+          {fieldErrors.resume && (
+            <span className="text-red-500 text-xs mt-1">{fieldErrors.resume}</span>
+          )}
+          {formData.resume && (
+            <div className="mt-1 text-xs text-green-600">
+              ✓ {formData.resume.name} ({(formData.resume.size / 1024 / 1024).toFixed(2)} MB)
+            </div>
+          )}
+        </div>
+      )}
+
+     
       <div className="flex gap-4">
         <button
           type="button"
@@ -182,7 +216,7 @@ export default function Step2ProfessionalInfo({
           onClick={onNextStep}
           className="flex-1 bg-blue-500 text-white py-3 px-6 rounded-lg hover:bg-blue-600 transition-all duration-200 font-medium shadow-md hover:shadow-lg"
         >
-          Continue →
+          Complete Setup →
         </button>
       </div>
     </div>

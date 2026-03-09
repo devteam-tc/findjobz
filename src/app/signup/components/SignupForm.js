@@ -2,7 +2,6 @@ import Link from "next/link";
 import StepProgress from './StepProgress';
 import Step1BasicInfo from './steps/Step1BasicInfo';
 import Step2ProfessionalInfo from './steps/Step2ProfessionalInfo';
-import Step3Goals from './steps/Step3Goals';
 
 export default function SignupForm({ 
   currentStep,
@@ -174,22 +173,13 @@ export default function SignupForm({
                 formData={formData}
                 handleChange={handleChange}
                 onExperienceLevelSelect={onExperienceLevelSelect}
-                onNextStep={onNextStep}
+                onNextStep={onCompleteSetup}
                 onPrevStep={onPrevStep}
                 currentMainStage={currentMainStage}
                 fieldErrors={fieldErrors}
               />
             )}
 
-            {currentStep === 3 && (
-              <Step3Goals
-                formData={formData}
-                onGoalToggle={onGoalToggle}
-                onCompleteSetup={onCompleteSetup}
-                onPrevStep={onPrevStep}
-                fieldErrors={fieldErrors}
-              />
-            )}
           </form>
 
           <div className="text-center mt-6 text-sm text-gray-600">
