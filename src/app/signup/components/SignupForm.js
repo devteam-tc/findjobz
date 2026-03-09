@@ -1,4 +1,5 @@
 import Link from "next/link";
+import StepProgress from './StepProgress';
 import Step1BasicInfo from './steps/Step1BasicInfo';
 import Step2ProfessionalInfo from './steps/Step2ProfessionalInfo';
 import Step3Goals from './steps/Step3Goals';
@@ -15,7 +16,9 @@ export default function SignupForm({
   onPrevStep,
   onCompleteSetup,
   currentMainStage,
-  handleSubmit
+  handleSubmit,
+  validationError,
+  fieldErrors
 }) {
   return (
     <div className="flex flex-col lg:flex-row bg-white p-4 sm:p-6 lg:p-8 gap-6 lg:gap-8 min-h-screen">
@@ -129,6 +132,31 @@ export default function SignupForm({
             </div>
           )}
 
+          {/* 3 Progress Bars */}
+          <StepProgress currentStep={currentStep} />
+
+          {/* Validation Error Message */}
+          {validationError && (
+            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+              <div className="flex items-center">
+                <svg
+                  className="w-5 h-5 text-red-500 mr-2"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+                <span className="text-red-700 text-sm font-medium">{validationError}</span>
+              </div>
+            </div>
+          )}
+
           <form onSubmit={handleSubmit}>
             {currentStep === 1 && (
               <Step1BasicInfo
@@ -137,6 +165,7 @@ export default function SignupForm({
                 showPassword={showPassword}
                 setShowPassword={setShowPassword}
                 onNextStep={onNextStep}
+                fieldErrors={fieldErrors}
               />
             )}
 
@@ -148,6 +177,7 @@ export default function SignupForm({
                 onNextStep={onNextStep}
                 onPrevStep={onPrevStep}
                 currentMainStage={currentMainStage}
+                fieldErrors={fieldErrors}
               />
             )}
 
@@ -157,11 +187,12 @@ export default function SignupForm({
                 onGoalToggle={onGoalToggle}
                 onCompleteSetup={onCompleteSetup}
                 onPrevStep={onPrevStep}
+                fieldErrors={fieldErrors}
               />
             )}
           </form>
 
-          <div className="text-center mt-6 text-sm">
+          <div className="text-center mt-6 text-sm text-gray-600">
             Already have an account?{" "}
             <Link
               href="/login"

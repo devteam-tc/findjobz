@@ -3,7 +3,12 @@ const nextConfig = {
   /* config options here */
   reactCompiler: true,
   images: {
-    domains: ['picsum.photos'],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'picsum.photos',
+      },
+    ],
   },
 };
 

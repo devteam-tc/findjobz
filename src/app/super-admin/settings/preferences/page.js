@@ -7,8 +7,7 @@ import { usePathname } from 'next/navigation';
 
 // Preferences page for superadmin settings
 
-const selectStyles =
-  'w-1/2 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500';
+const selectStyles = 'w-1/ rounded-md border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500';
 
 const checkboxStyles = 'h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500';
 
@@ -76,85 +75,89 @@ export default function PreferencesPage() {
             </Link>
           </div>
 
-          <section className="bg-white rounded-2xl shadow-sm border border-slate-200 max-w-3xl mx-auto">
-            <div className="px-6 pt-6 pb-4 border-b border-slate-200">
-              <h2 className="text-sm font-semibold text-slate-900">System Preferences</h2>
-              <p className="mt-1 text-xs text-slate-500 max-w-md">
-                Choose your default language, timezone, date format, and which email updates you want to
-                receive.
-              </p>
-            </div>
-
-            <form className="px-6 pb-6 pt-4 space-y-6">
-              <div className="grid grid-cols-1 gap-4">
+          <div className="max-w-1xl">
+            <section className="bg-white rounded-2xl shadow-sm border border-slate-200">
+              <div className="flex items-start justify-between gap-4 px-6 pt-6 pb-4 border-b border-slate-200">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1.5">Language</label>
-                  <select defaultValue="en-us" className={selectStyles}>
-                    {LANGUAGES.map((lang) => (
-                      <option key={lang.value} value={lang.value}>
-                        {lang.label}
+                  <h2 className="text-sm font-semibold text-slate-900">System Preferences</h2>
+                  <p className="mt-1 text-xs text-slate-500 max-w-md">
+                    Choose your default language, timezone, date format, and which email updates you want to
+                    receive.
+                  </p>
+                </div>
+              </div>
+
+              <div className="px-6 pb-6 pt-4 space-y-6">
+                <div className="grid grid-cols-1 gap-4">
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1.5">Language</label>
+                    <select defaultValue="en-us" className={selectStyles}>
+                      {LANGUAGES.map((lang) => (
+                        <option key={lang.value} value={lang.value}>
+                          {lang.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-slate-700 mb-1.5">Timezone</label>
+                    <select defaultValue="utc-5" className={selectStyles}>
+                      {TIMEZONES.map((tz) => (
+                        <option key={tz.value} value={tz.value}>
+                          {tz.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 mb-1.5">Date Format</label>
+                  <select defaultValue="mmddyyyy" className={selectStyles}>
+                    {DATE_FORMATS.map((format) => (
+                      <option key={format.value} value={format.value}>
+                        {format.label}
                       </option>
                     ))}
                   </select>
                 </div>
+
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1.5">Timezone</label>
-                  <select defaultValue="utc-5" className={selectStyles}>
-                    {TIMEZONES.map((tz) => (
-                      <option key={tz.value} value={tz.value}>
-                        {tz.label}
-                      </option>
+                  <h3 className="text-sm font-medium text-slate-900 mb-3">Email Notifications</h3>
+                  <div className="space-y-3">
+                    {EMAIL_OPTIONS.map((opt) => (
+                      <label
+                        key={opt.id}
+                        className="flex items-start gap-3 text-sm text-slate-700 cursor-pointer"
+                      >
+                        <input
+                          type="checkbox"
+                          defaultChecked={opt.checked}
+                          className={checkboxStyles}
+                        />
+                        <span>{opt.label}</span>
+                      </label>
                     ))}
-                  </select>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-start gap-3 border-t border-slate-100 pt-4">
+                  <button
+                    type="submit"
+                    className="px-5 py-2.5 rounded-lg bg-[#1677FF] text-sm font-semibold text-white shadow-sm hover:bg-[#125fcb]"
+                  >
+                    Save Changes
+                  </button>
+                  <button
+                    type="button"
+                    className="px-4 py-2.5 rounded-lg bg-slate-50 text-sm font-medium text-slate-700 hover:bg-slate-100"
+                  >
+                    Cancel
+                  </button>
                 </div>
               </div>
-
-              <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1.5">Date Format</label>
-                <select defaultValue="mmddyyyy" className={selectStyles}>
-                  {DATE_FORMATS.map((format) => (
-                    <option key={format.value} value={format.value}>
-                      {format.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <h3 className="text-sm font-medium text-slate-900 mb-3">Email Notifications</h3>
-                <div className="space-y-3">
-                  {EMAIL_OPTIONS.map((opt) => (
-                    <label
-                      key={opt.id}
-                      className="flex items-start gap-3 text-sm text-slate-700 cursor-pointer"
-                    >
-                      <input
-                        type="checkbox"
-                        defaultChecked={opt.checked}
-                        className={checkboxStyles}
-                      />
-                      <span>{opt.label}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-start gap-3 border-t border-slate-100 pt-4">
-                <button
-                  type="submit"
-                  className="px-5 py-2.5 rounded-lg bg-[#1677FF] text-sm font-semibold text-white shadow-sm hover:bg-[#125fcb]"
-                >
-                  Save Changes
-                </button>
-                <button
-                  type="button"
-                  className="px-4 py-2.5 rounded-lg bg-slate-50 text-sm font-medium text-slate-700 hover:bg-slate-100"
-                >
-                  Cancel
-                </button>
-              </div>
-            </form>
-          </section>
+            </section>
+          </div>
         </div>
       </div>
     </>

@@ -43,12 +43,16 @@ export default function RecruitersPage() {
   };
 
   const handleViewDelete = () => {
-    deleteRecruiter(viewUser.id);
-    closeView();
+    if (viewUser && viewUser.id) {
+      deleteRecruiter(viewUser.id);
+      closeView();
+    }
   };
 
   const handleViewSuspend = () => {
-    suspendRecruiter(viewUser.id);
+    if (viewUser && viewUser.id) {
+      suspendRecruiter(viewUser.id);
+    }
   };
 
   return (
