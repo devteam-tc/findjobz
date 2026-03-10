@@ -125,9 +125,9 @@ export default function ContactUs() {
     <>
     <Header/>
     <div className="min-h-screen bg-slate-50 py-1 px-4 pb-8">
-      <div className="max-w-6xl mx-auto flex flex-col gap-8">
+      <div className="max-w-6xl mx-auto flex flex-col gap-4">
         {/* Contact Form Section */}
-        <section className=" p-12 md:p-20 sm:p-6">
+        <section className=" p-6 md:p-12 sm:p-4">
           <div className="flex flex-row justify-between text-start mb-12">
             <div>
             <p className='text-[#152A5B] font-sans'>Get Started</p>
@@ -168,7 +168,7 @@ export default function ContactUs() {
                       onChange={handleChange}
                       placeholder="Enter your name"
                       maxLength={50}
-                      className={`w-full px-0 py-3 text-gray-500 border-0 border-b-2 bg-transparent text-base outline-none transition-all duration-200 placeholder:text-gray-400 focus:border-blue-500 ${
+                      className={`w-full px-0 py-3 text-gray-500 border-0 border-b-2 bg-transparent text-sm outline-none transition-all duration-200 placeholder:text-gray-400 focus:border-blue-500 ${
                         errors.name ? 'border-red-500' : 'border-gray-300'
                       }`}
                       required
@@ -179,7 +179,7 @@ export default function ContactUs() {
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    <label className="font-semibold text-gray-700 text-sm">Email Address</label>
+                    <label className="font-semibold text-gray-700 text-sm">Email address</label>
                     <input
                       type="email"
                       name="email"
@@ -187,7 +187,7 @@ export default function ContactUs() {
                       onChange={handleChange}
                       placeholder="Enter your email"
                       maxLength={50}
-                      className={`w-full px-0 py-3 text-gray-500 border-0 border-b-2 bg-transparent text-base outline-none transition-all duration-200 placeholder:text-gray-400 focus:border-blue-500 ${
+                      className={`w-full px-0 py-3 text-gray-500 border-0 border-b-2 bg-transparent text-sm outline-none transition-all duration-200 placeholder:text-gray-400 focus:border-blue-500 ${
                         errors.email ? 'border-red-500' : 'border-gray-300'
                       }`}
                       required
@@ -198,7 +198,7 @@ export default function ContactUs() {
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    <label className="font-semibold text-gray-700 text-sm">Phone Number</label>
+                    <label className="font-semibold text-gray-700 text-sm">Phone number</label>
                     <input
                       type="tel"
                       name="phone"
@@ -206,7 +206,7 @@ export default function ContactUs() {
                       onChange={handleChange}
                       placeholder="Enter your phone number"
                       maxLength={10}
-                      className={`w-full px-0 py-3 text-gray-500 border-0 border-b-2 bg-transparent text-base outline-none transition-all duration-200 placeholder:text-gray-400 focus:border-blue-500 ${
+                      className={`w-full px-0 py-3 text-gray-500 border-0 border-b-2 bg-transparent text-sm outline-none transition-all duration-200 placeholder:text-gray-400 focus:border-blue-500 ${
                         errors.phone ? 'border-red-500' : 'border-gray-300'
                       }`}
                     />
@@ -224,7 +224,7 @@ export default function ContactUs() {
                     onChange={handleChange}
                     placeholder="Enter your message"
                     maxLength={200}
-                    className={`w-full px-0 py-3 text-gray-500 border-0 border-b-2 bg-transparent text-base outline-none transition-all duration-200 placeholder:text-gray-400 min-h-[100px] resize-y focus:border-blue-500 ${
+                    className={`w-full px-0 py-3 text-gray-500 border-0 border-b-2 bg-transparent text-sm outline-none transition-all duration-200 placeholder:text-gray-400 min-h-[100px] resize-y focus:border-blue-500 ${
                       errors.message ? 'border-red-500' : 'border-gray-300'
                     }`}
                     required

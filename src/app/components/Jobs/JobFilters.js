@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { FiSearch, FiMapPin, FiFilter, FiX, FiChevronDown } from 'react-icons/fi';
 
 export default function JobFilters({
@@ -23,6 +23,19 @@ export default function JobFilters({
 }) {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [salaryRange, setSalaryRange] = useState({ min: 0, max: 9999 });
+  
+  // Refs for auto-focus functionality
+  const minHandleRef = useRef(null);
+  const maxHandleRef = useRef(null);
+  const sliderTrackRef = useRef(null);
+
+  // Auto-focus on min handle when component mounts
+  useEffect(() => {
+    if (minHandleRef.current) {
+      minHandleRef.current.focus();
+    }
+  }, []);
+
   const filterOptions = {
     location: ['New York', 'San Francisco', 'Remote', 'Boston', 'Seattle'],
     category: ['Commerce', 'Telecommunications', 'Hotels & Tourism', 'Education', 'Financial Services'],
@@ -91,7 +104,7 @@ export default function JobFilters({
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="w-full pl-9 bg-white sm:pl-10 pr-3 py-1.5 sm:py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm text-gray-900 placeholder:text-gray-400"
-                  autoFocus={false}
+                  autoFocus={true}
                 />
               </div>
             </div>
@@ -268,38 +281,55 @@ export default function JobFilters({
                     
                     {/* Min Handle */}
                     <div 
-                      className="absolute w-5 h-5 bg-[#0163D6] rounded-full shadow-md cursor-grab top-1/2 -translate-y-1/2 hover:scale-110 transition-all duration-150"
+                      ref={minHandleRef}
+                      className="absolute w-5 h-5 bg-[#0163D6] rounded-full shadow-md cursor-grab top-1/2 -translate-y-1/2 hover:scale-110 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
                       style={{ left: `calc(${(salaryRange.min / 9999) * 100}% - 10px)` }}
+                      tabIndex={0}
                       onMouseDown={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+                          e.preventDefault();
+                          setSalaryRange(prev => ({ ...prev, min: Math.max(0, prev.min - 100) }));
+                        } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+                          e.preventDefault();
+                          setSalaryRange(prev => ({ ...prev, min: Math.min(prev.max - 1, prev.min + 100) }));
+                        }
                       }}
                     />
                     
                     {/* Max Handle */}
                     <div 
-                      className="absolute w-5 h-5 bg-[#0163D6] rounded-full shadow-md cursor-grab top-1/2 -translate-y-1/2 hover:scale-110 transition-all duration-150"
+                      ref={maxHandleRef}
+                      className="absolute w-5 h-5 bg-[#0163D6] rounded-full shadow-md cursor-grab top-1/2 -translate-y-1/2 hover:scale-110 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
                       style={{ left: `calc(${(salaryRange.max / 9999) * 100}% - 10px)` }}
+                      tabIndex={0}
                       onMouseDown={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+                          e.preventDefault();
+                          setSalaryRange(prev => ({ ...prev, max: Math.max(prev.min + 1, prev.max - 100) }));
+                        } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+                          e.preventDefault();
+                          setSalaryRange(prev => ({ ...prev, max: Math.min(9999, prev.max + 100) }));
+                        }
                       }}
                     />
                   </div>
                 </div>
                 <div className="flex justify-between items-center">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs sm:text-sm text-gray-600">Min:</span>
-                    <span className="text-xs sm:text-sm font-medium text-gray-800">₹{salaryRange.min.toLocaleString()}</span>
+                    <span className="text-xs sm:text-sm text-gray-600">₹0 - ₹9999</span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs sm:text-sm text-gray-600">Max:</span>
-                    <span className="text-xs sm:text-sm font-medium text-gray-800">₹{salaryRange.max.toLocaleString()}</span>
-                  </div>
+                  <button className="bg-[#0163D6] text-white px-3 py-1 sm:px-4 sm:py-1.5 rounded-md hover:bg-blue-600 transition-colors text-xs sm:text-sm">
+                    Apply
+                  </button>
                 </div>
-                <button className="w-full bg-[#0163D6] text-white py-1.5 sm:py-2 rounded-md hover:bg-blue-600 transition-colors text-xs sm:text-sm">
-                  Apply
-                </button>
               </div>
             </div>
 

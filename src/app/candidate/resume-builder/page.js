@@ -15,6 +15,7 @@ import "./resume-fix.css";
 
 export default function ResumeBuilderPage() {
   const [activeTab, setActiveTab] = useState("personal");
+  const [isSaving, setIsSaving] = useState(false);
   const [resumeData, setResumeData] = useState({
     personal: {
       fullName: "",
@@ -29,6 +30,256 @@ export default function ResumeBuilderPage() {
     education: [],
     skills: [],
   });
+
+  // Load saved data on component mount
+  React.useEffect(() => {
+    const savedData = localStorage.getItem('resumeData');
+    if (savedData) {
+      try {
+        const parsedData = JSON.parse(savedData);
+        setResumeData(parsedData);
+      } catch (error) {
+        console.error('Error loading saved resume data:', error);
+      }
+    }
+  }, []);
+
+  // Save resume data to localStorage
+  const handleSave = async () => {
+    setIsSaving(true);
+    try {
+      localStorage.setItem('resumeData', JSON.stringify(resumeData));
+      // Simulate save delay for better UX
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      alert('Resume saved successfully!');
+    } catch (error) {
+      console.error('Error saving resume data:', error);
+      alert('Error saving resume. Please try again.');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  // Download resume in different formats
+  const handleDownload = (format) => {
+    const resumeHTML = generateResumeHTML();
+    
+    if (format === 'pdf') {
+      // Create downloadable HTML file for PDF conversion
+      const htmlContent = `
+        <!DOCTYPE html>
+        <html>
+          <head>
+            <title>${resumeData.personal.fullName || 'Resume'} - PDF</title>
+            <style>
+              body {
+                font-family: 'Arial', sans-serif;
+                line-height: 1.6;
+                color: #333;
+                max-width: 800px;
+                margin: 0 auto;
+                padding: 20px;
+              }
+              .header {
+                text-align: center;
+                border-bottom: 2px solid #333;
+                padding-bottom: 20px;
+                margin-bottom: 30px;
+              }
+              .name {
+                font-size: 28px;
+                font-weight: bold;
+                margin-bottom: 5px;
+              }
+              .title {
+                font-size: 18px;
+                color: #666;
+                margin-bottom: 15px;
+              }
+              .contact {
+                font-size: 14px;
+                color: #666;
+              }
+              .section {
+                margin-bottom: 25px;
+              }
+              .section-title {
+                font-size: 20px;
+                font-weight: bold;
+                color: #333;
+                border-left: 4px solid #007acc;
+                padding-left: 10px;
+                margin-bottom: 15px;
+              }
+              .job-title {
+                font-weight: bold;
+                font-size: 16px;
+              }
+              .company {
+                font-style: italic;
+                color: #666;
+              }
+              .date {
+                font-size: 14px;
+                color: #666;
+                float: right;
+              }
+              .skills {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+              }
+              .skill {
+                background: #f0f0f0;
+                padding: 4px 8px;
+                border-radius: 4px;
+                font-size: 14px;
+              }
+              @page {
+                margin: 0.5in;
+                size: A4;
+              }
+            </style>
+          </head>
+          <body>
+            ${resumeHTML}
+          </body>
+        </html>
+      `;
+      
+      // Create blob and download
+      const blob = new Blob([htmlContent], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${resumeData.personal.fullName || 'Resume'}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      
+      alert('HTML file downloaded! You can open it in your browser and use "Print > Save as PDF" to create a PDF.');
+    } else if (format === 'docx') {
+      // For DOCX, create a simple text file for now
+      const textContent = generateResumeText();
+      const blob = new Blob([textContent], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${resumeData.personal.fullName || 'Resume'}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      
+      alert('DOCX download would require additional libraries. Downloaded as text file instead.');
+    }
+  };
+
+  // Generate HTML content for the resume
+  const generateResumeHTML = () => {
+    const { personal, experience, education, skills } = resumeData;
+    
+    return `
+      <div class="header">
+        <div class="name">${personal.fullName || 'Your Name'}</div>
+        <div class="title">${personal.professionalTitle || 'Professional Title'}</div>
+        <div class="contact">
+          ${personal.email ? personal.email : ''} ${personal.phone ? '• ' + personal.phone : ''} ${personal.location ? '• ' + personal.location : ''}
+        </div>
+      </div>
+      
+      ${personal.summary ? `
+      <div class="section">
+        <div class="section-title">SUMMARY</div>
+        <p>${personal.summary}</p>
+      </div>
+      ` : ''}
+      
+      ${experience.length > 0 ? `
+      <div class="section">
+        <div class="section-title">EXPERIENCE</div>
+        ${experience.map(exp => `
+          <div style="margin-bottom: 20px;">
+            <div class="job-title">${exp.position || 'Position'}</div>
+            <div class="company">${exp.company || 'Company'}</div>
+            <div class="date">${exp.startDate ? formatDate(exp.startDate) : ''} - ${exp.current ? 'Present' : exp.endDate ? formatDate(exp.endDate) : ''}</div>
+            <div style="clear: both;"></div>
+            ${exp.description ? `<p style="margin-top: 8px;">${exp.description}</p>` : ''}
+          </div>
+        `).join('')}
+      </div>
+      ` : ''}
+      
+      ${education.length > 0 ? `
+      <div class="section">
+        <div class="section-title">EDUCATION</div>
+        ${education.map(edu => `
+          <div style="margin-bottom: 15px;">
+            <div class="job-title">${edu.degree || 'Degree'}</div>
+            <div class="company">${edu.fieldOfStudy || 'Field of Study'}</div>
+            <div class="date">${edu.startDate ? formatDate(edu.startDate) : ''} - ${edu.current ? 'Present' : edu.endDate ? formatDate(edu.endDate) : ''}</div>
+            <div style="clear: both;"></div>
+          </div>
+        `).join('')}
+      </div>
+      ` : ''}
+      
+      ${skills.length > 0 ? `
+      <div class="section">
+        <div class="section-title">SKILLS</div>
+        <div class="skills">
+          ${skills.map(skill => `<span class="skill">${skill.name || 'Skill'}</span>`).join('')}
+        </div>
+      </div>
+      ` : ''}
+    `;
+  };
+
+  // Generate text content for the resume (for DOCX/text download)
+  const generateResumeText = () => {
+    const { personal, experience, education, skills } = resumeData;
+    
+    let text = `${personal.fullName || 'Your Name'}\n`;
+    text += `${personal.professionalTitle || 'Professional Title'}\n\n`;
+    
+    if (personal.email || personal.phone || personal.location) {
+      text += `${personal.email || ''} ${personal.phone ? '| ' + personal.phone : ''} ${personal.location ? '| ' + personal.location : ''}\n\n`;
+    }
+    
+    if (personal.summary) {
+      text += `SUMMARY\n${personal.summary}\n\n`;
+    }
+    
+    if (experience.length > 0) {
+      text += `EXPERIENCE\n\n`;
+      experience.forEach(exp => {
+        text += `${exp.position || 'Position'}\n`;
+        text += `${exp.company || 'Company'}\n`;
+        text += `${exp.startDate ? formatDate(exp.startDate) : ''} - ${exp.current ? 'Present' : exp.endDate ? formatDate(exp.endDate) : ''}\n`;
+        if (exp.description) {
+          text += `${exp.description}\n`;
+        }
+        text += `\n`;
+      });
+    }
+    
+    if (education.length > 0) {
+      text += `EDUCATION\n\n`;
+      education.forEach(edu => {
+        text += `${edu.degree || 'Degree'}\n`;
+        text += `${edu.fieldOfStudy || 'Field of Study'}\n`;
+        text += `${edu.startDate ? formatDate(edu.startDate) : ''} - ${edu.current ? 'Present' : edu.endDate ? formatDate(edu.endDate) : ''}\n\n`;
+      });
+    }
+    
+    if (skills.length > 0) {
+      text += `SKILLS\n`;
+      text += skills.map(skill => skill.name || 'Skill').join(', ') + '\n';
+    }
+    
+    return text;
+  };
 
   const tabs = [
     { id: "personal", label: "Personal", icon: "👤" },
@@ -131,7 +382,12 @@ export default function ResumeBuilderPage() {
       <Header />
       
       {/* Resume Builder Header */}
-      <ResumeBuilder />
+      <ResumeBuilder 
+        onSave={handleSave}
+        isSaving={isSaving}
+        onDownload={handleDownload}
+        resumeTitle={resumeData.personal.fullName || "Untitled Resume"}
+      />
 
       <style jsx>{`
         .slider::-webkit-slider-thumb {

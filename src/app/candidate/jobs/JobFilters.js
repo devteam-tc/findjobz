@@ -289,12 +289,7 @@ export default function JobFilters({
                 </div>
                 <div className="flex justify-between items-center">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs sm:text-sm text-gray-600">Min:</span>
-                    <span className="text-xs sm:text-sm font-medium text-gray-800">₹{salaryRange.min.toLocaleString()}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs sm:text-sm text-gray-600">Max:</span>
-                    <span className="text-xs sm:text-sm font-medium text-gray-800">₹{salaryRange.max.toLocaleString()}</span>
+                    <span className="text-xs sm:text-sm text-gray-600">₹0 - ₹9999</span>
                   </div>
                 </div>
                 <button className="w-full bg-blue-500 text-white py-1.5 sm:py-2 rounded-md hover:bg-blue-600 transition-colors text-xs sm:text-sm">

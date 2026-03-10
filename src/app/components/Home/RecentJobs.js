@@ -188,13 +188,7 @@ export default function RecentJobs({ isJobsPage = false }) {
     <section className="py-12 sm:py-16 bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 sm:mb-8 gap-4">
-          <div>
-            <h2 className="text-4xl sm:text-5xl font-bold text-[#152A5B] mb-2">
-              Recent Jobs Available
-            </h2>
-            <p className="text-sm sm:text-base text-gray-600">At eu lobortis pretium tincidunt amet lacus ut aenean aliquet</p>
-          </div>
+        <div className="flex justify-end mb-6 sm:mb-8">
           
           {/* Conditional Header Content */}
           {isJobsPage ? (
@@ -258,7 +252,6 @@ export default function RecentJobs({ isJobsPage = false }) {
                   <div className="flex justify-between items-center mb-3">
                     <span className="text-[#0163D6] text-xs sm:text-sm bg-[#E7F0FA] px-2 py-1 rounded">{job.time}</span>
                     <div className="flex items-center gap-1">
-                      <span className="text-xs text-gray-500">#{(currentPage - 1) * jobsPerPage + index + 1}</span>
                       <img src="/assets/home/saveIcon.svg" alt="Save icon" className="w-4 h-4 sm:w-5 sm:h-5 text-gray-400 hover:text-blue-500 cursor-pointer transition-colors" />
                     </div>
                   </div>
@@ -267,12 +260,12 @@ export default function RecentJobs({ isJobsPage = false }) {
                   <div className="flex items-start sm:items-center space-x-3 mb-4">
                     {/* profile image */}
                     <div
-                      className={`w-8 h-8 sm:w-10 sm:h-10 ${job.logoColor} rounded-full flex items-center justify-center flex-shrink-0`}
+                      className={`w-8 h-8 sm:w-10 sm:h-10 ${job.logoColor} rounded-full flex items-center justify-center flex-shrink-0 mt-1`}
                     >
                       <job.icon className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
                     </div>
                     {/* Company Details */}
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0">
                       <h3
                         className="text-lg sm:text-xl font-semibold text-gray-800 mb-1 hover:text-blue-500 cursor-pointer transition-colors"
                         onClick={() => handleJobDetails(job)}
@@ -336,39 +329,47 @@ export default function RecentJobs({ isJobsPage = false }) {
 
         {/* Pagination */}
         <div className="flex justify-between items-center mt-8">
-          <button
-            onClick={handlePrevPage}
-            disabled={currentPage === 1}
-            className="flex items-center gap-2 px-4 py-2 text-gray-600 hover:text-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          >
-            <FaChevronLeft />
-            Previous
-          </button>
-
-          <div className="flex items-center gap-2">
-            {[...Array(Math.ceil(jobs.length / jobsPerPage))].map((_, index) => (
+          {currentPage > 1 && (
+            <div className="border border-gray-300 rounded-lg px-4 py-2 bg-white hover:bg-gray-50 transition-colors">
               <button
-                key={index}
-                onClick={() => setCurrentPage(index + 1)}
-                className={`w-8 h-8 rounded-full text-sm font-medium transition-colors ${
-                  currentPage === index + 1
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-                }`}
+                onClick={handlePrevPage}
+                className="flex items-center gap-2 text-gray-600 hover:text-gray-800 transition-colors"
               >
-                {index + 1}
+                <FaChevronLeft />
+                Previous
               </button>
-            ))}
+            </div>
+          )}
+
+          <div className="flex-1 flex justify-center">
+            <div className="flex items-center gap-2">
+              {[...Array(Math.ceil(jobs.length / jobsPerPage))].map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentPage(index + 1)}
+                  className={`w-8 h-8 rounded-md text-sm font-medium transition-colors ${
+                    currentPage === index + 1
+                      ? 'bg-blue-600 text-white'
+                      : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                  }`}
+                >
+                  {index + 1}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <button
-            onClick={handleNextPage}
-            disabled={currentPage === Math.ceil(jobs.length / jobsPerPage)}
-            className="flex items-center gap-2 px-4 py-2 text-gray-600 hover:text-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          >
-            Next
-            <FaChevronRight />
-          </button>
+          {currentPage < Math.ceil(jobs.length / jobsPerPage) && (
+            <div className="border border-gray-300 rounded-lg px-4 py-2 bg-white hover:bg-gray-50 transition-colors">
+              <button
+                onClick={handleNextPage}
+                className="flex items-center gap-2 text-gray-600 hover:text-gray-800 transition-colors"
+              >
+                Next
+                <FaChevronRight />
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </section>

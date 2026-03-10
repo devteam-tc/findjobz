@@ -299,7 +299,8 @@ export const useSignupData = () => {
     setValidationError('');
     setFieldErrors(prev => ({ ...prev, verificationCode: '' }));
     
-    setCurrentMainStage(3);
+    // Skip secure account page and go directly to welcome page
+    setCurrentMainStage(5);
   };
 
   const handleEnable2FA = () => {
