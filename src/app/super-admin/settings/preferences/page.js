@@ -3,6 +3,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { FiUser } from "react-icons/fi";
+import { LuShield } from "react-icons/lu";
+import { LuSettings } from "react-icons/lu";
 
 
 // Preferences page for superadmin settings
@@ -64,15 +67,24 @@ export default function PreferencesPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2 border-b border-slate-200 mb-6">
+          <div className="flex flex-wrap gap-0 border-b border-slate-200 mb-6">
             <Link href="/super-admin/settings" className={tabClass('/super-admin/settings')}>
-              Profile
+              <div className="flex items-center">
+                <FiUser className="w-4 h-4 mr-2 flex-shrink-0" />
+                <span>Profile</span>
+              </div>
             </Link>
             <Link href="/super-admin/settings/security" className={tabClass('/super-admin/settings/security')}>
-              Security
+              <div className="flex items-center">
+                <LuShield className="w-4 h-4 mr-2 flex-shrink-0" />
+                <span>Security</span>
+              </div>
             </Link>
             <Link href="/super-admin/settings/preferences" className={tabClass('/super-admin/settings/preferences')}>
-              Preferences
+              <div className="flex items-center">
+                <LuSettings className="w-4 h-4 mr-2 flex-shrink-0" />
+                <span>Preferences</span>
+              </div>
             </Link>
           </div>
 

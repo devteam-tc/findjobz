@@ -19,6 +19,7 @@ export default function PlanForm({ form, errors, onChange }) {
           name="name"
           value={form.name}
           onChange={onChange}
+          placeholder="e.g., Professional Plan"
           className={getInputClassName('name')}
         />
         {errors.name && <p className="mt-1.5 text-sm text-red-600">{errors.name}</p>}
@@ -30,6 +31,7 @@ export default function PlanForm({ form, errors, onChange }) {
           name="description"
           value={form.description}
           onChange={onChange}
+          placeholder="Describe the plan benefits..."
           rows={3}
           className="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-200"
         />
@@ -38,11 +40,11 @@ export default function PlanForm({ form, errors, onChange }) {
       <div className="grid grid-cols-2 gap-4">
         <div>
           <label className="mb-1.5 block text-sm font-medium text-gray-700">
-            Price (USD) <span className="text-red-500">*</span>
+            Price<span className="text-red-500">*</span>
           </label>
           <div className="relative">
             <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-500">
-              $
+              $79
             </span>
             <input
               name="price"
@@ -76,7 +78,7 @@ export default function PlanForm({ form, errors, onChange }) {
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-gray-700">Billing Type</label>
+          <label className="mb-1.5 block text-sm font-medium text-gray-700">Type</label>
           <select
             name="type"
             value={form.type}
@@ -91,12 +93,13 @@ export default function PlanForm({ form, errors, onChange }) {
 
         <div>
           <label className="mb-1.5 block text-sm font-medium text-gray-700">
-            Credits <span className="text-red-500">*</span>
+            Credits Offered <span className="text-red-500">*</span>
           </label>
           <input
             name="credits"
             value={form.credits}
             onChange={onChange}
+            placeholder='e.g., 500'
             className={getInputClassName('credits')}
           />
           {errors.credits && <p className="mt-1.5 text-sm text-red-600">{errors.credits}</p>}
@@ -105,7 +108,7 @@ export default function PlanForm({ form, errors, onChange }) {
 
       {/* Features - disabled / read-only in this version */}
       <div>
-        <label className="mb-2 block text-sm font-medium text-gray-700">Included Features</label>
+        <label className="mb-2 block text-sm font-medium text-gray-700">Features</label>
         <div className="grid grid-cols-1 gap-2.5 opacity-70">
           {ALL_FEATURES.map((feature) => (
             <label key={feature} className="flex items-center gap-2.5">
@@ -130,7 +133,7 @@ export default function PlanForm({ form, errors, onChange }) {
             readOnly
             className="h-4 w-4 rounded border-gray-300 text-indigo-600"
           />
-          <span className="text-sm font-medium text-gray-700">Active / Visible to users</span>
+          <span className="text-sm font-medium text-gray-700">Set as Active</span>
         </label>
       </div>
     </div>

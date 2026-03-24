@@ -12,7 +12,7 @@ export default function EditPlanModal({
   if (!isOpen) return null;
 
   return (
-    <BaseModal title="Edit Plan" onClose={onClose}>
+    <BaseModal title="Edit Subscription Plan" onClose={onClose}>
       <PlanForm
         form={form}
         errors={errors}

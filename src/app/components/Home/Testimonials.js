@@ -83,7 +83,7 @@ export default function Testimonials() {
           </p>
         </div>
 
-        {/* Testimonials Grid */}
+        {/* Carousel Container */}
         <div className="relative">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {visibleTestimonials.map((testimonial) => (
@@ -93,21 +93,16 @@ export default function Testimonials() {
               >
                 {/* First Row - Text Content */}
                 <div className="flex-1">
-                  {/* Stars */}
                   <div className="flex space-x-1 mb-4">
                     {renderStars(testimonial.rating)}
                   </div>
-
-                  {/* Quote */}
                   <p className="text-gray-700 mb-6 leading-relaxed text-sm sm:text-base">
                     {testimonial.quote}
                   </p>
                 </div>
 
-                {/* Second Row - Empty Spacer */}
                 <div className="h-2"></div>
 
-                {/* Third Row - Photo and Icon */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-3">
                     <Image
@@ -126,8 +121,6 @@ export default function Testimonials() {
                       </p>
                     </div>
                   </div>
-                  
-                  {/* Quote Icon */}
                   <div className="text-blue-200 rotate-180">
                     <FaQuoteRight className="w-6 h-6 sm:w-8 sm:h-8" />
                   </div>
@@ -136,24 +129,24 @@ export default function Testimonials() {
             ))}
           </div>
 
-          {/* Navigation Arrows */}
+          {/* Navigation Arrows – positioned outside the cards */}
           {currentIndex > 0 && (
             <button
               onClick={prevTestimonial}
-              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 sm:-translate-x-4 bg-white p-2 sm:p-3 shadow-lg hover:shadow-xl transition-shadow duration-300"
+              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 sm:-translate-x-8 md:-translate-x-6 lg:-translate-x-16 bg-white p-2 sm:p-3 shadow-lg hover:shadow-xl transition-shadow duration-300 z-10"
               aria-label="Previous testimonials"
             >
-              <FiArrowLeft className="w-4 h-4 sm:w-6 sm:h-6 text-blue-600" />
+              <FiArrowLeft className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" />
             </button>
           )}
-          
+
           {currentIndex < testimonials.length - 3 && (
             <button
               onClick={nextTestimonial}
-              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 sm:translate-x-4 bg-white p-2 sm:p-3 shadow-lg hover:shadow-xl transition-shadow duration-300"
+              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 sm:translate-x-8 md:translate-x-6 lg:translate-x-16 bg-white p-2 sm:p-3 shadow-lg hover:shadow-xl transition-shadow duration-300 z-10"
               aria-label="Next testimonials"
             >
-              <FiArrowRight className="w-4 h-4 sm:w-6 sm:h-6 text-blue-600" />
+              <FiArrowRight className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" />
             </button>
           )}
         </div>

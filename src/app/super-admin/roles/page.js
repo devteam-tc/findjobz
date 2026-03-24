@@ -5,6 +5,7 @@ import RoleCard from '../roles/RoleCard';
 import PermissionMatrix from '../roles/PermissionMatrix';
 import PermissionModal from '../roles/PermissionModal';
 import CreateRoleModal from '../roles/CreateRoleModal';
+import { AiOutlinePlus } from 'react-icons/ai';
 
 const rolesData = [
   {
@@ -54,7 +55,7 @@ const rolesData = [
     title: 'Prime IT Services',
     description: 'Technical support and maintenance',
     usersAssigned: 4,
-    iconColor: 'border-purple-500',
+    iconColor: 'border-purple-200',
     protected: false,
     permissions: {
       userManagement: { create: false, edit: false, delete: false, view: false },
@@ -68,7 +69,7 @@ const rolesData = [
     title: 'Vendor Manager',
     description: 'Vendor account management',
     usersAssigned: 12,
-    iconColor: 'border-orange-500',
+    iconColor: 'border-orange-200',
     protected: false,
     permissions: {
       userManagement: { create: false, edit: false, delete: false, view: false },
@@ -127,38 +128,33 @@ export default function RolesAndPermissions() {
   };
   
   return (
-    <div className="bg-gray-100 min-h-screen overflow-hidden">
-      <main className="p-4 sm:p-6 bg-gray-50 min-h-screen overflow-x-hidden overflow-y-auto">
-        {/* Header section */}
-        <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
-          <div>
-            <h1 className="text-xl sm:text-3xl font-bold text-gray-900 mb-2">Role & Permission Management</h1>
-            <p className="text-gray-600 text-sm sm:text-base">Control access levels and permissions</p>
-          </div>
-          <button onClick={handleCreateRole} className="bg-blue-600 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2 shadow-md hover:shadow-lg w-full sm:w-auto justify-center text-sm sm:text-base">
-            <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-            </svg>
-            Create Role
-          </button>
+    <div className="max-w-7xl mx-auto px-10 py-8">
+      {/* Header section */}
+      <header className="flex items-center justify-between mb-7">
+        <div>
+          <h1 className="text-2xl font-semibold mb-1">Role & Permission Management</h1>
+          <p className="text-gray-500 text-sm">Control access levels and permissions</p>
         </div>
+        <button onClick={handleCreateRole} className="bg-blue-600 text-white px-5 py-2.5 rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2">
+          + Create Role
+        </button>
+      </header>
 
-        {/* Role cards grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-8">
-          {rolesData.map((role) => (
-            <RoleCard 
-              key={role.id} 
-              role={role} 
-              onViewPermissions={handleViewPermissions}
-            />
-          ))}
-        </div>
+      {/* Role cards grid */}
+      <div className="grid grid-cols-3 gap-6 mb-8">
+        {rolesData.map((role) => (
+          <RoleCard 
+            key={role.id} 
+            role={role} 
+            onViewPermissions={handleViewPermissions}
+          />
+        ))}
+      </div>
 
-        {/* Permission matrix with horizontal scroll */}
-        <div className="w-full overflow-x-auto overflow-y-hidden">
-          <PermissionMatrix roles={rolesData} />
-        </div>
-      </main>
+      {/* Permission matrix */}
+      <div className=" bg-white">
+        <PermissionMatrix roles={rolesData} />
+      </div>
 
       {/* Permission Modal */}
       <PermissionModal

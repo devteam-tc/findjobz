@@ -2,8 +2,9 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { FiChevronDown } from 'react-icons/fi';
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -35,8 +36,8 @@ export default function Header() {
                 src="/assets/home/logo.png"
                 alt="RobNGrab logo"
                 width={180}
-                height={50}
-                className="h-10 sm:h-12 w-auto object-contain cursor-pointer transition-transform duration-200 hover:scale-105"
+                height={60}
+                className="h-12 sm:h-15 w-auto object-contain cursor-pointer transition-transform duration-200 hover:scale-105"
               />
             </Link>
           </div>
@@ -81,14 +82,14 @@ export default function Header() {
           <div className="hidden lg:flex items-center gap-3 lg:gap-5 flex-shrink-0">
             <Link
               href="/signup"
-              className="px-4 lg:px-6 py-2.5 text-gray-700 border-2 border-gray-200 rounded-lg font-semibold text-sm lg:text-base bg-white transition-all hover:bg-slate-50 hover:border-gray-300 hover:-translate-y-0.5 hover:shadow-xl"
+              className="px-4 lg:px-6 py-2.5 text-gray-700 border-1 border-[#162B5C] rounded-sm font-semibold text-sm lg:text-base bg-white transition-all hover:bg-slate-50 hover:border-gray-300 hover:-translate-y-0.5 hover:shadow-xl"
             >
               Sign Up
             </Link>
 
             <Link
               href="/login"
-              className="px-5 lg:px-8 py-2.5 bg-blue-600 text-white rounded-lg font-bold text-sm lg:text-base shadow-md transition-all hover:bg-blue-700 hover:-translate-y-0.5 hover:shadow-xl"
+              className="px-5 lg:px-8 py-2.5 bg-blue-600 text-white rounded-sm font-bold text-sm lg:text-base shadow-md transition-all hover:bg-blue-700 hover:-translate-y-0.5 hover:shadow-xl"
             >
               Login
             </Link>
@@ -99,19 +100,7 @@ export default function Header() {
                 className="text-gray-700 font-semibold text-sm lg:text-base flex items-center cursor-pointer transition-colors relative after:content-[''] after:absolute after:left-0 after:-bottom-[6px] after:h-[3px] after:w-0 after:bg-blue-600 after:transition-all group-hover:after:w-full group-hover:text-blue-600"
               >
                 For Employees
-                <svg
-                  className="ml-2 h-4 w-4 transition-transform duration-200 group-hover:rotate-180"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M19 9l-7 7-7-7"
-                  />
-                </svg>
+                <FiChevronDown className="ml-2 w-4 h-4 sm:w-5 sm:h-5 text-gray-700 pointer-events-none" />
               </button>
               <div className="absolute right-0 top-full mt-4 w-56 bg-white rounded-xl shadow-2xl py-2 z-50 opacity-0 invisible transform transition-all duration-300 border border-gray-200/70 group-hover:opacity-100 group-hover:visible group-hover:-translate-y-1">
                 <Link

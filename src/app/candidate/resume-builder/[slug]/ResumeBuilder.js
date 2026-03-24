@@ -1,7 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { FiSave, FiDownload, FiEye, FiEdit } from 'react-icons/fi';
+import { FiSave, FiDownload, FiEye, FiEdit, FiChevronDown } from 'react-icons/fi';
+import { BiFile } from "react-icons/bi";
+import { LuFileText } from "react-icons/lu";
 
 export default function ResumeBuilderHeader({ 
   isPreviewMode, 
@@ -12,44 +14,47 @@ export default function ResumeBuilderHeader({
   resumeTitle 
 }) {
   const [showDownloadMenu, setShowDownloadMenu] = useState(false);
+  const [showTemplateMenu, setShowTemplateMenu] = useState(false);
 
   return (
-    <header className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+    <div className="bg-gray-100">
+      <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-8 pt-4 sm:pt-6">
+        <header className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+          <div className="px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
+            <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <button 
-              onClick={() => window.history.back()}
-              className="p-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-            <h1 className="text-xl font-semibold text-gray-900">Resume Builder</h1>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-blue-600 rounded-lg shadow-md flex items-center justify-center">
+                <BiFile className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <h1 className="text-xl font-bold text-blue-600">Resume Builder Pro</h1>
+                <p className="text-sm text-gray-500">Create your perfect resume in minutes</p>
+              </div>
+            </div>
             {resumeTitle && (
               <span className="text-sm text-gray-500">• {resumeTitle}</span>
             )}
           </div>
           
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 flex-wrap justify-end">
             <button
               onClick={onTogglePreview}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors ${
                 isPreviewMode 
                   ? 'bg-blue-600 text-white hover:bg-blue-700' 
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
               }`}
             >
               {isPreviewMode ? (
                 <>
                   <FiEdit className="w-4 h-4" />
-                  Edit Mode
+                  <span className="font-bold">Edit Mode</span>
                 </>
               ) : (
                 <>
-                  <FiEye className="w-4 h-4" />
-                  Preview
+                  <LuFileText className="w-4 h-4" />
+                  <span className="font-bold">My Resumes</span>
                 </>
               )}
             </button>
@@ -57,11 +62,46 @@ export default function ResumeBuilderHeader({
             <button
               onClick={onSave}
               disabled={isSaving}
-              className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-medium disabled:opacity-50"
+              className="flex items-center gap-2 px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors font-medium disabled:opacity-50"
             >
               <FiSave className="w-4 h-4" />
-              {isSaving ? 'Saving...' : 'Save'}
+              <span className="font-bold">{isSaving ? 'Saving...' : 'Save Resume'}</span>
             </button>
+            
+            <div className="relative">
+              <button
+                onClick={() => setShowTemplateMenu(!showTemplateMenu)}
+                className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors"
+                style={{ backgroundColor: '#E5E7EB' }}
+              >
+                <div className="w-4 h-4 bg-blue-600 rounded-full"></div>
+                <span className="font-bold">Modern Template</span>
+                <FiChevronDown className="w-4 h-4" />
+              </button>
+              
+              {showTemplateMenu && (
+                <div className="absolute right-0 top-12 w-48 bg-white rounded-lg shadow-lg border border-gray-200 z-10">
+                  <button
+                    onClick={() => setShowTemplateMenu(false)}
+                    className="w-full px-4 py-2 text-left hover:bg-gray-50 transition-colors"
+                  >
+                    <span className="font-bold">Modern Template</span>
+                  </button>
+                  <button
+                    onClick={() => setShowTemplateMenu(false)}
+                    className="w-full px-4 py-2 text-left hover:bg-gray-50 transition-colors"
+                  >
+                    <span className="font-bold">Classic Template</span>
+                  </button>
+                  <button
+                    onClick={() => setShowTemplateMenu(false)}
+                    className="w-full px-4 py-2 text-left hover:bg-gray-50 transition-colors"
+                  >
+                    <span className="font-bold">Creative Template</span>
+                  </button>
+                </div>
+              )}
+            </div>
             
             <div className="relative">
               <button
@@ -69,7 +109,7 @@ export default function ResumeBuilderHeader({
                 className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
               >
                 <FiDownload className="w-4 h-4" />
-                Download
+                <span className="font-bold">Download PDF</span>
               </button>
               
               {showDownloadMenu && (
@@ -78,20 +118,22 @@ export default function ResumeBuilderHeader({
                     onClick={() => { onDownload('pdf'); setShowDownloadMenu(false); }}
                     className="w-full px-4 py-2 text-left hover:bg-gray-50 transition-colors"
                   >
-                    Download as PDF
+                    <span className="font-bold">Download as PDF</span>
                   </button>
                   <button
                     onClick={() => { onDownload('docx'); setShowDownloadMenu(false); }}
                     className="w-full px-4 py-2 text-left hover:bg-gray-50 transition-colors"
                   >
-                    Download as DOCX
+                    <span className="font-bold">Download as DOCX</span>
                   </button>
                 </div>
               )}
             </div>
           </div>
-        </div>
+            </div>
+          </div>
+        </header>
       </div>
-    </header>
+    </div>
   );
 }

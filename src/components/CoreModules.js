@@ -1,6 +1,7 @@
 'use client';
 
 import { FaCube, FaBuilding, FaChartLine, FaUserTie, FaUsers, FaCreditCard, FaSnowflake } from 'react-icons/fa';
+import { PiArrowRight } from 'react-icons/pi';
 
 export default function CoreModules() {
   const modules = [
@@ -58,7 +59,7 @@ export default function CoreModules() {
 
   return (
     <div>
-      <h1 className='text-2xl  font-semibold text-gray-700 mb-3'>Core Modules</h1>
+      <h1 className='text-2xl font-semibold text-gray-700 mb-3'>Core Modules</h1>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       
       {modules.map((module) => (
@@ -68,20 +69,21 @@ export default function CoreModules() {
             <div className={`w-12 h-12 rounded-lg ${module.iconBg} flex items-center justify-center mr-3`}>
               <module.icon className={`w-6 h-6 ${module.iconColor}`} />
             </div>
-            <div className="flex-1 mt-3">
+            <div className="flex flex-col mt-3 gap-2">
               <h3 className="text-lg font-semibold text-gray-800">{module.label}</h3>
               <p className="text-sm text-gray-600">{module.description}</p>
             </div>
           </div>
+          <div className='border-t border-gray-200 flex-1 '></div>
           
           {/* Second Row - Details and Action */}
-          <div className="flex items-center justify-between mt-10">
+          <div className="flex items-center justify-between mt-4">
+            
             <span className="text-sm text-gray-500">{module.details}</span>
-            <button className="text-blue-600 hover:text-blue-700 font-medium text-sm flex items-center">
+            
+            <button className="text-black hover:text-blue-700 font-medium text-sm flex items-center">
               {module.action}
-              <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
+              <PiArrowRight className="ml-1 w-4 h-4" />
             </button>
           </div>
         </div>

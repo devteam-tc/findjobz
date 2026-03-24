@@ -43,7 +43,7 @@ export default function Footer() {
 
           {/* Quick Link */}
           <div className="lg:col-span-1">
-            <h4 className="font-bold text-blue-600 mb-6 text-sm uppercase tracking-wider">Quick Link</h4>
+            <h4 className="font-bold text-blue-600 mb-6 text-sm tracking-wider">Quick Link</h4>
             <nav className="flex flex-col space-y-3">
               <a href="#" className="group text-slate-600 text-sm py-2  hover:text-blue-600 transition-all duration-300 flex items-center rounded-lg relative">
                 <span className="font-medium whitespace-nowrap transition-transform duration-300 group-hover:translate-x-3">About</span>
@@ -66,7 +66,7 @@ export default function Footer() {
 
           {/* Candidate */}
           <div className="lg:col-span-1">
-            <h4 className="font-bold text-blue-600 mb-6 text-sm uppercase tracking-wider">Candidate</h4>
+            <h4 className="font-bold text-blue-600 mb-6 text-sm tracking-wider">Candidate</h4>
             <nav className="flex flex-col space-y-3">
               <a href="#" className="group text-slate-600 text-sm py-2  hover:text-blue-600 transition-all duration-300 flex items-center rounded-lg relative">
                 <span className="font-medium whitespace-nowrap transition-transform duration-300 group-hover:translate-x-3">Browse Jobs</span>
@@ -89,7 +89,7 @@ export default function Footer() {
 
           {/* Employers */}
           <div className="lg:col-span-1">
-            <h4 className="font-bold text-blue-600 mb-6 text-sm uppercase tracking-wider">Employers</h4>
+            <h4 className="font-bold text-blue-600 mb-6 text-sm tracking-wider">Employers</h4>
             <nav className="flex flex-col space-y-3">
               <a href="#" className="group text-slate-600 text-sm py-2  hover:text-blue-600 transition-all duration-300 flex items-center rounded-lg relative">
                 <span className="font-medium whitespace-nowrap transition-transform duration-300 group-hover:translate-x-3">Post a Job</span>
@@ -112,7 +112,7 @@ export default function Footer() {
 
           {/* Support */}
           <div className="lg:col-span-1">
-            <h4 className="font-bold text-blue-600 mb-6 text-sm uppercase tracking-wider">Support</h4>
+            <h4 className="font-bold text-blue-600 mb-6 text-sm tracking-wider">Support</h4>
             <nav className="flex flex-col space-y-3">
               <a href="#" className="group text-slate-600 text-sm py-2  hover:text-blue-600 transition-all duration-300 flex items-center rounded-lg relative">
                 <span className="font-medium whitespace-nowrap transition-transform duration-300 group-hover:translate-x-3">FAQs</span>

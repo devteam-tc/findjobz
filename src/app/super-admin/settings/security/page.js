@@ -3,6 +3,10 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { FiUser } from "react-icons/fi";
+import { LuShield } from "react-icons/lu";
+import { LuSettings } from "react-icons/lu";
+import { FiSmartphone } from "react-icons/fi";
 
 
 // Security page for superadmin settings
@@ -36,7 +40,7 @@ const TRUSTED_DEVICES = [
 
 function SectionCard({ children }) {
   return (
-    <section className="bg-white rounded-2xl shadow-sm border border-slate-200">
+    <section className="bg-white rounded-2xl shadow-sm border border-slate-100">
       {children}
     </section>
   );
@@ -44,9 +48,9 @@ function SectionCard({ children }) {
 
 function SectionHeader({ title, description, rightSlot }) {
   return (
-    <div className="flex items-start justify-between gap-4 px-6 pt-6 pb-4 border-b border-slate-200">
+    <div className="flex items-start justify-between gap-4 px-6 pt-6 pb-4">
       <div>
-        <h2 className="text-sm font-semibold text-slate-900">{title}</h2>
+        <h2 className="text-sm font-bold text-slate-700">{title}</h2>
         {description && (
           <p className="mt-1 text-xs text-slate-500 max-w-md">{description}</p>
         )}
@@ -56,11 +60,16 @@ function SectionHeader({ title, description, rightSlot }) {
   );
 }
 
-function SettingRow({ iconLabel, title, description, actionLabel }) {
+function SettingRow({ icon, iconLabel, title, description, actionLabel, actionIcon }) {
   return (
     <div className="flex items-center justify-between py-3">
       <div className="flex items-center gap-3 min-w-0">
-        {iconLabel && (
+        {icon && (
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
+            {icon}
+          </span>
+        )}
+        {iconLabel && !icon && (
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-xs font-medium text-slate-600">
             {iconLabel}
           </span>
@@ -74,8 +83,9 @@ function SettingRow({ iconLabel, title, description, actionLabel }) {
       </div>
       <button
         type="button"
-        className="text-xs font-medium text-blue-600 hover:text-blue-700 shrink-0"
+        className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium border border-slate-300 bg-white text-black rounded-md hover:bg-slate-50"
       >
+        {actionIcon && <span className="w-3 h-3">{actionIcon}</span>}
         {actionLabel}
       </button>
     </div>
@@ -87,26 +97,26 @@ function TrustedDeviceRow({ device }) {
     <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3 min-w-0">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-xs font-medium text-slate-600">
-            {device.name.charAt(0)}
-          </span>
           <div className="min-w-0">
-            <p className="text-sm font-medium text-slate-900">{device.name}</p>
+            <div className="flex items-center gap-2">
+              <p className="text-sm font-medium text-slate-900">
+                {device.name}
+              </p>
+              {device.id === 'current' && (
+                <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-medium bg-emerald-50 text-emerald-700 rounded">
+                  Current
+                </span>
+              )}
+            </div>
             <p className="text-xs text-slate-500 mt-0.5">{device.location}</p>
             <p className="text-xs text-slate-500">{device.lastActive}</p>
           </div>
         </div>
-        <button
-          type="button"
-          disabled={!device.removable}
-          className={
-            device.removable
-              ? 'text-xs font-medium text-red-500 hover:text-red-600'
-              : 'text-xs font-medium text-slate-400 cursor-default'
-          }
-        >
-          Remove
-        </button>
+        {device.removable && (
+          <button className="text-xs font-medium text-red-700 hover:text-red-800">
+            Remove
+          </button>
+        )}
       </div>
     </div>
   );
@@ -134,15 +144,24 @@ export default function SecurityPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2 border-b border-slate-200 mb-6">
+          <div className="flex flex-wrap gap-0 border-b border-slate-200 mb-6">
             <Link href="/super-admin/settings" className={tabClass('/super-admin/settings')}>
-              Profile
+              <div className="flex items-center">
+                <FiUser className="w-4 h-4 mr-2 flex-shrink-0" />
+                <span>Profile</span>
+              </div>
             </Link>
             <Link href="/super-admin/settings/security" className={tabClass('/super-admin/settings/security')}>
-              Security
+              <div className="flex items-center">
+                <LuShield className="w-4 h-4 mr-2 flex-shrink-0" />
+                <span>Security</span>
+              </div>
             </Link>
             <Link href="/super-admin/settings/preferences" className={tabClass('/super-admin/settings/preferences')}>
-              Preferences
+              <div className="flex items-center">
+                <LuSettings className="w-4 h-4 mr-2 flex-shrink-0" />
+                <span>Preferences</span>
+              </div>
             </Link>
           </div>
 
@@ -152,7 +171,7 @@ export default function SecurityPage() {
                 title="Multi-Factor Authentication"
                 description="Add an extra layer of security to your account."
                 rightSlot={
-                  <span className="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-medium bg-emerald-50 text-emerald-700">
+                  <span className="inline-flex items-center px-3 py-1 text-[11px] font-medium bg-emerald-50 text-emerald-700">
                     Enabled
                   </span>
                 }
@@ -160,19 +179,25 @@ export default function SecurityPage() {
               <div className="px-6 pb-6 pt-4 space-y-4">
                 <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
                   <SettingRow
-                    iconLabel="AA"
+                    icon={<FiSmartphone className="w-4 h-4" />}
                     title="Authenticator App"
                     description="Google Authenticator configured"
                     actionLabel="Reconfigure"
                   />
                 </div>
-                <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
-                  <SettingRow
-                    title="Backup Codes"
-                    description="Use these codes to access your account if you lose your authentication device."
-                    actionLabel="View Backup Codes"
-                  />
-                </div>
+              </div>
+            </SectionCard>
+
+            <SectionCard>
+              <SectionHeader
+                title="Backup Codes"
+                description="Use these codes to access your account if you lose your authentication device."
+              />
+              <div className="px-6 pb-6 pt-2">
+                <button className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium border border-slate-300 bg-white text-black rounded-md hover:bg-slate-50">
+                  <LuShield className="w-3 h-3" />
+                  View Backup Codes
+                </button>
               </div>
             </SectionCard>
 
@@ -187,24 +212,10 @@ export default function SecurityPage() {
                 ))}
               </div>
             </SectionCard>
-
-            <SectionCard>
-              <SectionHeader
-                title="Active Sessions"
-                description="Manage your active sessions across different devices and browsers."
-              />
-              <div className="px-6 py-5 space-y-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="font-medium text-gray-800">Safari on iOS</div>
-                    <div className="text-sm text-gray-500">New York, US • Last active 2 hours ago</div>
-                  </div>
-                  <button className="text-sm font-medium text-red-600 hover:text-red-700">Remove</button>
-                </div>
-              </div>
-            </SectionCard>
           </div>
         </div>
+
+        
       </div>
   );
 }

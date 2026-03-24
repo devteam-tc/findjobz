@@ -106,8 +106,11 @@ export default function DashboardSidebar({ isOpen, onClose, activePage = 'Dashbo
                 </button>
               ))}
             </div>
+            <div className='border-t border-gray-200'></div>
+            
             
             <div className="mb-6">
+              
               <p className="px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">
                 Core Modules
               </p>
@@ -171,9 +174,13 @@ export default function DashboardSidebar({ isOpen, onClose, activePage = 'Dashbo
                     <span className="font-medium">{item.label}</span>
                   </button>
                 ))}
+                <div className='border-t border-gray-200 my-4'></div>
               </div>
               
+              
+              
               <div className="mb-6">
+                
                 <p className="px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">
                   Core Modules
                 </p>

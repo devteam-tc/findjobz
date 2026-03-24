@@ -56,9 +56,9 @@ export default function ProfilePage() {
                       <Image
                         src="/alex-rivera.png"
                         alt="Alex Rivera"
-                        width={120}
-                        height={120}
-                        className="rounded-full border-4 border-blue-200 shadow-sm"
+                        width={200}
+                        height={200}
+                        className="rounded-full border-4 border-blue-200 "
                       />
                       <span className="absolute bottom-2 right-2 block h-4 w-4 rounded-full ring-2 ring-white bg-green-400"></span>
                     </div>

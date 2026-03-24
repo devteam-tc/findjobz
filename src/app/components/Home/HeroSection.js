@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import { FiSearch, FiChevronDown } from 'react-icons/fi';
 
 export default function HeroSection() {
   const [jobTitle, setJobTitle] = useState('');
@@ -52,7 +53,7 @@ export default function HeroSection() {
               <select
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
-                className="w-full px-3 sm:px-4 py-3 sm:py-4 pr-8 sm:pr-10 border-0 text-sm sm:text-base text-gray-400 bg-white transition-all duration-200 focus:outline-none focus:ring-0 appearance-none bg-[url('data:image/svg+xml,%3csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3e%3cpath stroke=\'%23374151\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3e%3c/svg%3e')] bg-[position:right_0.5rem_center] bg-[repeat:no-repeat] bg-[size:1rem sm:1.25rem]"
+                className="w-full px-3 sm:px-4 py-3 sm:py-4 pr-8 sm:pr-10 border-0 text-sm sm:text-base text-gray-400 bg-white transition-all duration-200 focus:outline-none focus:ring-0 appearance-none"
               >
                 <option value="">Select Location</option>
                 <option value="new-york">New York</option>
@@ -60,9 +61,7 @@ export default function HeroSection() {
                 <option value="tokyo">Tokyo</option>
                 <option value="remote">Remote</option>
               </select>
-              <svg className="absolute right-2 sm:right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-gray-700 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 20 20">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M6 8l4 4 4-4" />
-              </svg>
+              <FiChevronDown className="absolute right-2 sm:right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-gray-400 pointer-events-none" />
             </div>
 
             {/* Category Dropdown */}
@@ -70,7 +69,7 @@ export default function HeroSection() {
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-3 sm:px-4 py-3 sm:py-4 pr-8 sm:pr-10 border-0 text-sm sm:text-base text-gray-400 bg-white transition-all duration-200 focus:outline-none focus:ring-0 appearance-none bg-[url('data:image/svg+xml,%3csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3e%3cpath stroke=\'%23374151\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3e%3c/svg%3e')] bg-[position:right_0.5rem_center] bg-[repeat:no-repeat] bg-[size:1rem sm:1.25rem]"
+                className="w-full px-3 sm:px-4 py-3 sm:py-4 pr-8 sm:pr-10 border-0 text-sm sm:text-base text-gray-400 bg-white transition-all duration-200 focus:outline-none focus:ring-0 appearance-none"
               >
                 <option value="">Select Category</option>
                 <option value="technology">Technology</option>
@@ -80,17 +79,13 @@ export default function HeroSection() {
                 <option value="marketing">Marketing</option>
                 <option value="sales">Sales</option>
               </select>
-              <svg className="absolute right-2 sm:right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-gray-700 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 20 20">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M6 8l4 4 4-4" />
-              </svg>
+              <FiChevronDown className="absolute right-2 sm:right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-gray-400 pointer-events-none" />
             </div>
 
             {/* Search Button */}
             <div className="col-span-1 sm:col-span-2 lg:col-span-1">
               <button className="w-full h-full bg-[#0163D7] hover:bg-blue-600 text-white py-3 sm:py-4 lg:py-6 font-semibold text-sm sm:text-base lg:text-lg flex items-center justify-center transition-colors duration-200 border-none cursor-pointer">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5 mr-2">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
+                <FiSearch className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
                 <span className="hidden sm:inline">Search Job</span>
                 <span className="sm:hidden">Search</span>
               </button>

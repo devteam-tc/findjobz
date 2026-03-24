@@ -35,14 +35,14 @@ export default function Header({ onMenuToggle, userName = 'Super Admin', userEma
             <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
           </button>
           
-          <button className="p-1.5 sm:p-2 rounded-lg hover:bg-gray-100 transition-colors relative">
+          {/* <button className="p-1.5 sm:p-2 rounded-lg hover:bg-gray-100 transition-colors relative">
             <FiMessageCircle className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600" />
             <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
           </button>
           
           <button className="p-1.5 sm:p-2 rounded-lg hover:bg-gray-100 transition-colors">
             <FiSettings className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600" />
-          </button>
+          </button> */}
           
           <div className="flex items-center gap-2 sm:gap-3 pl-2 sm:pl-4 border-l border-gray-200">
             <div className="text-right hidden sm:block">

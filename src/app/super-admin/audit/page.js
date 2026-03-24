@@ -1,8 +1,14 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { FaCheckCircle, FaExclamationTriangle, FaTimesCircle, FaInfoCircle, FaDownload, FaFilter, FaEye, FaSearch, FaChevronDown } from 'react-icons/fa';
+import { FaTimesCircle, FaSearch, FaEye, FaChevronDown } from 'react-icons/fa';
+import { FaRegCircleCheck } from "react-icons/fa6";
+import { MdOutlineInfo } from "react-icons/md";
+import { LuCircleX } from "react-icons/lu";
 import { IoMdClose, IoMdCheckmarkCircleOutline } from 'react-icons/io';
+import { IoWarningOutline } from "react-icons/io5";
+import { FiDownload } from "react-icons/fi";
+import { CiFilter } from "react-icons/ci";
 import AuditLogs from './AuditLogs';
 
 const AuditLogsPage = () => {
@@ -133,13 +139,13 @@ const AuditLogsPage = () => {
   const getStatusIcon = (status) => {
     switch (status) {
       case 'success':
-        return <FaCheckCircle className="w-5 h-5 text-green-500" />;
+        return <FaRegCircleCheck className="w-5 h-5 text-green-500" />;
       case 'warning':
-        return <FaExclamationTriangle className="w-5 h-5 text-yellow-500" />;
+        return <IoWarningOutline className="w-5 h-5 text-orange-500" />;
       case 'error':
-        return <FaTimesCircle className="w-5 h-5 text-red-500" />;
+        return <LuCircleX className="w-5 h-5 text-red-500" />;
       default:
-        return <FaInfoCircle className="w-5 h-5 text-blue-500" />;
+        return <MdOutlineInfo className="w-5 h-5 text-blue-500" />;
     }
   };
 
@@ -194,7 +200,7 @@ const AuditLogsPage = () => {
                     onClick={() => setShowDropdown(!showDropdown)}
                     className="flex items-center gap-2 px-6 py-3 bg-white border-2 border-gray-300 text-black rounded-lg hover:bg-gray-50 font-bold transition-all duration-200 shadow-sm"
                   >
-                    <FaFilter className="w-4 h-4" />
+                    <CiFilter className="w-5 h-5" />
                     {filterType}
                     <FaChevronDown className={`w-3 h-3 transition-transform duration-200 ${showDropdown ? 'rotate-180' : ''}`} />
                   </button>
@@ -216,7 +222,7 @@ const AuditLogsPage = () => {
                   onClick={handleExport}
                   className="flex items-center gap-2 px-6 py-3 bg-white border-2 border-gray-300 text-black rounded-lg hover:bg-gray-50 font-bold transition-all duration-200 shadow-sm"
                 >
-                  <FaDownload className="w-4 h-4" />
+                  <FiDownload className="w-5 h-5" />
                   Export
                 </button>
               </div>
@@ -229,13 +235,13 @@ const AuditLogsPage = () => {
               <table className="w-full">
                 <thead className="bg-gray-50 border-b border-gray-200">
                   <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Timestamp</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">IP Address</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Device</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Preview</th>
+                    <th className="px-6 py-4 text-left text-sm font-md text-gray-500  tracking-wider">Status</th>
+                    <th className="px-6 py-4 text-left text-sm font-md text-gray-500  tracking-wider">Timestamp</th>
+                    <th className="px-6 py-4 text-left text-sm font-md text-gray-500  tracking-wider pl-8">Action</th>
+                    <th className="px-6 py-4 text-left text-sm font-md text-gray-500  tracking-wider">User</th>
+                    <th className="px-6 py-4 text-left text-sm font-md text-gray-500  tracking-wider">IP Address</th>
+                    <th className="px-6 py-4 text-left text-sm font-md text-gray-500  tracking-wider">Device</th>
+                    <th className="px-6 py-4 text-left text-sm font-md text-gray-500  tracking-wider">Preview</th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-200">
@@ -248,7 +254,7 @@ const AuditLogsPage = () => {
                         {log.timestamp}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${getActionBadgeColor(log.action)}`}>
+                        <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded ${getActionBadgeColor(log.action)}`}>
                           {log.action}
                         </span>
                       </td>
@@ -349,7 +355,7 @@ const AuditLogsPage = () => {
                     <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1 sm:mb-2">Event Type</p>
                     <div className="flex items-center gap-2">
                       {getStatusIcon(selectedLog.status)}
-                      <span className={`px-1 sm:px-3 py-1 rounded-full text-xs font-semibold ${getEventTypeColor(selectedLog.eventType)}`}>
+                      <span className={`px-1 sm:px-3 py-1 rounded text-xs font-semibold ${getEventTypeColor(selectedLog.eventType)}`}>
                         {selectedLog.eventType}
                       </span>
                     </div>

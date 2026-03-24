@@ -19,22 +19,26 @@ export default function JobFilters({
   selectedSalary,
   setSelectedSalary,
   selectedTags,
-  setSelectedTags
+  setSelectedTags,
+  onApplyFilters
 }) {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [salaryRange, setSalaryRange] = useState({ min: 0, max: 9999 });
   
-  // Refs for auto-focus functionality
+  // Refs for slider keyboard navigation
   const minHandleRef = useRef(null);
   const maxHandleRef = useRef(null);
   const sliderTrackRef = useRef(null);
 
-  // Auto-focus on min handle when component mounts
-  useEffect(() => {
-    if (minHandleRef.current) {
-      minHandleRef.current.focus();
-    }
-  }, []);
+  // Temporary filter states
+  const [tempSearchTerm, setTempSearchTerm] = useState(searchTerm);
+  const [tempSelectedLocation, setTempSelectedLocation] = useState(selectedLocation);
+  const [tempSelectedCategory, setTempSelectedCategory] = useState(selectedCategory);
+  const [tempSelectedJobType, setTempSelectedJobType] = useState(selectedJobType);
+  const [tempSelectedExperience, setTempSelectedExperience] = useState(selectedExperience);
+  const [tempSelectedDate, setTempSelectedDate] = useState(selectedDate);
+  const [tempSelectedSalary, setTempSelectedSalary] = useState(selectedSalary);
+  const [tempSelectedTags, setTempSelectedTags] = useState(selectedTags);
 
   const filterOptions = {
     location: ['New York', 'San Francisco', 'Remote', 'Boston', 'Seattle'],
@@ -44,6 +48,20 @@ export default function JobFilters({
     datePosted: ['All', 'Last Hour', 'Last 24 Hours', 'Last 7 Days', 'Last 30 Days'],
     salary: ['$0-50k', '$50k-75k', '$75k-100k', '$100k+'],
     tags: ['engineering', 'design', 'ui/ux', 'marketing', 'management', 'soft', 'construction'],
+  };
+
+  const handleApplyFilters = () => {
+    setSearchTerm(tempSearchTerm);
+    setSelectedLocation(tempSelectedLocation);
+    setSelectedCategory(tempSelectedCategory);
+    setSelectedJobType(tempSelectedJobType);
+    setSelectedExperience(tempSelectedExperience);
+    setSelectedDate(tempSelectedDate);
+    setSelectedSalary(tempSelectedSalary);
+    setSelectedTags(tempSelectedTags);
+    if (onApplyFilters) {
+      onApplyFilters();
+    }
   };
 
   return (
@@ -91,27 +109,28 @@ export default function JobFilters({
     return (
       <div className="flex flex-col space-y-4 sm:space-y-6 max-w-[16rem] sm:max-w-[20rem]">
         <div className="bg-[#E7F0FA] rounded-lg border border-gray-200 p-4 sm:p-6">
-          <h2 className="text-lg sm:text-xl font-bold text-gray-800 mb-4 sm:mb-6">Search by Job Title</h2>
+          
         
             {/* Search by Job Title */}
             <div className="mb-4 sm:mb-6">
-              <h3 className="text-xs sm:text-sm font-semibold text-gray-700 mb-2 sm:mb-3">Search by Job Title</h3>
+              <h3 className="text-md sm:text-md font-semibold text-gray-700 mb-2 sm:mb-3">Search by Job Title</h3>
               <div className="relative">
                 <FiSearch className="absolute left-3 top-2.5 sm:top-3 text-gray-500 w-3 h-3 sm:w-4 sm:h-4 pointer-events-none" />
                 <input
                   type="text"
                   placeholder="Job title or company"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
+                  value={tempSearchTerm}
+                  onChange={(e) => setTempSearchTerm(e.target.value)}
                   className="w-full pl-9 bg-white sm:pl-10 pr-3 py-1.5 sm:py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm text-gray-900 placeholder:text-gray-400"
                   autoFocus={true}
+                  maxLength={40}
                 />
               </div>
             </div>
 
             {/* Location */}
             <div className="mb-4 sm:mb-6">
-              <h3 className="text-xs sm:text-sm font-semibold text-gray-700 mb-2 sm:mb-3">Location</h3>
+              <h3 className="text-md sm:text-md font-semibold text-gray-700 mb-2 sm:mb-3">Location</h3>
               <div className="relative">
                 <button
                   onClick={() => setIsLocationDropdownOpen(!isLocationDropdownOpen)}
@@ -119,8 +138,8 @@ export default function JobFilters({
                 >
                   <div className="flex items-center">
                     <FiMapPin className="absolute left-3 top-2.5 sm:top-3 text-gray-500 w-3 h-3 sm:w-4 sm:h-4 pointer-events-none" />
-                    <span className={selectedLocation ? 'text-gray-900' : 'text-gray-400'}>
-                      {selectedLocation || 'Choose city'}
+                    <span className={tempSelectedLocation ? 'text-gray-900' : 'text-gray-400'}>
+                      {tempSelectedLocation || 'Choose city'}
                     </span>
                   </div>
                   <FiChevronDown className={`absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 w-3 h-3 sm:w-4 sm:h-4 transition-transform ${isLocationDropdownOpen ? 'rotate-180' : ''}`} />
@@ -132,11 +151,11 @@ export default function JobFilters({
                       <button
                         key={location}
                         onClick={() => {
-                          setSelectedLocation(location === selectedLocation ? '' : location);
+                          setTempSelectedLocation(location === tempSelectedLocation ? '' : location);
                           setIsLocationDropdownOpen(false);
                         }}
                         className={`w-full text-left px-3 py-2 text-sm hover:bg-gray-50 transition-colors ${
-                          selectedLocation === location
+                          tempSelectedLocation === location
                             ? 'bg-blue-50 text-blue-600 font-medium'
                             : 'text-gray-700'
                         }`}
@@ -158,8 +177,8 @@ export default function JobFilters({
                     <div className="flex items-center">
                       <input
                         type="checkbox"
-                        checked={selectedCategory === category}
-                        onChange={(e) => setSelectedCategory(e.target.checked ? category : '')}
+                        checked={tempSelectedCategory === category}
+                        onChange={(e) => setTempSelectedCategory(e.target.checked ? category : '')}
                         className="w-3 h-3 sm:w-4 sm:h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
                       />
                       <span className="ml-1.5 sm:ml-2 text-xs sm:text-sm text-gray-700">{category}</span>
@@ -182,8 +201,8 @@ export default function JobFilters({
                     <div className="flex items-center">
                       <input
                         type="checkbox"
-                        checked={selectedJobType === type}
-                        onChange={(e) => setSelectedJobType(e.target.checked ? type : '')}
+                        checked={tempSelectedJobType === type}
+                        onChange={(e) => setTempSelectedJobType(e.target.checked ? type : '')}
                         className="w-3 h-3 sm:w-4 sm:h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
                       />
                       <span className="ml-1.5 sm:ml-2 text-xs sm:text-sm text-gray-700">{type}</span>
@@ -203,8 +222,8 @@ export default function JobFilters({
                     <div className="flex items-center">
                       <input
                         type="checkbox"
-                        checked={selectedExperience === exp}
-                        onChange={(e) => setSelectedExperience(e.target.checked ? exp : '')}
+                        checked={tempSelectedExperience === exp}
+                        onChange={(e) => setTempSelectedExperience(e.target.checked ? exp : '')}
                         className="w-3 h-3 sm:w-4 sm:h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
                       />
                       <span className="ml-1.5 sm:ml-2 text-xs sm:text-sm text-gray-700">{exp}</span>
@@ -224,8 +243,8 @@ export default function JobFilters({
                     <div className="flex items-center">
                       <input
                         type="checkbox"
-                        checked={selectedDate === date}
-                        onChange={(e) => setSelectedDate(e.target.checked ? date : '')}
+                        checked={tempSelectedDate === date}
+                        onChange={(e) => setTempSelectedDate(e.target.checked ? date : '')}
                         className="w-3 h-3 sm:w-4 sm:h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
                       />
                       <span className="ml-1.5 sm:ml-2 text-xs sm:text-sm text-gray-700">{date}</span>
@@ -324,12 +343,17 @@ export default function JobFilters({
                 </div>
                 <div className="flex justify-between items-center">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs sm:text-sm text-gray-600">₹0 - ₹9999</span>
+                    <span className="text-xs sm:text-sm text-gray-600">Min:</span>
+                    <span className="text-xs sm:text-sm font-medium text-gray-800">₹{salaryRange.min.toLocaleString()}</span>
                   </div>
-                  <button className="bg-[#0163D6] text-white px-3 py-1 sm:px-4 sm:py-1.5 rounded-md hover:bg-blue-600 transition-colors text-xs sm:text-sm">
-                    Apply
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs sm:text-sm text-gray-600">Max:</span>
+                    <span className="text-xs sm:text-sm font-medium text-gray-800">₹{salaryRange.max.toLocaleString()}</span>
+                  </div>
                 </div>
+                <button className="w-full bg-[#0163D6] text-white py-1.5 sm:py-2 rounded-md hover:bg-blue-600 transition-colors text-xs sm:text-sm" onClick={handleApplyFilters}>
+                  Apply
+                </button>
               </div>
             </div>
 
@@ -341,14 +365,14 @@ export default function JobFilters({
                   <button
                     key={tag}
                     onClick={() => {
-                      if (selectedTags.includes(tag)) {
-                        setSelectedTags(selectedTags.filter(t => t !== tag));
+                      if (tempSelectedTags.includes(tag)) {
+                        setTempSelectedTags(tempSelectedTags.filter(t => t !== tag));
                       } else {
-                        setSelectedTags([...selectedTags, tag]);
+                        setTempSelectedTags([...tempSelectedTags, tag]);
                       }
                     }}
                     className={`px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm  transition-colors ${
-                      selectedTags.includes(tag)
+                      tempSelectedTags.includes(tag)
                         ? 'text-white border-blue-500'
                         : ' text-blue-700'
                     }`}

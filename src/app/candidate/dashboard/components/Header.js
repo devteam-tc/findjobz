@@ -2,7 +2,9 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { FiBell } from 'react-icons/fi';
+import { FiBell, FiGrid, FiSearch, FiBriefcase, FiFile, FiUsers, FiChevronDown } from 'react-icons/fi';
+import { MdDashboard } from "react-icons/md";
+import { IoSettingsSharp } from "react-icons/io5";
 import { useRouter } from 'next/navigation';
 import ProfileDropdown from './ProfileDropdown';
 
@@ -24,7 +26,7 @@ const Header = () => {
   
   return (
     <>
-      <header className="bg-white shadow-sm border-b border-gray-200">
+      <header className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             {/* Left - Logo */}
@@ -39,44 +41,50 @@ const Header = () => {
             </div>
             
             {/* Center - Navigation */}
-            <div className="flex items-center space-x-6">
+            <nav className="hidden lg:flex items-center gap-7">
               <button 
                 onClick={() => handleNavigation('/candidate/dashboard')}
-                className="text-gray-700 hover:text-gray-900 font-medium text-sm transition-colors"
+                className="text-gray-600 hover:text-gray-900 font-medium text-sm transition-colors flex items-center gap-2"
               >
+                <MdDashboard className="w-5 h-5" />
                 Dashboard
               </button>
               <button 
                 onClick={() => handleNavigation('/candidate/jobs')}
-                className="text-gray-700 hover:text-gray-900 font-medium text-sm transition-colors"
+                className="text-gray-600 hover:text-gray-900 font-medium text-sm transition-colors flex items-center gap-2"
               >
+                <FiSearch className="w-5 h-5" />
                 Jobs
               </button>
               <button 
                 onClick={() => handleNavigation('/candidate/applied-jobs')}
-                className="text-gray-700 hover:text-gray-900 font-medium text-sm transition-colors"
+                className="text-gray-600 hover:text-gray-900 font-medium text-sm transition-colors flex items-center gap-2"
               >
+                <FiBriefcase className="w-5 h-5" />
                 Applied Jobs
               </button>
               <button 
                 onClick={() => handleNavigation('/candidate/resume-builder')}
-                className="text-gray-700 hover:text-gray-900 font-medium text-sm transition-colors"
+                className="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium text-sm transition-colors flex items-center gap-2 shadow-sm"
               >
+                <FiFile className="w-4 h-4" />
                 Resume Builder
               </button>
               <button 
                 onClick={() => handleNavigation('/candidate/interview-management')}
-                className="text-gray-700 hover:text-gray-900 font-medium text-sm transition-colors"
+                className="text-gray-600 hover:text-gray-900 font-medium text-sm transition-colors flex items-center gap-2"
               >
+                <FiUsers className="w-5 h-5" />
                 Interview Management
               </button>
               <button 
                 onClick={() => handleNavigation('/candidate/settings')}
-                className="text-gray-700 hover:text-gray-900 font-medium text-sm transition-colors"
+                className="text-gray-600 hover:text-gray-900 font-medium text-sm transition-colors flex items-center gap-2"
               >
+                <IoSettingsSharp className="w-5 h-5" />
                 Settings
               </button>
-            </div>
+            </nav>
             
             {/* Right - Notifications and Profile */}
             <div className="flex items-center space-x-4 relative">
@@ -89,9 +97,16 @@ const Header = () => {
               {/* Profile Logo */}
               <button 
                 onClick={handleProfileClick}
-                className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors"
+                className="flex items-center space-x-2 hover:bg-gray-100 rounded-lg px-3 py-2 transition-colors"
               >
-                <span className="text-white text-sm font-medium">JD</span>
+                <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                  <img 
+                    src="https://via.placeholder.com/32x32/4F46E5/FFFFFF?text=JD" 
+                    alt="Profile" 
+                    className="w-8 h-8 rounded-full"
+                  />
+                </div>
+                <FiChevronDown className="w-4 h-4 text-gray-600" />
               </button>
               
               {/* Profile Dropdown */}

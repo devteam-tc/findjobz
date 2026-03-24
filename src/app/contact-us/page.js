@@ -124,15 +124,15 @@ export default function ContactUs() {
   return (
     <>
     <Header/>
-    <div className="min-h-screen bg-slate-50 py-1 px-4 pb-8">
-      <div className="max-w-6xl mx-auto flex flex-col gap-4">
+    <div className="min-h-screen bg-slate-50 ">
+      <div className="max-w-6xl mx-auto flex flex-col gap-6">
         {/* Contact Form Section */}
-        <section className=" p-6 md:p-12 sm:p-4">
+        <section className="p-8 md:p-12 sm:p-8">
           <div className="flex flex-row justify-between text-start mb-12">
             <div>
-            <p className='text-[#152A5B] font-sans'>Get Started</p>
-            <h1 className="text-4xl md:text-5xl sm:text-2xl font-bold text-[#152A5B] font-sans mb-3 leading-tight">Get in touch with us.</h1>
-            <h1 className="text-4xl md:text-5xl sm:text-2xl font-bold text-[#152A5B] font-sans mb-3 leading-tight">We're here to assist you.</h1>
+            <p className='text-[#152A5B] text-lg font-sans'>Get Started</p>
+            <h1 className="text-4xl md:text-6xl sm:text-2xl font-bold text-[#152A5B] font-sans mb-3 leading-tight">Get in touch with us.</h1>
+            <h1 className="text-4xl md:text-6xl sm:text-2xl font-bold text-[#152A5B] font-sans mb-3 leading-tight">We're here to assist you.</h1>
             </div>
             {/* Social Media Icons */}
             <div className="flex flex-col items-end gap-6 lg:pl-12">
@@ -160,15 +160,14 @@ export default function ContactUs() {
               <form className="space-y-8" onSubmit={handleSubmit}>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   <div className="flex flex-col gap-2">
-                    <label className="font-semibold text-gray-700 text-sm">Your Name</label>
                     <input
                       type="text"
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
-                      placeholder="Enter your name"
+                      placeholder="Your Name"
                       maxLength={50}
-                      className={`w-full px-0 py-3 text-gray-500 border-0 border-b-2 bg-transparent text-sm outline-none transition-all duration-200 placeholder:text-gray-400 focus:border-blue-500 ${
+                      className={`w-full px-0 py-3 text-gray-500 border-0 border-b-2 bg-transparent text-base outline-none transition-all duration-200 placeholder:text-[#152A5B] focus:border-blue-500 ${
                         errors.name ? 'border-red-500' : 'border-gray-300'
                       }`}
                       required
@@ -179,15 +178,14 @@ export default function ContactUs() {
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    <label className="font-semibold text-gray-700 text-sm">Email address</label>
                     <input
                       type="email"
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
-                      placeholder="Enter your email"
+                      placeholder="Email Address"
                       maxLength={50}
-                      className={`w-full px-0 py-3 text-gray-500 border-0 border-b-2 bg-transparent text-sm outline-none transition-all duration-200 placeholder:text-gray-400 focus:border-blue-500 ${
+                      className={`w-full px-0 py-3 text-gray-500 border-0 border-b-2 bg-transparent text-base outline-none transition-all duration-200 placeholder:text-[#152A5B] focus:border-blue-500 ${
                         errors.email ? 'border-red-500' : 'border-gray-300'
                       }`}
                       required
@@ -198,15 +196,14 @@ export default function ContactUs() {
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    <label className="font-semibold text-gray-700 text-sm">Phone number</label>
                     <input
                       type="tel"
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="Enter your phone number"
+                      placeholder="Phone Number"
                       maxLength={10}
-                      className={`w-full px-0 py-3 text-gray-500 border-0 border-b-2 bg-transparent text-sm outline-none transition-all duration-200 placeholder:text-gray-400 focus:border-blue-500 ${
+                      className={`w-full px-0 py-3 text-gray-500 border-0 border-b-2 bg-transparent text-base outline-none transition-all duration-200 placeholder:text-[#152A5B] focus:border-blue-500 ${
                         errors.phone ? 'border-red-500' : 'border-gray-300'
                       }`}
                     />
@@ -217,14 +214,13 @@ export default function ContactUs() {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label className="font-semibold text-gray-700 text-sm">Message</label>
                   <textarea
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Enter your message"
+                    placeholder="Message"
                     maxLength={200}
-                    className={`w-full px-0 py-3 text-gray-500 border-0 border-b-2 bg-transparent text-sm outline-none transition-all duration-200 placeholder:text-gray-400 min-h-[100px] resize-y focus:border-blue-500 ${
+                    className={`w-full px-0 py-3 text-gray-500 border-0 border-b-2 bg-transparent text-base outline-none transition-all duration-200 placeholder:text-[#152A5B] min-h-[100px] resize-y focus:border-blue-500 ${
                       errors.message ? 'border-red-500' : 'border-gray-300'
                     }`}
                     required

@@ -37,7 +37,7 @@ export default function Metrics() {
       {/* Header with title and filter button */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-3xl font-semibold text-gray-700">Command Center</h2>
+          <h1 className="text-3xl font-semibold text-gray-700 mt-2">Command Center</h1>
           <p className="text-sm text-gray-500">Complete platform visibility and control</p>
         </div>
         <button 

@@ -1,6 +1,7 @@
 'use client';
 
 import { FaUserTag, FaClipboardList, FaPlusCircle, FaStore } from 'react-icons/fa';
+import { PiArrowRight } from 'react-icons/pi';
 
 export default function QuickActions() {
   const actions = [
@@ -52,9 +53,7 @@ export default function QuickActions() {
                 <div className="text-sm font-medium text-gray-800">{action.title}</div>
               </div>
             </div>
-            <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
+            <PiArrowRight className="w-4 h-4 text-gray-400" />
           </button>
         ))}
       </div>

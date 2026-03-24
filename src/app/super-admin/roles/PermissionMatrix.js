@@ -1,117 +1,197 @@
 'use client';
 
 import React from 'react';
-import { FaCheck, FaCircle } from 'react-icons/fa';
 
 export default function PermissionMatrix({ roles }) {
-  const permissionCategories = [
-    {
-      title: 'User Management',
-      permissions: [
-        { key: 'create', label: 'Create Users' },
-        { key: 'edit', label: 'Edit Users' },
-        { key: 'delete', label: 'Delete Users' },
-        { key: 'view', label: 'View Users' }
-      ]
-    },
-    {
-      title: 'Vendor Management',
-      permissions: [
-        { key: 'create', label: 'Create Vendors' },
-        { key: 'edit', label: 'Edit Vendors' },
-        { key: 'delete', label: 'Delete Vendors' },
-        { key: 'fullAccess', label: 'Full Vendor Access' }
-      ]
-    },
-    {
-      title: 'Financial',
-      permissions: [
-        { key: 'viewData', label: 'View Financial Data' },
-        { key: 'manageSubscriptions', label: 'Manage Subscriptions' },
-        { key: 'generateReports', label: 'Generate Reports' },
-        { key: 'approvePayments', label: 'Approve Payments' }
-      ]
-    },
-    {
-      title: 'System',
-      permissions: [
-        { key: 'settings', label: 'System Settings' },
-        { key: 'securityLogs', label: 'Security Logs' },
-        { key: 'technicalSupport', label: 'Technical Support' }
-      ]
-    }
-  ];
+  const CheckIcon = () => (
+    <div className="flex justify-center">
+      <div className="w-5 h-5 rounded-full border-2 border-green-500 flex items-center justify-center">
+        <svg className="w-3 h-3 text-green-500" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+    </div>
+  );
 
-  const getPermissionValue = (role, category, permissionKey) => {
-    return role.permissions[category.toLowerCase()]?.[permissionKey] || false;
-  };
+  const CircleIcon = () => (
+    <div className="flex justify-center">
+      <div className="w-5 h-5 rounded-full border-2 border-gray-300"></div>
+    </div>
+  );
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
-      <div className="px-4 sm:px-6 py-3 sm:py-4 border-b border-gray-200">
-        <h2 className="text-lg sm:text-xl font-semibold text-gray-900">Permission Matrix</h2>
-      </div>
-      
-      <div className="overflow-x-auto">
-        <div className="min-w-[600px] sm:min-w-full">
-          <table className="w-full">
-            <thead>
-              <tr className="bg-gray-50 border-b border-gray-200">
-                <th className="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Permission
-                </th>
-                {roles.map((role) => (
-                  <th key={role.id} className="px-4 sm:px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">
-                    <div className="hidden sm:block">{role.title}</div>
-                    <div className="sm:hidden">
-                      {role.title.split(' ')[0]}
-                    </div>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-200">
-              {permissionCategories.map((category) => (
-                <React.Fragment key={category.title}>
-                  {category.permissions.map((permission, index) => (
-                    <tr key={`${category.title}-${permission.key}`} className={index === 0 ? 'bg-gray-50/50' : ''}>
-                      <td className="px-4 sm:px-6 py-3 sm:py-4 text-sm text-gray-900">
-                        <div className={index === 0 ? 'font-semibold' : ''}>
-                          {index === 0 && (
-                            <div className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">
-                              {category.title}
-                            </div>
-                          )}
-                          <div className="hidden sm:block">{permission.label}</div>
-                          <div className="sm:hidden text-xs">
-                            {permission.label.replace('Create ', '').replace('Edit ', '').replace('Delete ', '').replace('View ', '').replace('Full ', '').replace('Manage ', '').replace('Generate ', '').replace('Approve ', '').replace('System ', '').replace('Security ', '').replace('Technical ', '')}
-                          </div>
-                        </div>
-                      </td>
-                      {roles.map((role) => {
-                        const hasPermission = getPermissionValue(role, category.title.toLowerCase().replace(' ', ''), permission.key);
-                        return (
-                          <td key={role.id} className="px-4 sm:px-6 py-3 sm:py-4 text-center">
-                            {hasPermission ? (
-                              <div className="flex justify-center">
-                                <FaCheck className="w-4 h-4 sm:w-5 sm:h-5 text-green-600" />
-                              </div>
-                            ) : (
-                              <div className="flex justify-center">
-                                <FaCircle className="w-4 h-4 sm:w-5 sm:h-5 text-gray-300" />
-                              </div>
-                            )}
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  ))}
-                </React.Fragment>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+    <div className=" p-6 border border-gray-100 rounded-2xl bg-White-50">
+      {/* Title */}
+      <h2 className="text-xl font-semibold text-gray-900 mb-6">
+        Permission Matrix
+      </h2>
+
+      <table className="w-full text-sm rounded-lg overflow-hidden">
+        {/* Header */}
+        <thead>
+          <tr className="text-gray-800">
+            <th className="text-left px-6 py-3 font-bold text-md">Permission</th>
+            <th className="text-center px-6 py-3 font-bold text-md">Super Admin</th>
+            <th className="text-center px-6 py-3 font-bold text-md">Prime Creator</th>
+            <th className="text-center px-6 py-3 font-bold text-md">Prime Accountant</th>
+            <th className="text-center px-6 py-3 font-bold text-md">Prime IT Services</th>
+          </tr>
+        </thead>
+
+        <tbody className="text-gray-600">
+          {/* USER MANAGEMENT */}
+          <tr className="bg-gray-100">
+            <td className="px-6 py-3 font-medium text-gray-700">User Management</td>
+            <td></td><td></td><td></td><td></td>
+          </tr>
+
+          <tr className="">
+            <td className="px-6 py-3">Create Users</td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+          </tr>
+
+          <tr className="">
+            <td className="px-6 py-3">Edit Users</td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+          </tr>
+
+          <tr className="">
+            <td className="px-6 py-3">Delete Users</td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+          </tr>
+
+          <tr className="">
+            <td className="px-6 py-3">View Users</td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+          </tr>
+
+          {/* VENDOR MANAGEMENT */}
+          <tr className="bg-gray-100">
+            <td className="px-6 py-3 font-medium text-gray-700">Vendor Management</td>
+            <td></td><td></td><td></td><td></td>
+          </tr>
+
+          <tr className="">
+            <td className="px-6 py-3">Create Vendors</td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+          </tr>
+
+          <tr className="">
+            <td className="px-6 py-3">Edit Vendors</td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+          </tr>
+
+          <tr className="">
+            <td className="px-6 py-3">Delete Vendors</td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+          </tr>
+
+          <tr className="">
+            <td className="px-6 py-3">Full Vendor Access</td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+          </tr>
+
+          {/* FINANCIAL */}
+          <tr className="bg-gray-100">
+            <td className="px-6 py-3 font-medium text-gray-700">Financial</td>
+            <td></td><td></td><td></td><td></td>
+          </tr>
+
+          <tr className="">
+            <td className="px-6 py-3">View Financial Data</td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+          </tr>
+
+          <tr className="">
+            <td className="px-6 py-3">Manage Subscriptions</td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+          </tr>
+
+          <tr className="">
+            <td className="px-6 py-3">Generate Reports</td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+          </tr>
+
+          <tr className="">
+            <td className="px-6 py-3">Approve Payments</td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+          </tr>
+
+          {/* SYSTEM */}
+          <tr className="bg-gray-100">
+            <td className="px-6 py-3 font-medium text-gray-700">System</td>
+            <td></td><td></td><td></td><td></td>
+          </tr>
+
+          <tr className="">
+            <td className="px-6 py-3">System Settings</td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+          </tr>
+
+          <tr className="">
+            <td className="px-6 py-3">Security Logs</td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+          </tr>
+
+          <tr className="">
+            <td className="px-6 py-3">Technical Support</td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+          </tr>
+
+          <tr className="">
+            <td className="px-6 py-3">Backup & Restore</td>
+            <td className="text-center px-6 py-3"><CheckIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+            <td className="text-center px-6 py-3"><CircleIcon /></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   );
 }

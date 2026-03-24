@@ -3,12 +3,9 @@
 import { Suspense } from "react";
 import { useSignupData } from './useSignupData';
 import ProgressBar from './components/ProgressBar';
-// import StepProgress from './components/StepProgress';
 import SignupForm from './components/SignupForm';
-import Stage2EmailVerification from './components/stages/Stage2EmailVerification';
-import Stage3TwoFASetup from './components/stages/Stage3TwoFASetup';
-import Stage4TwoFAConfirmation from './components/stages/Stage4TwoFAConfirmation';
-import Stage5Welcome from './components/stages/Stage5Welcome';
+import Verify from './components/Verify';
+import ConfirmProfile from './components/ConfirmProfile';
 
 function SignupContent() {
   const {
@@ -19,13 +16,9 @@ function SignupContent() {
     setShowPassword,
     countdown,
     canResend,
-    validationError,
-    fieldErrors,
     handleChange,
-    handleGoalToggle,
     handleExperienceLevelSelect,
     handleTwoFAMethodSelect,
-    handleSubmit,
     handleResendCode,
     nextStep,
     prevStep,
@@ -34,6 +27,7 @@ function SignupContent() {
     handleEnable2FA,
     handleConfirm2FA,
     handleSkip2FA,
+    handleBackToSignup,
   } = useSignupData();
 
   return (
@@ -50,33 +44,35 @@ function SignupContent() {
             handleChange={handleChange}
             showPassword={showPassword}
             setShowPassword={setShowPassword}
-            onGoalToggle={handleGoalToggle}
             onExperienceLevelSelect={handleExperienceLevelSelect}
             onNextStep={nextStep}
             onPrevStep={prevStep}
             onCompleteSetup={handleCompleteSetup}
             currentMainStage={currentMainStage}
-            handleSubmit={handleSubmit}
-            validationError={validationError}
-            fieldErrors={fieldErrors}
           />
         )}
 
         {currentMainStage === 2 && (
-          <Stage2EmailVerification
-            formData={formData}
+          <Verify
+            onVerify={handleVerifyEmail}
+            onBack={handleBackToSignup}
             countdown={countdown}
             canResend={canResend}
-            onVerifyEmail={handleVerifyEmail}
             onResendCode={handleResendCode}
-            handleChange={handleChange}
-            fieldErrors={fieldErrors}
-            validationError={validationError}
           />
         )}
 
         {currentMainStage === 3 && (
-          <Stage3TwoFASetup
+          <ConfirmProfile
+            formData={formData}
+            onBack={handleBackToSignup}
+            onConfirm={handleEnable2FA}
+          />
+        )}
+
+        {currentMainStage === 4 && (
+          <SignupStages
+            currentMainStage={currentMainStage}
             formData={formData}
             onTwoFAMethodSelect={handleTwoFAMethodSelect}
             onEnable2FA={handleEnable2FA}
@@ -84,18 +80,16 @@ function SignupContent() {
           />
         )}
 
-        {currentMainStage === 4 && (
-          <Stage4TwoFAConfirmation
+        {currentMainStage === 5 && (
+          <SignupStages
+            currentMainStage={currentMainStage}
             onConfirm2FA={handleConfirm2FA}
-            formData={formData}
-            handleChange={handleChange}
-            fieldErrors={fieldErrors}
-            validationError={validationError}
           />
         )}
 
-        {currentMainStage === 5 && (
-          <Stage5Welcome
+        {currentMainStage === 6 && (
+          <SignupStages
+            currentMainStage={currentMainStage}
             formData={formData}
           />
         )}

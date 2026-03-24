@@ -16,6 +16,10 @@ export default function JobsPage() {
   const [selectedSalary, setSelectedSalary] = useState('');
   const [selectedTags, setSelectedTags] = useState([]);
 
+  const handleApplyFilters = () => {
+    // This will trigger re-render in RecentJobs with the updated filter values
+  };
+
 
   return (
     <><Header /><div className="min-h-screen bg-gray-50">
@@ -37,10 +41,30 @@ export default function JobsPage() {
             selectedSalary={selectedSalary}
             setSelectedSalary={setSelectedSalary}
             selectedTags={selectedTags}
-            setSelectedTags={setSelectedTags} />
+            setSelectedTags={setSelectedTags}
+            onApplyFilters={handleApplyFilters}
+          />
 
           <main className="flex-1">
-            <RecentJobs isJobsPage={true} />
+            <RecentJobs 
+              isJobsPage={true}
+              searchTerm={searchTerm}
+              setSearchTerm={setSearchTerm}
+              selectedLocation={selectedLocation}
+              setSelectedLocation={setSelectedLocation}
+              selectedCategory={selectedCategory}
+              setSelectedCategory={setSelectedCategory}
+              selectedJobType={selectedJobType}
+              setSelectedJobType={setSelectedJobType}
+              selectedExperience={selectedExperience}
+              setSelectedExperience={setSelectedExperience}
+              selectedDate={selectedDate}
+              setSelectedDate={setSelectedDate}
+              selectedSalary={selectedSalary}
+              setSelectedSalary={setSelectedSalary}
+              selectedTags={selectedTags}
+              setSelectedTags={setSelectedTags}
+            />
 
           </main>
         </div>

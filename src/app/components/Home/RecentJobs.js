@@ -2,17 +2,35 @@
 
 import { useState } from 'react';
 import {
-  FiBookmark,
   FiClock,
-  FiDollarSign,
-  FiMapPin,
   FiBriefcase,
+  FiMapPin,
   FiChevronDown,
 } from "react-icons/fi";
+import { TfiWallet } from "react-icons/tfi";
+import { CiBookmarkPlus } from "react-icons/ci";
 import { useRouter } from 'next/navigation';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 
-export default function RecentJobs({ isJobsPage = false }) {
+export default function RecentJobs({ 
+  isJobsPage = false,
+  searchTerm = '',
+  setSearchTerm = () => {},
+  selectedLocation = '',
+  setSelectedLocation = () => {},
+  selectedCategory = '',
+  setSelectedCategory = () => {},
+  selectedJobType = '',
+  setSelectedJobType = () => {},
+  selectedExperience = '',
+  setSelectedExperience = () => {},
+  selectedDate = '',
+  setSelectedDate = () => {},
+  selectedSalary = '',
+  setSelectedSalary = () => {},
+  selectedTags = [],
+  setSelectedTags = () => {}
+}) {
   const router = useRouter();
   const [currentPage, setCurrentPage] = useState(1);
   const [sortBy, setSortBy] = useState('latest');
@@ -42,7 +60,7 @@ export default function RecentJobs({ isJobsPage = false }) {
       salary: "$28000-$32000",
       location: "Los-Angeles, USA",
       logoColor: "bg-purple-500",
-      icon: FiBookmark,
+      icon: CiBookmarkPlus,
     },
     {
       id: 3,
@@ -66,7 +84,7 @@ export default function RecentJobs({ isJobsPage = false }) {
       salary: "$42000-$48000",
       location: "Florida, USA",
       logoColor: "bg-green-500",
-      icon: FiDollarSign,
+      icon: TfiWallet,
     },
     {
       id: 5,
@@ -78,7 +96,7 @@ export default function RecentJobs({ isJobsPage = false }) {
       salary: "$38000-$40000",
       location: "Boston, USA",
       logoColor: "bg-green-500",
-      icon: FiDollarSign,
+      icon: TfiWallet,
     },
     {
       id: 6,
@@ -102,7 +120,7 @@ export default function RecentJobs({ isJobsPage = false }) {
       salary: "$55000-$65000",
       location: "San Francisco, USA",
       logoColor: "bg-blue-700",
-      icon: FiBookmark,
+      icon: CiBookmarkPlus,
     },
     {
       id: 8,
@@ -126,9 +144,24 @@ export default function RecentJobs({ isJobsPage = false }) {
       salary: "$45000-$55000",
       location: "San Jose, USA",
       logoColor: "bg-red-600",
-      icon: FiBookmark,
+      icon: CiBookmarkPlus,
     },
   ];
+
+  // Apply filters to jobs
+  const filteredJobs = jobs.filter(job => {
+    const matchesSearch = job.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         job.company.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesLocation = !selectedLocation || job.location.toLowerCase().includes(selectedLocation.toLowerCase());
+    const matchesCategory = !selectedCategory || job.category === selectedCategory;
+    const matchesJobType = !selectedJobType || job.type === selectedJobType;
+    const matchesTags = selectedTags.length === 0 || selectedTags.some(tag => 
+                         job.title.toLowerCase().includes(tag.toLowerCase()) ||
+                         job.category.toLowerCase().includes(tag.toLowerCase())
+    );
+    
+    return matchesSearch && matchesLocation && matchesCategory && matchesJobType && matchesTags;
+  });
 
   const handleJobDetails = (job) => {
     router.push(`/jobs/jobdet?id=${job.id}`);
@@ -151,7 +184,7 @@ export default function RecentJobs({ isJobsPage = false }) {
     { value: 'salary-low', label: 'Salary (Low to High)' },
   ];
 
-  const sortedJobs = [...jobs].sort((a, b) => {
+  const sortedJobs = [...filteredJobs].sort((a, b) => {
     switch (sortBy) {
       case 'latest':
         return a.id - b.id;
@@ -185,7 +218,7 @@ export default function RecentJobs({ isJobsPage = false }) {
   const currentJobs = sortedJobs.slice(indexOfFirstJob, indexOfLastJob);
 
   return (
-    <section className="py-12 sm:py-16 bg-white">
+    <section className="py-5">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Header */}
         <div className="flex justify-end mb-6 sm:mb-8">
@@ -196,7 +229,7 @@ export default function RecentJobs({ isJobsPage = false }) {
             <div className="relative">
               <button
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                className="text-gray-900 hover:text-gray-900 font-medium text-sm sm:text-base flex items-center gap-2 bg-white border border-gray-300 rounded-lg px-4 py-2 hover:bg-gray-50 transition-colors duration-200"
+                className="text-gray-500 hover:text-gray-600 font-medium text-sm sm:text-base flex items-center gap-2 bg-white border border-gray-300 rounded-lg px-4 py-2 hover:bg-gray-50 transition-colors duration-200"
               >
                 Sort by: {sortBy === 'latest' ? 'Latest' : sortBy === 'relevance' ? 'Relevance' : 'Latest'}
                 <FiChevronDown className={`w-4 h-4 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
@@ -252,7 +285,7 @@ export default function RecentJobs({ isJobsPage = false }) {
                   <div className="flex justify-between items-center mb-3">
                     <span className="text-[#0163D6] text-xs sm:text-sm bg-[#E7F0FA] px-2 py-1 rounded">{job.time}</span>
                     <div className="flex items-center gap-1">
-                      <img src="/assets/home/saveIcon.svg" alt="Save icon" className="w-4 h-4 sm:w-5 sm:h-5 text-gray-400 hover:text-blue-500 cursor-pointer transition-colors" />
+                      <CiBookmarkPlus className="w-4 h-4 sm:w-5 sm:h-5 stroke-1 text-gray-700 hover:text-blue-500 cursor-pointer transition-colors" />
                     </div>
                   </div>
 
@@ -279,37 +312,21 @@ export default function RecentJobs({ isJobsPage = false }) {
                   {/* Job Details */}
                   <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
                     <div className="flex flex-wrap gap-10 text-xs sm:text-sm text-gray-600">
-                      <div className="flex items-center space-x-1">
-                        <img
-                          src="/assets/home/briefcase2.svg"
-                          alt="Briefcase icon"
-                          className="w-3 h-3 sm:w-4 sm:h-4"
-                        />
-                        <span>{job.category}</span>
+                      <div className="flex items-start space-x-1">
+                        <FiBriefcase className="w-3 h-3 sm:w-4 sm:h-4 text-blue-500" />
+                        <p>{job.category}</p>
                       </div>
-                      <div className="flex items-center space-x-1">
-                        <img
-                          src="/assets/home/clock.svg"
-                          alt="clock icon"
-                          className="w-3 h-3 sm:w-4 sm:h-4"
-                        />
-                        <span>{job.type}</span>
+                      <div className="flex items-start space-x-1">
+                        <FiClock className="w-3 h-3 sm:w-4 sm:h-4 text-blue-500" />
+                        <p>{job.type}</p>
                       </div>
-                      <div className="flex items-center space-x-1">
-                        <img
-                          src="/assets/home/wallet.svg"
-                          alt="wallet icon"
-                          className="w-3 h-3 sm:w-4 sm:h-4"
-                        />
-                        <span>{job.salary}</span>
+                      <div className="flex items-start space-x-1">
+                        <TfiWallet className="w-3 h-3 sm:w-4 sm:h-4 text-blue-500" />
+                        <p>{job.salary}</p>
                       </div>
-                      <div className="flex items-center space-x-1">
-                        <img
-                          src="/assets/home/map-pin.svg"
-                          alt="map pin icon"
-                          className="w-3 h-3 sm:w-4 sm:h-4"
-                        />
-                        <span>{job.location}</span>
+                      <div className="flex items-start space-x-1">
+                        <FiMapPin className="w-3 h-3 sm:w-4 sm:h-4 text-blue-500" />
+                        <p>{job.location}</p>
                       </div>
                     </div>
 
@@ -329,47 +346,41 @@ export default function RecentJobs({ isJobsPage = false }) {
 
         {/* Pagination */}
         <div className="flex justify-between items-center mt-8">
-          {currentPage > 1 && (
-            <div className="border border-gray-300 rounded-lg px-4 py-2 bg-white hover:bg-gray-50 transition-colors">
-              <button
-                onClick={handlePrevPage}
-                className="flex items-center gap-2 text-gray-600 hover:text-gray-800 transition-colors"
-              >
-                <FaChevronLeft />
-                Previous
-              </button>
-            </div>
-          )}
-
-          <div className="flex-1 flex justify-center">
-            <div className="flex items-center gap-2">
-              {[...Array(Math.ceil(jobs.length / jobsPerPage))].map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentPage(index + 1)}
-                  className={`w-8 h-8 rounded-md text-sm font-medium transition-colors ${
-                    currentPage === index + 1
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-                  }`}
-                >
-                  {index + 1}
-                </button>
-              ))}
-            </div>
+          <div className="border border-gray-300 rounded-lg px-4 py-2 bg-white hover:bg-gray-50 transition-colors">
+            <button
+              onClick={handlePrevPage}
+              disabled={currentPage === 1}
+              className="flex items-center gap-2 text-gray-600 hover:text-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            >
+              <FaChevronLeft />
+              Previous
+            </button>
           </div>
 
-          {currentPage < Math.ceil(jobs.length / jobsPerPage) && (
-            <div className="border border-gray-300 rounded-lg px-4 py-2 bg-white hover:bg-gray-50 transition-colors">
+          <div className="flex items-center gap-2">
+            {[...Array(Math.ceil(filteredJobs.length / jobsPerPage))].map((_, index) => (
               <button
-                onClick={handleNextPage}
-                className="flex items-center gap-2 text-gray-600 hover:text-gray-800 transition-colors"
+                key={index}
+                onClick={() => setCurrentPage(index + 1)}
+                className={`w-8 h-8 rounded-full text-sm font-medium transition-colors ${
+                  currentPage === index + 1
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                }`}
               >
-                Next
-                <FaChevronRight />
+                {index + 1}
               </button>
-            </div>
-          )}
+            ))}
+          </div>
+
+          <button
+            onClick={handleNextPage}
+            disabled={currentPage === Math.ceil(filteredJobs.length / jobsPerPage)}
+            className="flex items-center gap-2 px-4 py-2 text-gray-600 hover:text-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          >
+            Next
+            <FaChevronRight />
+          </button>
         </div>
       </div>
     </section>

@@ -1,4 +1,6 @@
-import { FiEdit2, FiTrash2 } from "react-icons/fi";
+import { FiEdit2 } from "react-icons/fi";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faPowerOff } from "@fortawesome/free-solid-svg-icons";
 
 export default function SubscriptionTable({ 
   filteredPlans, 
@@ -23,14 +25,14 @@ export default function SubscriptionTable({
               <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider text-gray-600">
                 Duration
               </th>
-              <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider text-gray-600">
-                Credits
+              <th className="px-3 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-600">
+                Credits Offered
               </th>
               <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider text-gray-600">
                 Features
               </th>
-              <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider text-gray-600">
-                Subs
+              <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-600">
+                Subscribers
               </th>
               <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider text-gray-600">
                 Status
@@ -103,7 +105,7 @@ export default function SubscriptionTable({
                       className="text-red-600 hover:text-red-800"
                       title="Delete"
                     >
-                      <FiTrash2 size={18} />
+                      <FontAwesomeIcon icon={faPowerOff} />
                     </button>
                   </div>
                 </td>

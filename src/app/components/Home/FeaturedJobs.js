@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { FiMapPin, FiClock, FiBriefcase, FiCpu, FiTrendingUp, FiSettings, FiMonitor, FiBarChart } from 'react-icons/fi';
+import { FiClock, FiBriefcase, FiCpu, FiTrendingUp, FiSettings, FiMonitor, FiBarChart } from 'react-icons/fi';
+import { IoIosArrowRoundForward } from "react-icons/io";
 
 export default function FeaturedJobs() {
   const getIcon = (iconName) => {
@@ -118,8 +119,9 @@ export default function FeaturedJobs() {
             </h2>
             
           </div>
-          <a href="#" className="text-blue-500 hover:text-blue-600 font-medium">
+          <a href="#" className="text-blue-700 hover:text-blue-600 font-medium flex items-center gap-2">
             Show all jobs
+            <IoIosArrowRoundForward size={24} />
           </a>
         </div>
 

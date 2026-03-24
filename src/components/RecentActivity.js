@@ -13,7 +13,7 @@ export default function RecentActivity() {
     <div className="bg-white h-full overflow-y-auto rounded-xl shadow-sm p-6 border border-gray-200 mb-5">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-lg font-semibold text-gray-800">Recent Activity</h3>
-        <a href="#" className="text-blue-600 hover:text-blue-700 text-sm font-medium">
+        <a href="#" className="text-black hover:text-blue-700 text-sm font-medium">
           View All
         </a>
       </div>
