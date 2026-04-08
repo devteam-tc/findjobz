@@ -1,34 +1,36 @@
 'use client';
 
-import { FaUserTag, FaClipboardList, FaPlusCircle, FaStore } from 'react-icons/fa';
+import { RiUserSettingsLine } from 'react-icons/ri';
+import { FiPackage, FiActivity } from 'react-icons/fi';
+import { LuBuilding2 } from 'react-icons/lu';
 import { PiArrowRight } from 'react-icons/pi';
 
 export default function QuickActions() {
   const actions = [
     {
       id: 1,
-      icon: FaUserTag,
+      icon: RiUserSettingsLine,
       iconColor: 'text-blue-600',
       title: 'Role Management',
       description: 'Manage user roles and permissions'
     },
     {
       id: 2,
-      icon: FaClipboardList,
-      iconColor: 'text-green-600',
+      icon: FiActivity,
+      iconColor: 'text-purple-600',
       title: 'View Audit Logs',
       description: 'Check system activity and logs'
     },
     {
       id: 3,
-      icon: FaPlusCircle,
-      iconColor: 'text-purple-600',
+      icon: FiPackage,
+      iconColor: 'text-green-600',
       title: 'Create Subscription',
       description: 'Add new subscription plans'
     },
     {
       id: 4,
-      icon: FaStore,
+      icon: LuBuilding2,
       iconColor: 'text-orange-600',
       title: 'Add Vendor',
       description: 'Register new vendor accounts'

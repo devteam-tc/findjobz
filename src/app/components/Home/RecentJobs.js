@@ -10,7 +10,6 @@ import {
 import { TfiWallet } from "react-icons/tfi";
 import { CiBookmarkPlus } from "react-icons/ci";
 import { useRouter } from 'next/navigation';
-import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 
 export default function RecentJobs({ 
   isJobsPage = false,
@@ -32,10 +31,10 @@ export default function RecentJobs({
   setSelectedTags = () => {}
 }) {
   const router = useRouter();
-  const [currentPage, setCurrentPage] = useState(1);
   const [sortBy, setSortBy] = useState('latest');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const jobsPerPage = 6;
+  const [currentPage, setCurrentPage] = useState(1);
+  const jobsPerPage = 5;
 
   const jobs = [
     {
@@ -47,8 +46,7 @@ export default function RecentJobs({
       type: "Full time",
       salary: "$40000-$42000",
       location: "New-York, USA",
-      logoColor: "bg-blue-500",
-      icon: FiMapPin,
+      icon: "/assets/job-logos/colorful-globe-logo.svg",
     },
     {
       id: 2,
@@ -59,8 +57,7 @@ export default function RecentJobs({
       type: "Part time",
       salary: "$28000-$32000",
       location: "Los-Angeles, USA",
-      logoColor: "bg-purple-500",
-      icon: CiBookmarkPlus,
+      icon: "/assets/job-logos/colorful-globe-logo-2.svg",
     },
     {
       id: 3,
@@ -71,8 +68,7 @@ export default function RecentJobs({
       type: "Full time",
       salary: "$48000-$50000",
       location: "Texas, USA",
-      logoColor: "bg-orange-500",
-      icon: FiBriefcase,
+      icon: "/assets/job-logos/colorful-globe-logo-3.svg",
     },
     {
       id: 4,
@@ -83,8 +79,7 @@ export default function RecentJobs({
       type: "Full time",
       salary: "$42000-$48000",
       location: "Florida, USA",
-      logoColor: "bg-green-500",
-      icon: TfiWallet,
+      icon: "/assets/job-logos/colorful-globe-logo-4.svg",
     },
     {
       id: 5,
@@ -95,106 +90,83 @@ export default function RecentJobs({
       type: "Full time",
       salary: "$38000-$40000",
       location: "Boston, USA",
-      logoColor: "bg-green-500",
-      icon: TfiWallet,
+      icon: "/assets/job-logos/colorful-globe-logo-5.svg",
     },
     {
       id: 6,
-      time: "28 min ago",
-      title: "Technical Support Specialist",
-      company: "Google Inc.",
+      time: "30 min ago",
+      title: "Senior Software Engineer",
+      company: "Tech Solutions Inc",
       category: "Technology",
-      type: "Part time",
-      salary: "$20000-$25000",
-      location: "Dhaka, Bangladesh",
-      logoColor: "bg-blue-600",
-      icon: FiClock,
+      type: "Full time",
+      salary: "$70000-$90000",
+      location: "San Francisco, USA",
+      icon: "/assets/job-logos/colorful-globe-logo.svg",
     },
     {
       id: 7,
-      time: "30 min ago",
+      time: "35 min ago",
       title: "Marketing Manager",
-      company: "Meta Platforms",
+      company: "Digital Marketing Pro",
       category: "Marketing",
       type: "Full time",
-      salary: "$55000-$65000",
-      location: "San Francisco, USA",
-      logoColor: "bg-blue-700",
-      icon: CiBookmarkPlus,
+      salary: "$55000-$70000",
+      location: "New York, USA",
+      icon: "/assets/job-logos/colorful-globe-logo-2.svg",
     },
     {
       id: 8,
-      time: "32 min ago",
+      time: "40 min ago",
       title: "Data Analyst",
-      company: "Amazon Web Services",
+      company: "Analytics Solutions",
       category: "Data Science",
       type: "Full time",
-      salary: "$70000-$80000",
-      location: "Seattle, USA",
-      logoColor: "bg-orange-600",
-      icon: FiClock,
+      salary: "$50000-$65000",
+      location: "Chicago, USA",
+      icon: "/assets/job-logos/colorful-globe-logo-3.svg",
     },
     {
       id: 9,
-      time: "34 min ago",
-      title: "Product Designer",
-      company: "Adobe Systems",
+      time: "45 min ago",
+      title: "UX Designer",
+      company: "Design Studio",
       category: "Design",
-      type: "Full time",
-      salary: "$45000-$55000",
-      location: "San Jose, USA",
-      logoColor: "bg-red-600",
-      icon: CiBookmarkPlus,
+      type: "Part time",
+      salary: "$45000-$60000",
+      location: "Seattle, USA",
+      icon: "/assets/job-logos/colorful-globe-logo-4.svg",
     },
+    {
+      id: 10,
+      time: "50 min ago",
+      title: "Project Manager",
+      company: "Project Management Co",
+      category: "Management",
+      type: "Full time",
+      salary: "$65000-$80000",
+      location: "Austin, USA",
+      icon: "/assets/job-logos/colorful-globe-logo-5.svg",
+    }
   ];
 
-  // Apply filters to jobs
+  // Filter jobs based on search and filters
   const filteredJobs = jobs.filter(job => {
     const matchesSearch = job.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          job.company.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesLocation = !selectedLocation || job.location.toLowerCase().includes(selectedLocation.toLowerCase());
     const matchesCategory = !selectedCategory || job.category === selectedCategory;
     const matchesJobType = !selectedJobType || job.type === selectedJobType;
-    const matchesTags = selectedTags.length === 0 || selectedTags.some(tag => 
-                         job.title.toLowerCase().includes(tag.toLowerCase()) ||
-                         job.category.toLowerCase().includes(tag.toLowerCase())
-    );
     
-    return matchesSearch && matchesLocation && matchesCategory && matchesJobType && matchesTags;
+    return matchesSearch && matchesLocation && matchesCategory && matchesJobType;
   });
 
-  const handleJobDetails = (job) => {
-    router.push(`/jobs/jobdet?id=${job.id}`);
-  };
-
-  const handleNextPage = () => {
-    setCurrentPage(currentPage + 1);
-  };
-
-  const handlePrevPage = () => {
-    setCurrentPage(currentPage - 1);
-  };
-
-  const sortOptions = [
-    { value: 'latest', label: 'Latest' },
-    { value: 'oldest', label: 'Oldest' },
-    { value: 'name-asc', label: 'Name (A-Z)' },
-    { value: 'name-desc', label: 'Name (Z-A)' },
-    { value: 'salary-high', label: 'Salary (High to Low)' },
-    { value: 'salary-low', label: 'Salary (Low to High)' },
-  ];
-
+  // Sort jobs
   const sortedJobs = [...filteredJobs].sort((a, b) => {
     switch (sortBy) {
       case 'latest':
-        return a.id - b.id;
-      case 'oldest':
+        return 0; // Keep original order (already sorted by time)
       case 'relevance':
-        return b.id - a.id;
-      case 'name-asc':
-        return a.title.localeCompare(b.title);
-      case 'name-desc':
-        return b.title.localeCompare(a.title);
+        return b.title.length - a.title.length; // Simple relevance sort
       case 'salary-high':
         const getSalaryHigh = (salary) => {
           const numbers = salary.match(/\d+/g);
@@ -212,20 +184,26 @@ export default function RecentJobs({
     }
   });
 
-  // Get current page jobs
+  // Get jobs for current page
   const indexOfLastJob = currentPage * jobsPerPage;
   const indexOfFirstJob = indexOfLastJob - jobsPerPage;
   const currentJobs = sortedJobs.slice(indexOfFirstJob, indexOfLastJob);
 
+  const handleJobDetails = (job) => {
+    router.push(`/jobs/jobdet?id=${job.id}`);
+  };
+
   return (
     <section className="py-5">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Header */}
-        <div className="flex justify-end mb-6 sm:mb-8">
+        {/* Results Header */}
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+          <p className="text-gray-600 text-sm sm:text-base">
+            Showing {currentPage === 1 ? '1-5' : '6-10'} of {filteredJobs.length} results
+          </p>
           
-          {/* Conditional Header Content */}
-          {isJobsPage ? (
-            /* Sort Dropdown for Jobs Page */
+          {/* Sort Dropdown - Only on Jobs Page */}
+          {isJobsPage && (
             <div className="relative">
               <button
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
@@ -251,22 +229,30 @@ export default function RecentJobs({
                       setSortBy('relevance');
                       setIsDropdownOpen(false);
                     }}
-                    className="w-full text-left px-4 py-3 hover:bg-gray-50 transition-colors duration-200 last:rounded-b-lg text-gray-900"
+                    className="w-full text-left px-4 py-3 hover:bg-gray-50 transition-colors duration-200 text-gray-900"
                   >
                     Relevance
                   </button>
+                  <button
+                    onClick={() => {
+                      setSortBy('salary-high');
+                      setIsDropdownOpen(false);
+                    }}
+                    className="w-full text-left px-4 py-3 hover:bg-gray-50 transition-colors duration-200 text-gray-900"
+                  >
+                    Salary: High to Low
+                  </button>
+                  <button
+                    onClick={() => {
+                      setSortBy('salary-low');
+                      setIsDropdownOpen(false);
+                    }}
+                    className="w-full text-left px-4 py-3 hover:bg-gray-50 transition-colors duration-200 last:rounded-b-lg text-gray-900"
+                  >
+                    Salary: Low to High
+                  </button>
                 </div>
               )}
-            </div>
-          ) : (
-            /* View All Link for Home Page */
-            <div>
-              <span 
-                onClick={() => router.push('/jobs')}
-                className="text-blue-500 hover:text-blue-600 font-medium underline cursor-pointer text-sm sm:text-base font-semibold"
-              >
-                View all
-              </span>
             </div>
           )}
         </div>
@@ -293,9 +279,17 @@ export default function RecentJobs({
                   <div className="flex items-start sm:items-center space-x-3 mb-4">
                     {/* profile image */}
                     <div
-                      className={`w-8 h-8 sm:w-10 sm:h-10 ${job.logoColor} rounded-full flex items-center justify-center flex-shrink-0 mt-1`}
+                      className="w-8 h-8 sm:w-10 sm:h-10 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1 overflow-hidden"
                     >
-                      <job.icon className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+                      {typeof job.icon === 'string' ? (
+                        <img 
+                          src={job.icon} 
+                          alt="Company Logo" 
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <job.icon className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+                      )}
                     </div>
                     {/* Company Details */}
                     <div className="flex-1 min-w-0">
@@ -305,39 +299,43 @@ export default function RecentJobs({
                       >
                         {job.title}
                       </h3>
-                      <span className="text-sm sm:text-base text-gray-600">{job.company}</span>
+                      <p className="text-sm sm:text-base text-gray-600">{job.company}</p>
                     </div>
                   </div>
 
                   {/* Job Details */}
-                  <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
-                    <div className="flex flex-wrap gap-10 text-xs sm:text-sm text-gray-600">
-                      <div className="flex items-start space-x-1">
-                        <FiBriefcase className="w-3 h-3 sm:w-4 sm:h-4 text-blue-500" />
-                        <p>{job.category}</p>
-                      </div>
-                      <div className="flex items-start space-x-1">
-                        <FiClock className="w-3 h-3 sm:w-4 sm:h-4 text-blue-500" />
-                        <p>{job.type}</p>
-                      </div>
-                      <div className="flex items-start space-x-1">
-                        <TfiWallet className="w-3 h-3 sm:w-4 sm:h-4 text-blue-500" />
-                        <p>{job.salary}</p>
-                      </div>
-                      <div className="flex items-start space-x-1">
-                        <FiMapPin className="w-3 h-3 sm:w-4 sm:h-4 text-blue-500" />
-                        <p>{job.location}</p>
-                      </div>
+                  <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm text-gray-600 mb-4">
+                    <div className="flex items-center gap-1">
+                      <FiMapPin className="w-3 h-3 sm:w-4 sm:h-4" />
+                      <span>{job.location}</span>
                     </div>
-
-                    {/* Right Button */}
-                    <button
-                      onClick={() => handleJobDetails(job)}
-                      className="w-full sm:w-auto bg-[#0163D6] text-white px-4 sm:px-6 py-2 rounded-md hover:bg-blue-600 transition-colors duration-300 text-sm sm:text-base"
-                    >
-                      Job Details
-                    </button>
+                    <div className="flex items-center gap-1">
+                      <FiBriefcase className="w-3 h-3 sm:w-4 sm:h-4" />
+                      <span>{job.type}</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <TfiWallet className="w-3 h-3 sm:w-4 sm:h-4" />
+                      <span>{job.salary}</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <FiClock className="w-3 h-3 sm:w-4 sm:h-4" />
+                      <span>{job.time}</span>
+                    </div>
                   </div>
+
+                  {/* Tags */}
+                  <div className="flex flex-wrap gap-2">
+                    <span className="px-2 py-1 bg-blue-50 text-blue-600 text-xs sm:text-sm rounded-full font-medium">
+                      {job.category}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Right Content - Apply Button */}
+                <div className="flex lg:flex-col items-start lg:items-end justify-between lg:justify-start gap-3 lg:gap-4 w-full lg:w-auto">
+                  <button className="w-full sm:w-auto px-4 sm:px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors duration-200 font-medium text-sm sm:text-base">
+                    Apply Now
+                  </button>
                 </div>
               </div>
             </div>
@@ -346,40 +344,37 @@ export default function RecentJobs({
 
         {/* Pagination */}
         <div className="flex justify-between items-center mt-8">
-          <div className="border border-gray-300 rounded-lg px-4 py-2 bg-white hover:bg-gray-50 transition-colors">
-            <button
-              onClick={handlePrevPage}
-              disabled={currentPage === 1}
-              className="flex items-center gap-2 text-gray-600 hover:text-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-            >
-              <FaChevronLeft />
-              Previous
-            </button>
-          </div>
-
-          <div className="flex items-center gap-2">
-            {[...Array(Math.ceil(filteredJobs.length / jobsPerPage))].map((_, index) => (
+          {/* Empty space on left */}
+          <div></div>
+          
+          {/* Page Numbers - Centered */}
+          <div className="flex items-center space-x-1">
+            {[1, 2].map((pageNumber) => (
               <button
-                key={index}
-                onClick={() => setCurrentPage(index + 1)}
-                className={`w-8 h-8 rounded-full text-sm font-medium transition-colors ${
-                  currentPage === index + 1
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                key={pageNumber}
+                onClick={() => setCurrentPage(pageNumber)}
+                className={`w-8 h-8 rounded-md font-medium text-xs sm:text-sm transition-colors duration-200 ${
+                  currentPage === pageNumber
+                    ? 'bg-blue-500 text-white'
+                    : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
                 }`}
               >
-                {index + 1}
+                {pageNumber}
               </button>
             ))}
           </div>
-
+          
+          {/* Next Button - Right Corner */}
           <button
-            onClick={handleNextPage}
+            onClick={() => setCurrentPage(currentPage + 1)}
             disabled={currentPage === Math.ceil(filteredJobs.length / jobsPerPage)}
-            className="flex items-center gap-2 px-4 py-2 text-gray-600 hover:text-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className={`px-3 py-1.5 rounded-md font-medium text-xs sm:text-sm transition-colors duration-200 ${
+              currentPage === Math.ceil(filteredJobs.length / jobsPerPage)
+                ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
+            }`}
           >
-            Next
-            <FaChevronRight />
+            Next 
           </button>
         </div>
       </div>

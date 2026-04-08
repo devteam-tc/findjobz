@@ -25,7 +25,7 @@ export default function HeroSection() {
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen py-16 sm:py-20 md:py-24 lg:py-28 max-w-full overflow-hidden">
         {/* Main Title */}
-        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white text-center mb-4 sm:mb-6 leading-tight drop-shadow-md px-4">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white text-center mb-4 sm:mb-6 leading-tight drop-shadow-md px-4" style={{ color: '#FFFFFF' }}>
           Find Your Dream Job Today!
         </h1>
 

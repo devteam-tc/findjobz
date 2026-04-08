@@ -47,31 +47,27 @@ export default function Header() {
             <div className="flex items-center gap-6 lg:gap-10">
               <Link
                 href="/"
-                className={`text-sm lg:text-base relative after:content-[''] after:absolute after:left-0 after:-bottom-[6px] after:h-[3px] after:w-0 after:bg-blue-600 after:transition-all hover:after:w-full transition-colors ${
+                className={`text-sm lg:text-base px-4 py-2 rounded-md transition-colors ${
                   isActive('/') 
-                    ? 'text-blue-600 font-bold after:w-full' 
-                    : 'text-gray-700 font-semibold hover:text-blue-600'
+                    ? 'bg-[#0163D6] text-white font-semibold' 
+                    : 'text-[#4A5568] font-semibold hover:text-[#0163D6]'
                 }`}
               >
                 Home
               </Link>
               <Link
                 href="/jobs"
-                className={`text-sm lg:text-base relative after:content-[''] after:absolute after:left-0 after:-bottom-[6px] after:h-[3px] after:w-0 after:bg-blue-600 after:transition-all hover:after:w-full transition-colors ${
+                className={`text-sm lg:text-base px-4 py-2 rounded-md transition-colors ${
                   isActive('/jobs') 
-                    ? 'text-blue-600 font-bold after:w-full' 
-                    : 'text-gray-700 font-semibold hover:text-blue-600'
+                    ? 'bg-[#0163D6] text-white font-semibold' 
+                    : 'text-[#4A5568] font-semibold hover:text-[#0163D6]'
                 }`}
               >
                 Jobs
               </Link>
               <Link
                 href="/contact-us"
-                className={`text-sm lg:text-base relative after:content-[''] after:absolute after:left-0 after:-bottom-[6px] after:h-[3px] after:w-0 after:bg-blue-600 after:transition-all hover:after:w-full transition-colors ${
-                  isActive('/contact-us') 
-                    ? 'text-blue-600 font-bold after:w-full' 
-                    : 'text-gray-700 font-semibold hover:text-blue-600'
-                }`}
+                className="text-sm lg:text-base px-4 py-2 rounded-md transition-colors text-[#4A5568] font-semibold hover:text-[#0163D6]"
               >
                 Contact Us
               </Link>
@@ -181,8 +177,8 @@ export default function Header() {
                 onClick={closeMobileMenu}
                 className={`block px-4 py-3 text-base hover:bg-gray-50 rounded-lg transition-colors ${
                   isActive('/') 
-                    ? 'text-blue-600 font-bold' 
-                    : 'text-gray-700 font-semibold'
+                    ? 'bg-[#0163D6] text-white font-semibold' 
+                    : 'text-[#4A5568] font-semibold'
                 }`}
               >
                 Home
@@ -192,8 +188,8 @@ export default function Header() {
                 onClick={closeMobileMenu}
                 className={`block px-4 py-3 text-base hover:bg-gray-50 rounded-lg transition-colors ${
                   isActive('/jobs') 
-                    ? 'text-blue-600 font-bold' 
-                    : 'text-gray-700 font-semibold'
+                    ? 'bg-[#0163D6] text-white font-semibold' 
+                    : 'text-[#4A5568] font-semibold'
                 }`}
               >
                 Jobs
@@ -201,11 +197,7 @@ export default function Header() {
               <Link
                 href="/contact-us"
                 onClick={closeMobileMenu}
-                className={`block px-4 py-3 text-base hover:bg-gray-50 rounded-lg transition-colors ${
-                  isActive('/contact-us') 
-                    ? 'text-blue-600 font-bold' 
-                    : 'text-gray-700 font-semibold'
-                }`}
+                className="block px-4 py-3 text-base hover:bg-gray-50 rounded-lg transition-colors text-[#4A5568] font-semibold"
               >
                 Contact Us
               </Link>

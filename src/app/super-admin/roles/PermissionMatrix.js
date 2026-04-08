@@ -29,23 +29,23 @@ export default function PermissionMatrix({ roles }) {
       <table className="w-full text-sm rounded-lg overflow-hidden">
         {/* Header */}
         <thead>
-          <tr className="text-gray-800">
-            <th className="text-left px-6 py-3 font-bold text-md">Permission</th>
-            <th className="text-center px-6 py-3 font-bold text-md">Super Admin</th>
-            <th className="text-center px-6 py-3 font-bold text-md">Prime Creator</th>
-            <th className="text-center px-6 py-3 font-bold text-md">Prime Accountant</th>
-            <th className="text-center px-6 py-3 font-bold text-md">Prime IT Services</th>
+          <tr className="text-[#4A5565]">
+            <th className="text-left px-6 py-3 font-bold text-base border-b border-gray-200">Permission</th>
+            <th className="text-center px-6 py-3 font-bold text-base border-b border-gray-200">Super Admin</th>
+            <th className="text-center px-6 py-3 font-bold text-base border-b border-gray-200">Prime Creator</th>
+            <th className="text-center px-6 py-3 font-bold text-base border-b border-gray-200">Prime Accountant</th>
+            <th className="text-center px-6 py-3 font-bold text-base border-b border-gray-200">Prime IT Services</th>
           </tr>
         </thead>
 
         <tbody className="text-gray-600">
           {/* USER MANAGEMENT */}
-          <tr className="bg-gray-100">
+          <tr className="bg-[#F9FAFB] border-b-[#F3F4F6] border-b">
             <td className="px-6 py-3 font-medium text-gray-700">User Management</td>
             <td></td><td></td><td></td><td></td>
           </tr>
 
-          <tr className="">
+          <tr className="border-b-[#F3F4F6] border-b">
             <td className="px-6 py-3">Create Users</td>
             <td className="text-center px-6 py-3"><CheckIcon /></td>
             <td className="text-center px-6 py-3"><CheckIcon /></td>
@@ -53,7 +53,7 @@ export default function PermissionMatrix({ roles }) {
             <td className="text-center px-6 py-3"><CircleIcon /></td>
           </tr>
 
-          <tr className="">
+          <tr className="border-b-[#F3F4F6] border-b">
             <td className="px-6 py-3">Edit Users</td>
             <td className="text-center px-6 py-3"><CheckIcon /></td>
             <td className="text-center px-6 py-3"><CircleIcon /></td>
@@ -61,7 +61,7 @@ export default function PermissionMatrix({ roles }) {
             <td className="text-center px-6 py-3"><CircleIcon /></td>
           </tr>
 
-          <tr className="">
+          <tr className="border-b-[#F3F4F6] border-b">
             <td className="px-6 py-3">Delete Users</td>
             <td className="text-center px-6 py-3"><CheckIcon /></td>
             <td className="text-center px-6 py-3"><CircleIcon /></td>
@@ -69,7 +69,7 @@ export default function PermissionMatrix({ roles }) {
             <td className="text-center px-6 py-3"><CircleIcon /></td>
           </tr>
 
-          <tr className="">
+          <tr className="border-b-[#F3F4F6] border-b">
             <td className="px-6 py-3">View Users</td>
             <td className="text-center px-6 py-3"><CheckIcon /></td>
             <td className="text-center px-6 py-3"><CircleIcon /></td>
@@ -78,12 +78,12 @@ export default function PermissionMatrix({ roles }) {
           </tr>
 
           {/* VENDOR MANAGEMENT */}
-          <tr className="bg-gray-100">
+          <tr className="bg-[#F9FAFB] border-b-[#F3F4F6] border-b">
             <td className="px-6 py-3 font-medium text-gray-700">Vendor Management</td>
             <td></td><td></td><td></td><td></td>
           </tr>
 
-          <tr className="">
+          <tr className="border-b-[#F3F4F6] border-b">
             <td className="px-6 py-3">Create Vendors</td>
             <td className="text-center px-6 py-3"><CheckIcon /></td>
             <td className="text-center px-6 py-3"><CircleIcon /></td>
@@ -91,7 +91,7 @@ export default function PermissionMatrix({ roles }) {
             <td className="text-center px-6 py-3"><CircleIcon /></td>
           </tr>
 
-          <tr className="">
+          <tr className="border-b-[#F3F4F6] border-b">
             <td className="px-6 py-3">Edit Vendors</td>
             <td className="text-center px-6 py-3"><CheckIcon /></td>
             <td className="text-center px-6 py-3"><CircleIcon /></td>
@@ -99,7 +99,7 @@ export default function PermissionMatrix({ roles }) {
             <td className="text-center px-6 py-3"><CircleIcon /></td>
           </tr>
 
-          <tr className="">
+          <tr className="border-b-[#F3F4F6] border-b">
             <td className="px-6 py-3">Delete Vendors</td>
             <td className="text-center px-6 py-3"><CheckIcon /></td>
             <td className="text-center px-6 py-3"><CircleIcon /></td>
@@ -107,7 +107,7 @@ export default function PermissionMatrix({ roles }) {
             <td className="text-center px-6 py-3"><CircleIcon /></td>
           </tr>
 
-          <tr className="">
+          <tr className="border-b-[#F3F4F6] border-b">
             <td className="px-6 py-3">Full Vendor Access</td>
             <td className="text-center px-6 py-3"><CheckIcon /></td>
             <td className="text-center px-6 py-3"><CheckIcon /></td>
@@ -116,12 +116,12 @@ export default function PermissionMatrix({ roles }) {
           </tr>
 
           {/* FINANCIAL */}
-          <tr className="bg-gray-100">
+          <tr className="bg-[#F9FAFB] border-b-[#F3F4F6] border-b">
             <td className="px-6 py-3 font-medium text-gray-700">Financial</td>
             <td></td><td></td><td></td><td></td>
           </tr>
 
-          <tr className="">
+          <tr className="border-b-[#F3F4F6] border-b">
             <td className="px-6 py-3">View Financial Data</td>
             <td className="text-center px-6 py-3"><CheckIcon /></td>
             <td className="text-center px-6 py-3"><CircleIcon /></td>
@@ -129,7 +129,7 @@ export default function PermissionMatrix({ roles }) {
             <td className="text-center px-6 py-3"><CircleIcon /></td>
           </tr>
 
-          <tr className="">
+          <tr className="border-b-[#F3F4F6] border-b">
             <td className="px-6 py-3">Manage Subscriptions</td>
             <td className="text-center px-6 py-3"><CheckIcon /></td>
             <td className="text-center px-6 py-3"><CircleIcon /></td>
@@ -137,7 +137,7 @@ export default function PermissionMatrix({ roles }) {
             <td className="text-center px-6 py-3"><CircleIcon /></td>
           </tr>
 
-          <tr className="">
+          <tr className="border-b-[#F3F4F6] border-b">
             <td className="px-6 py-3">Generate Reports</td>
             <td className="text-center px-6 py-3"><CheckIcon /></td>
             <td className="text-center px-6 py-3"><CircleIcon /></td>
@@ -145,7 +145,7 @@ export default function PermissionMatrix({ roles }) {
             <td className="text-center px-6 py-3"><CircleIcon /></td>
           </tr>
 
-          <tr className="">
+          <tr className="border-b-[#F3F4F6] border-b">
             <td className="px-6 py-3">Approve Payments</td>
             <td className="text-center px-6 py-3"><CheckIcon /></td>
             <td className="text-center px-6 py-3"><CircleIcon /></td>
@@ -154,12 +154,12 @@ export default function PermissionMatrix({ roles }) {
           </tr>
 
           {/* SYSTEM */}
-          <tr className="bg-gray-100">
+          <tr className="bg-[#F9FAFB] border-b-[#F3F4F6] border-b">
             <td className="px-6 py-3 font-medium text-gray-700">System</td>
             <td></td><td></td><td></td><td></td>
           </tr>
 
-          <tr className="">
+          <tr className="border-b-[#F3F4F6] border-b">
             <td className="px-6 py-3">System Settings</td>
             <td className="text-center px-6 py-3"><CheckIcon /></td>
             <td className="text-center px-6 py-3"><CircleIcon /></td>
@@ -167,7 +167,7 @@ export default function PermissionMatrix({ roles }) {
             <td className="text-center px-6 py-3"><CheckIcon /></td>
           </tr>
 
-          <tr className="">
+          <tr className="border-b-[#F3F4F6] border-b">
             <td className="px-6 py-3">Security Logs</td>
             <td className="text-center px-6 py-3"><CheckIcon /></td>
             <td className="text-center px-6 py-3"><CircleIcon /></td>
@@ -175,7 +175,7 @@ export default function PermissionMatrix({ roles }) {
             <td className="text-center px-6 py-3"><CheckIcon /></td>
           </tr>
 
-          <tr className="">
+          <tr className="border-b-[#F3F4F6] border-b">
             <td className="px-6 py-3">Technical Support</td>
             <td className="text-center px-6 py-3"><CheckIcon /></td>
             <td className="text-center px-6 py-3"><CircleIcon /></td>
@@ -183,7 +183,7 @@ export default function PermissionMatrix({ roles }) {
             <td className="text-center px-6 py-3"><CheckIcon /></td>
           </tr>
 
-          <tr className="">
+          <tr className="border-b-[#F3F4F6] border-b">
             <td className="px-6 py-3">Backup & Restore</td>
             <td className="text-center px-6 py-3"><CheckIcon /></td>
             <td className="text-center px-6 py-3"><CircleIcon /></td>

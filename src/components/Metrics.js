@@ -3,6 +3,7 @@
 import { LuFilter, LuChevronDown } from 'react-icons/lu';
 import { MdCalendarToday, MdLocationOn, MdApartment, MdPerson, MdWork, MdCurrencyRupee } from 'react-icons/md';
 import { FaGlobeAmericas } from 'react-icons/fa';
+import { FiUsers, FiBriefcase } from 'react-icons/fi';
 import { useState } from 'react';
 
 export default function Metrics() {
@@ -180,9 +181,9 @@ export default function Metrics() {
           // Determine icon based on metric title
           let IconComponent;
           if (metric.title.includes('Total No of Tenants')) {
-            IconComponent = MdPerson;
+            IconComponent = FiUsers;
           } else if (metric.title.includes('Total Revenue Generated')) {
-            IconComponent = MdWork;
+            IconComponent = FiBriefcase;
           } else {
             IconComponent = MdCurrencyRupee;
           }

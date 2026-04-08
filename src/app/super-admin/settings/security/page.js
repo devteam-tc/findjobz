@@ -14,7 +14,7 @@ import { FiSmartphone } from "react-icons/fi";
 const TRUSTED_DEVICES = [
   {
     id: 'current',
-    name: 'Chrome on macOS',
+    name: 'Chrome on MacOS',
     location: 'New York, US',
     lastActive: 'Last active 5 min ago',
     isCurrent: true,
@@ -22,7 +22,7 @@ const TRUSTED_DEVICES = [
   },
   {
     id: 'iphone',
-    name: 'Safari on iPhone',
+    name: 'Safari on iOS',
     location: 'New York, US',
     lastActive: 'Last active 2 hours ago',
     isCurrent: false,
@@ -94,26 +94,29 @@ function SettingRow({ icon, iconLabel, title, description, actionLabel, actionIc
 
 function TrustedDeviceRow({ device }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+    <div className="rounded-xl border border-[#E5E7EB] px-4 py-3">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3 min-w-0">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <p className="text-sm font-medium text-slate-900">
+              <p className="text-base font- text-slate-900">
                 {device.name}
               </p>
               {device.id === 'current' && (
-                <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-medium bg-emerald-50 text-emerald-700 rounded">
+                <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-medium rounded" style={{ backgroundColor: '#DCFCE7', color: '#166534' }}>
                   Current
                 </span>
               )}
             </div>
-            <p className="text-xs text-slate-500 mt-0.5">{device.location}</p>
-            <p className="text-xs text-slate-500">{device.lastActive}</p>
+            <div className="flex items-center gap-2 mt-0.5">
+              <p className="text-xs text-slate-500">{device.location}</p>
+              <span className="text-xs text-slate-300">•</span>
+              <p className="text-xs text-slate-500">{device.lastActive}</p>
+            </div>
           </div>
         </div>
         {device.removable && (
-          <button className="text-xs font-medium text-red-700 hover:text-red-800">
+          <button className="text-xs font-medium text-[#E7000B] hover:text-red-800">
             Remove
           </button>
         )}
@@ -131,7 +134,7 @@ export default function SecurityPage() {
       : 'px-4 py-2 text-sm font-medium border-b-2 -mb-px text-slate-500 border-transparent hover:text-slate-700 hover:border-slate-300 transition-colors';
   
   return (
-      <div className="py-8">
+      <div className="py-8" style={{ backgroundColor: '#F8F9FF' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
             <div>
@@ -176,10 +179,10 @@ export default function SecurityPage() {
                   </span>
                 }
               />
-              <div className="px-6 pb-6 pt-4 space-y-4">
-                <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+              <div className="px-6 pb-6 pt-4 space-y-3">
+                <div className="rounded-xl border border-slate-200 px-4 py-1 " style={{ backgroundColor: '#F9FAFB' }}>
                   <SettingRow
-                    icon={<FiSmartphone className="w-4 h-4" />}
+                    icon={<FiSmartphone className="w-10 h-10 "   style={{ backgroundColor: '#DBEAFE' }} />}
                     title="Authenticator App"
                     description="Google Authenticator configured"
                     actionLabel="Reconfigure"

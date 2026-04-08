@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { IoIosArrowRoundForward } from "react-icons/io";
 
 export default function NewRegister() {
   return (
@@ -29,8 +30,9 @@ export default function NewRegister() {
                     Become a candidate
                   </h2>
                   {/* Button */}
-                  <button className="bg-blue-500 text-white px-8 py-3 rounded-md hover:bg-blue-600 transition-colors duration-300 font-medium">
+                  <button className="bg-blue-500 text-white px-6 py-3 rounded-md hover:bg-blue-600 transition-colors duration-300 font-medium flex items-center gap-0">
                     Register Now
+                    <IoIosArrowRoundForward size={25  } />
                   </button>
                 </div>
               </div>
@@ -59,8 +61,9 @@ export default function NewRegister() {
                   </h2>
 
                   {/* Button */}
-                  <button className="bg-white text-blue-500 px-8 py-3 rounded-md hover:bg-gray-100 transition-colors duration-300 font-medium">
+                  <button className="bg-white text-blue-500 px-6 py-3 rounded-md hover:bg-gray-100 transition-colors duration-300 font-medium flex items-center gap-0">
                     Register Now
+                    <IoIosArrowRoundForward size={27} />
                   </button>
                 </div>
               </div>

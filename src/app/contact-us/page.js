@@ -201,7 +201,7 @@ export default function ContactUs() {
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="Phone Number"
+                      placeholder="Phone Number (optional)"
                       maxLength={10}
                       className={`w-full px-0 py-3 text-gray-500 border-0 border-b-2 bg-transparent text-base outline-none transition-all duration-200 placeholder:text-[#152A5B] focus:border-blue-500 ${
                         errors.phone ? 'border-red-500' : 'border-gray-300'

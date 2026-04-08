@@ -9,7 +9,7 @@ export default function ContactInfo() {
       <div className="relative z-10 w-full px-4">
         <div className="flex flex-col md:flex-row items-center justify-around">
           <div className="text-center md:text-left">
-            <p className="font-semibold text-gray-700 text-sm uppercase tracking-wide mb-1">Contact Info</p>
+            <p className="font-medium text-gray-700 text-m tracking-wide mb-1">Contact info</p>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-3 leading-tight">We are always <br></br> happy to assist you</h2>
           </div>
           

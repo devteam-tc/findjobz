@@ -13,31 +13,31 @@ export default function SubscriptionTable({
         <table className="min-w-full divide-y divide-gray-100">
           <thead className="bg-gray-50">
             <tr>
-              <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider text-gray-600">
-                Plan
+              <th className="px-5 py-4 text-left text-sm font-semibold tracking-wider text-gray-600">
+                Plan Name
               </th>
-              <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider text-gray-600">
+              <th className="px-5 py-4 text-left text-sm font-semibold tracking-wider text-gray-600">
                 Type
               </th>
-              <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider text-gray-600">
+              <th className="px-5 py-4 text-left text-sm font-semibold tracking-wider text-gray-600">
                 Price
               </th>
-              <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider text-gray-600">
+              <th className="px-5 py-4 text-left text-sm font-semibold tracking-wider text-gray-600">
                 Duration
               </th>
-              <th className="px-3 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-600">
+              <th className="px-3 py-3 text-left text-sm font-semibold tracking-wider text-gray-600">
                 Credits Offered
               </th>
-              <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider text-gray-600">
+              <th className="px-5 py-4 text-left text-sm font-semibold tracking-wider text-gray-600">
                 Features
               </th>
-              <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-600">
+              <th className="px-4 py-3 text-left text-sm font-semibold tracking-wider text-gray-600">
                 Subscribers
               </th>
-              <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider text-gray-600">
+              <th className="px-5 py-4 text-left text-sm font-semibold tracking-wider text-gray-600">
                 Status
               </th>
-              <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider text-gray-600">
+              <th className="px-5 py-4 text-left text-sm font-semibold tracking-wider text-gray-600">
                 Actions
               </th>
             </tr>

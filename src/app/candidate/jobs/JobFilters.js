@@ -75,8 +75,10 @@ export default function JobFilters({
 
   function FilterContent() {
   const [isLocationDropdownOpen, setIsLocationDropdownOpen] = useState(false);
+  
+    
     return (
-      <div className="flex flex-col space-y-4 sm:space-y-6 max-w-[16rem] sm:max-w-[20rem]">
+      <div className="flex flex-col space-y-4 sm:space-y-3 max-w-[16rem] sm:max-w-[20rem]">
         <div className="bg-[#E7F0FA] rounded-lg border border-gray-200 p-4 sm:p-6">
           <h2 className="text-lg sm:text-xl font-bold text-gray-800 mb-4 sm:mb-6">Filter Results</h2>
         
@@ -228,36 +230,9 @@ export default function JobFilters({
               <h3 className="text-xs sm:text-sm font-semibold text-gray-700 mb-2 sm:mb-3">Salary</h3>
               <div className="space-y-2 sm:space-y-4">
                 <div className="relative px-2">
-                  <div 
-                    className="relative h-2 bg-gray-200 rounded-full"
-                    onMouseMove={(e) => {
-                      if (e.buttons === 1) {
-                        const rect = e.currentTarget.getBoundingClientRect();
-                        const percent = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-                        const value = Math.round(percent * 9999);
-                        const centerValue = salaryRange.min + (salaryRange.max - salaryRange.min) / 2;
-                        
-                        if (value < centerValue) {
-                          setSalaryRange(prev => ({ ...prev, min: Math.max(0, Math.min(value, prev.max - 1)) }));
-                        } else {
-                          setSalaryRange(prev => ({ ...prev, max: Math.min(9999, Math.max(value, prev.min + 1)) }));
-                        }
-                      }
-                    }}
-                    onClick={(e) => {
-                      const rect = e.currentTarget.getBoundingClientRect();
-                      const percent = (e.clientX - rect.left) / rect.width;
-                      const value = Math.round(percent * 9999);
-                      const centerValue = salaryRange.min + (salaryRange.max - salaryRange.min) / 2;
-                      
-                      if (value < centerValue) {
-                        setSalaryRange(prev => ({ ...prev, min: Math.max(0, Math.min(value, prev.max - 1)) }));
-                      } else {
-                        setSalaryRange(prev => ({ ...prev, max: Math.min(9999, Math.max(value, prev.min + 1)) }));
-                      }
-                    }}
-                  >
-                    {/* Track */}
+                  {/* Custom Slider Track */}
+                  <div className="relative h-2 bg-gray-200 rounded-full cursor-pointer">
+                    {/* Active Range */}
                     <div 
                       className="absolute h-full bg-blue-500 rounded-full transition-all duration-150"
                       style={{
@@ -273,6 +248,26 @@ export default function JobFilters({
                       onMouseDown={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
+                        
+                        const startX = e.clientX;
+                        const startMin = salaryRange.min;
+                        
+                        const handleMouseMove = (moveEvent) => {
+                          moveEvent.preventDefault();
+                          const deltaX = moveEvent.clientX - startX;
+                          const rect = e.currentTarget.parentElement.getBoundingClientRect();
+                          const percent = Math.max(0, Math.min(1, (startX + deltaX) / rect.width));
+                          const value = Math.round(percent * 9999);
+                          setSalaryRange(prev => ({ ...prev, min: Math.max(0, Math.min(value, prev.max - 1)) }));
+                        };
+                        
+                        const handleMouseUp = () => {
+                          document.removeEventListener('mousemove', handleMouseMove);
+                          document.removeEventListener('mouseup', handleMouseUp);
+                        };
+                        
+                        document.addEventListener('mousemove', handleMouseMove);
+                        document.addEventListener('mouseup', handleMouseUp);
                       }}
                     />
                     
@@ -283,13 +278,33 @@ export default function JobFilters({
                       onMouseDown={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
+                        
+                        const startX = e.clientX;
+                        const startMax = salaryRange.max;
+                        
+                        const handleMouseMove = (moveEvent) => {
+                          moveEvent.preventDefault();
+                          const deltaX = moveEvent.clientX - startX;
+                          const rect = e.currentTarget.parentElement.getBoundingClientRect();
+                          const percent = Math.max(0, Math.min(1, (startX + deltaX) / rect.width));
+                          const value = Math.round(percent * 9999);
+                          setSalaryRange(prev => ({ ...prev, max: Math.min(9999, Math.max(value, prev.min + 1)) }));
+                        };
+                        
+                        const handleMouseUp = () => {
+                          document.removeEventListener('mousemove', handleMouseMove);
+                          document.removeEventListener('mouseup', handleMouseUp);
+                        };
+                        
+                        document.addEventListener('mousemove', handleMouseMove);
+                        document.addEventListener('mouseup', handleMouseUp);
                       }}
                     />
                   </div>
                 </div>
                 <div className="flex justify-between items-center">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs sm:text-sm text-gray-600">₹0 - ₹9999</span>
+                    <span className="text-xs sm:text-sm text-gray-600">₹{salaryRange.min.toLocaleString('en-IN')} - ₹{salaryRange.max.toLocaleString('en-IN')}</span>
                   </div>
                 </div>
                 <button className="w-full bg-blue-500 text-white py-1.5 sm:py-2 rounded-md hover:bg-blue-600 transition-colors text-xs sm:text-sm">
@@ -325,10 +340,13 @@ export default function JobFilters({
             </div>
 
         </div>
-        <div className="mt-4">
-          <img src="/assets/home/HiringImg.png" alt="Filters Background" className="w-full h-auto rounded-lg" />
-        </div>
       </div>
+      
+      {/* Image at bottom of sidebar */}
+      <div className="mt-0">
+        <img src="/assets/home/HiringImg.png" alt="Filters Background" className="w-full h-auto rounded-lg" />
+      </div>
+    </div>
     );
   }
 }

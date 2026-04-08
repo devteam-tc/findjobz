@@ -8,49 +8,50 @@ import {
   FiBriefcase, 
   FiMapPin, 
   FiShoppingCart, 
-  FiTool 
+  FiTool
 } from 'react-icons/fi';
+import { FaSeedling } from 'react-icons/fa';
 
 export default function BrowseCategories() {
   const categories = [
     {
       name: 'Agriculture',
-      icon: FiTruck,
+      icon: '/assets/category-icons/agriculture.svg',
       jobs: 1254
     },
     {
       name: 'Metal Production',
-      icon: FiTool,
+      icon: '/assets/category-icons/metal-production.svg',
       jobs: 816
     },
     {
       name: 'Commerce',
-      icon: FiShoppingCart,
+      icon: '/assets/category-icons/commerce.svg',
       jobs: 2082
     },
     {
       name: 'Construction',
-      icon: FiHome,
+      icon: '/assets/category-icons/construction.svg',
       jobs: 1520
     },
     {
       name: 'Hotels & Tourism',
-      icon: FiMapPin,
+      icon: '/assets/category-icons/hotels-tourism.svg',
       jobs: 1022
     },
     {
       name: 'Education',
-      icon: FiBook,
+      icon: '/assets/category-icons/education.svg',
       jobs: 1496
     },
     {
       name: 'Financial Services',
-      icon: FiDollarSign,
+      icon: '/assets/category-icons/financial-services.svg',
       jobs: 1529
     },
     {
       name: 'Transport',
-      icon: FiTruck,
+      icon: '/assets/category-icons/transport.svg',
       jobs: 1244
     }
   ];
@@ -68,7 +69,6 @@ export default function BrowseCategories() {
           {/* Mobile Layout - 2 cards per row, 4 rows (8 cards total) */}
           <div className="grid grid-cols-2 sm:hidden gap-4 mb-6">
             {categories.map((category, index) => {
-              const Icon = category.icon;
               return (
                 <div
                   key={index}
@@ -76,7 +76,15 @@ export default function BrowseCategories() {
                 >
                   {/* Icon */}
                   <div className="flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform duration-300">
-                    <Icon className="w-8 h-8 text-blue-500" />
+                    {typeof category.icon === 'string' ? (
+                      <img 
+                        src={category.icon} 
+                        alt={category.name}
+                        className="w-8 h-8 object-contain"
+                      />
+                    ) : (
+                      <Icon className="w-8 h-8 text-blue-500" />
+                    )}
                   </div>
 
                   {/* Category Name */}
@@ -100,7 +108,6 @@ export default function BrowseCategories() {
             {/* First Row - 3 cards */}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 mb-4 sm:mb-6">
               {categories.slice(0, 3).map((category, index) => {
-                const Icon = category.icon;
                 return (
                   <div
                     key={index}
@@ -108,7 +115,15 @@ export default function BrowseCategories() {
                   >
                     {/* Icon */}
                     <div className="flex items-center justify-center mx-auto mb-2 sm:mb-3 md:mb-4 group-hover:scale-110 transition-transform duration-300">
-                      <Icon className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-blue-500" />
+                      {typeof category.icon === 'string' ? (
+                        <img 
+                          src={category.icon} 
+                          alt={category.name}
+                          className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 object-contain"
+                        />
+                      ) : (
+                        <Icon className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-blue-500" />
+                      )}
                     </div>
 
                     {/* Category Name */}
@@ -130,7 +145,6 @@ export default function BrowseCategories() {
             {/* Second Row - 3 cards */}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 mb-4 sm:mb-6">
               {categories.slice(3, 6).map((category, index) => {
-                const Icon = category.icon;
                 return (
                   <div
                     key={index + 3}
@@ -138,7 +152,15 @@ export default function BrowseCategories() {
                   >
                     {/* Icon */}
                     <div className="flex items-center justify-center mx-auto mb-2 sm:mb-3 md:mb-4 group-hover:scale-110 transition-transform duration-300">
-                      <Icon className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-blue-500" />
+                      {typeof category.icon === 'string' ? (
+                        <img 
+                          src={category.icon} 
+                          alt={category.name}
+                          className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 object-contain"
+                        />
+                      ) : (
+                        <Icon className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-blue-500" />
+                      )}
                     </div>
 
                     {/* Category Name */}
@@ -160,7 +182,6 @@ export default function BrowseCategories() {
             {/* Third Row - 2 cards */}
             <div className="grid grid-cols-2 gap-4 sm:gap-6 max-w-[38rem] mx-auto">
               {categories.slice(6, 8).map((category, index) => {
-                const Icon = category.icon;
                 return (
                   <div
                     key={index + 6}
@@ -168,7 +189,15 @@ export default function BrowseCategories() {
                   >
                     {/* Icon */}
                     <div className="flex items-center justify-center mx-auto mb-2 sm:mb-3 md:mb-4 group-hover:scale-110 transition-transform duration-300">
-                      <Icon className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-blue-500" />
+                      {typeof category.icon === 'string' ? (
+                        <img 
+                          src={category.icon} 
+                          alt={category.name}
+                          className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 object-contain"
+                        />
+                      ) : (
+                        <Icon className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-blue-500" />
+                      )}
                     </div>
 
                     {/* Category Name */}

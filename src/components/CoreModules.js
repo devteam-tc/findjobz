@@ -1,6 +1,8 @@
 'use client';
 
-import { FaCube, FaBuilding, FaChartLine, FaUserTie, FaUsers, FaCreditCard, FaSnowflake } from 'react-icons/fa';
+import { FiPackage, FiTrendingUp, FiUsers, FiCreditCard } from 'react-icons/fi';
+import { LuBuilding2 } from 'react-icons/lu';
+import { RiUserSettingsLine } from 'react-icons/ri';
 import { PiArrowRight } from 'react-icons/pi';
 
 export default function CoreModules() {
@@ -8,7 +10,7 @@ export default function CoreModules() {
     {
       id: 'subscription',
       label: 'Subscription Plans',
-      icon: FaCube,
+      icon: FiPackage,
       iconBg: 'bg-blue-100',
       iconColor: 'text-blue-600',
       description: 'Add, edit, and manage subscription tiers.',
@@ -18,7 +20,7 @@ export default function CoreModules() {
     {
       id: 'vendors',
       label: 'Vendors / Tenants',
-      icon: FaBuilding,
+      icon: LuBuilding2,
       iconBg: 'bg-green-100',
       iconColor: 'text-green-600',
       description: 'Create, update, and delete vendor accounts.',
@@ -28,7 +30,7 @@ export default function CoreModules() {
     {
       id: 'franchise',
       label: 'Franchise Management',
-      icon: FaChartLine,
+      icon: FiTrendingUp,
       iconBg: 'bg-purple-100',
       iconColor: 'text-purple-600',
       description: 'Oversee franchise operations and requests.',
@@ -38,7 +40,7 @@ export default function CoreModules() {
     {
       id: 'prime-admins',
       label: 'Prime Admins',
-      icon: FaUserTie,
+      icon: RiUserSettingsLine,
       iconBg: 'bg-orange-100',
       iconColor: 'text-orange-600',
       description: 'Creator, Accountant, IT Services management.',
@@ -48,7 +50,7 @@ export default function CoreModules() {
     {
       id: 'recruiters',
       label: 'Recruiters',
-      icon: FaUsers,
+      icon: FiUsers,
       iconBg: 'bg-red-100',
       iconColor: 'text-red-600',
       description: 'Create, update, and delete recruiter profiles.',

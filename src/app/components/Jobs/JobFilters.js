@@ -261,7 +261,7 @@ export default function JobFilters({
               <div className="space-y-2 sm:space-y-4">
                 <div className="relative px-2">
                   <div 
-                    className="relative h-2 bg-gray-200 rounded-full"
+                    className="relative h-2 bg-white rounded-full border border-gray-200"
                     onMouseMove={(e) => {
                       if (e.buttons === 1) {
                         const rect = e.currentTarget.getBoundingClientRect();
@@ -289,9 +289,9 @@ export default function JobFilters({
                       }
                     }}
                   >
-                    {/* Track */}
+                    {/* Blue Track - Only the selected range */}
                     <div 
-                      className="absolute h-3/4 bg-[#0163D6] rounded-full transition-all duration-150"
+                      className="absolute h-2 bg-[#0163D6] rounded-full"
                       style={{
                         left: `${(salaryRange.min / 9999) * 100}%`,
                         width: `${((salaryRange.max - salaryRange.min) / 9999) * 100}%`
@@ -342,18 +342,11 @@ export default function JobFilters({
                   </div>
                 </div>
                 <div className="flex justify-between items-center">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs sm:text-sm text-gray-600">Min:</span>
-                    <span className="text-xs sm:text-sm font-medium text-gray-800">₹{salaryRange.min.toLocaleString()}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs sm:text-sm text-gray-600">Max:</span>
-                    <span className="text-xs sm:text-sm font-medium text-gray-800">₹{salaryRange.max.toLocaleString()}</span>
-                  </div>
+                  <span className="text-sm font-medium text-gray-800">Salary: ₹{salaryRange.min.toLocaleString()} - ₹{salaryRange.max.toLocaleString()}</span>
+                  <button className="bg-[#0163D6] text-white px-6 py-1.8 sm:py-2 rounded-md hover:bg-blue-600 transition-colors text-xs sm:text-sm" onClick={handleApplyFilters}>
+                    Apply
+                  </button>
                 </div>
-                <button className="w-full bg-[#0163D6] text-white py-1.5 sm:py-2 rounded-md hover:bg-blue-600 transition-colors text-xs sm:text-sm" onClick={handleApplyFilters}>
-                  Apply
-                </button>
               </div>
             </div>
 

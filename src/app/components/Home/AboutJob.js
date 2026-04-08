@@ -14,8 +14,8 @@ export default function AboutJob() {
               <Image
                 src="/assets/home/about_job.jpg"
                 alt="Team working together"
-                width={400}
-                height={500}
+                width={300}
+                height={600}
                 className="rounded-lg shadow-lg w-full h-auto"
                 priority
               />
@@ -31,24 +31,24 @@ export default function AboutJob() {
               <br />
               Company
             </h2>
-            <p className="text-sm sm:text-base text-gray-600 mb-6 sm:mb-8 leading-relaxed">
+            <p className="text-sm sm:text-base text-gray-600 mb-2 sm:mb-4 leading-relaxed">
               Ultricies purus dolor viverra mi laoreet at cursus justo. Ultrices
               purus diam egestas amet faucibus tempor blandit. Elit velit mauris
               aliquam est diam. Leo sagittis consectetur diam morbi erat aenean.
               Vulputate praesent congue faucibus in euismod feugiat euismod
               volutpat.
               <br />
-              <br />
+            
               Adipiscing risus amet phasellus imperdiet eget vel pulvinar. Risus
               in felis faucibus sit. Scelerisque consequat iaculis mauris amet vel...
             </p>
             
             {/* Buttons */}
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-              <button className="bg-[#0163D6] text-white px-4 sm:px-6 py-2 sm:py-3 rounded-md hover:bg-blue-700 transition-colors duration-300 font-medium text-sm sm:text-base border-none cursor-pointer">
+              <button className="bg-[#0163D6] text-white px-6 sm:px-8 py-2 rounded-md hover:bg-blue-700 transition-colors duration-300 font-medium text-sm sm:text-base border-none cursor-pointer">
                 Search Job
               </button>
-              <button className="text-[#0163D6] px-4 sm:px-6 py-2 sm:py-3 rounded-md hover:bg-blue-50 transition-colors duration-300 font-medium text-sm sm:text-base bg-transparent cursor-pointer">
+              <button className="text-[#0163D6] px-6 sm:px-8 py-2 rounded-md hover:bg-blue-50 transition-colors duration-300 font-medium text-sm sm:text-base bg-transparent cursor-pointer underline">
                 Learn more
               </button>
             </div>

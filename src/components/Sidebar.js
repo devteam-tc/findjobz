@@ -18,7 +18,18 @@ import {
   LuLogOut,
   LuX,
   LuFilter,
+  LuBuilding2,
 } from 'react-icons/lu';
+import {
+  FiPackage,
+  FiTrendingUp,
+  FiUsers,
+  FiCreditCard as FiCreditCardIcon,
+  FiDatabase as FiDatabaseIcon,
+} from 'react-icons/fi';
+import {
+  RiUserSettingsLine,
+} from 'react-icons/ri';
 import FilterModel from '../components/FilterModel';
 
 export default function DashboardSidebar({ isOpen, onClose, activePage = 'Dashboard' }) {
@@ -57,13 +68,13 @@ export default function DashboardSidebar({ isOpen, onClose, activePage = 'Dashbo
   ];
 
   const coreModules = [
-    { icon: LuCreditCard, label: 'Subscription Plans', active: currentActivePage === 'subscription', href: '/super-admin/subscription' },
-    { icon: LuBuilding, label: 'Vendors / Tenants', active: currentActivePage === 'vendor', href: '/super-admin/vendor' },
-    { icon: LuStore, label: 'Franchise Management', active: currentActivePage === 'franchise-management', href: '/super-admin/franchise-management' },
-    { icon: LuMegaphone, label: 'Prime Bulletins', active: currentActivePage === 'bulletins' },
-    { icon: LuUserCheck, label: 'Recruiters', active: currentActivePage === 'recruiters', href: '/super-admin/recruiters' },
-    { icon: LuDollarSign, label: 'Payments', active: currentActivePage === 'payments', href: '/super-admin/payments' },
-    { icon: LuDatabase, label: 'Cold Data', active: currentActivePage === 'cold-data', href: '/super-admin/cold-data' },
+    { icon: FiPackage, label: 'Subscription Plans', active: currentActivePage === 'subscription', href: '/super-admin/subscription' },
+    { icon: LuBuilding2, label: 'Vendors / Tenants', active: currentActivePage === 'vendor', href: '/super-admin/vendor' },
+    { icon: FiTrendingUp, label: 'Franchise Management', active: currentActivePage === 'franchise-management', href: '/super-admin/franchise-management' },
+    { icon: RiUserSettingsLine, label: 'Prime Admins', active: currentActivePage === 'prime-admins', href: '/super-admin/prime-admins' },
+    { icon: FiUsers, label: 'Recruiters', active: currentActivePage === 'recruiters', href: '/super-admin/recruiters' },
+    { icon: FiCreditCardIcon, label: 'Payments', active: currentActivePage === 'payments', href: '/super-admin/payments' },
+    { icon: FiDatabaseIcon, label: 'Cold Data', active: currentActivePage === 'cold-data', href: '/super-admin/cold-data' },
   ];
 
   const handleFilterApply = () => {
@@ -95,11 +106,12 @@ export default function DashboardSidebar({ isOpen, onClose, activePage = 'Dashbo
                     router.push(item.href);
                     onClose();
                   }}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 w-full text-left ${
+                  className={`flex items-center gap-3 px-4 py-3 transition-all duration-200 w-full text-left ${
                     item.active 
-                      ? 'bg-blue-600 text-white shadow-lg' 
+                      ? 'text-white shadow-lg' 
                       : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'
                   }`}
+                  style={item.active ? { backgroundColor: '#0163D7', borderRadius: '18.89px' } : { borderRadius: '18.89px' }}
                 >
                   <item.icon className="w-5 h-5 flex-shrink-0" />
                   <span className="font-medium">{item.label}</span>
@@ -164,11 +176,12 @@ export default function DashboardSidebar({ isOpen, onClose, activePage = 'Dashbo
                   <button
                     key={index}
                     onClick={() => router.push(item.href)}
-                    className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 w-full text-left ${
+                    className={`flex items-center gap-3 px-4 py-3 transition-all duration-200 w-full text-left ${
                       item.active 
-                        ? 'bg-blue-600 text-white shadow-lg' 
+                        ? 'text-white shadow-lg' 
                         : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'
                     }`}
+                    style={item.active ? { backgroundColor: '#0163D7', borderRadius: '18.89px' } : { borderRadius: '18.89px' }}
                   >
                     <item.icon className="w-5 h-5 flex-shrink-0" />
                     <span className="font-medium">{item.label}</span>

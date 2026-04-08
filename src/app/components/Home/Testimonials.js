@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { FiStar, FiArrowLeft, FiArrowRight } from 'react-icons/fi';
-import { FaQuoteRight } from 'react-icons/fa';
 import Image from 'next/image';
 
 export default function Testimonials() {
@@ -121,8 +120,12 @@ export default function Testimonials() {
                       </p>
                     </div>
                   </div>
-                  <div className="text-blue-200 rotate-180">
-                    <FaQuoteRight className="w-6 h-6 sm:w-8 sm:h-8" />
+                  <div className="text-blue-200">
+                    <img 
+                      src="/assets/quote-icon.svg" 
+                      alt="Quote" 
+                      className="w-6 h-6 sm:w-10 sm:h-10"
+                    />
                   </div>
                 </div>
               </div>

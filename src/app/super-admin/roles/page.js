@@ -11,9 +11,9 @@ const rolesData = [
   {
     id: 1,
     title: 'Super Admin',
-    description: 'Full system access and backend',
+    description: 'Full system access and control',
     usersAssigned: 1,
-    iconColor: 'border-red-500',
+    iconColor: 'border-[#FFC9C9]',
     protected: true,
     permissions: {
       userManagement: { create: true, edit: true, delete: true, view: true },
@@ -26,8 +26,8 @@ const rolesData = [
     id: 2,
     title: 'Prime Creator',
     description: 'Content and user management',
-    usersAssigned: 8,
-    iconColor: 'border-blue-500',
+    usersAssigned: 5,
+    iconColor: 'border-[#F3F4F6]',
     protected: false,
     permissions: {
       userManagement: { create: true, edit: false, delete: false, view: false },
@@ -41,12 +41,12 @@ const rolesData = [
     title: 'Prime Accountant',
     description: 'Financial oversight and reporting',
     usersAssigned: 3,
-    iconColor: 'border-green-500',
+    iconColor: 'border-[#B9F8CF]',
     protected: false,
     permissions: {
       userManagement: { create: false, edit: false, delete: false, view: false },
       vendorManagement: { create: false, edit: false, delete: false, fullAccess: false },
-      financial: { viewData: true, manageSubscriptions: true, generateReports: true, approvePayments: true },
+      financial: { viewData: true, manageSubscriptions: true, generateReports: true, approvePayments: false },
       system: { settings: false, securityLogs: false, technicalSupport: false }
     }
   },
@@ -55,7 +55,7 @@ const rolesData = [
     title: 'Prime IT Services',
     description: 'Technical support and maintenance',
     usersAssigned: 4,
-    iconColor: 'border-purple-200',
+    iconColor: 'border-[#E9D4FF]',
     protected: false,
     permissions: {
       userManagement: { create: false, edit: false, delete: false, view: false },
@@ -69,7 +69,7 @@ const rolesData = [
     title: 'Vendor Manager',
     description: 'Vendor account management',
     usersAssigned: 12,
-    iconColor: 'border-orange-200',
+    iconColor: 'border-[#FFD6A8]',
     protected: false,
     permissions: {
       userManagement: { create: false, edit: false, delete: false, view: false },
@@ -132,10 +132,10 @@ export default function RolesAndPermissions() {
       {/* Header section */}
       <header className="flex items-center justify-between mb-7">
         <div>
-          <h1 className="text-2xl font-semibold mb-1">Role & Permission Management</h1>
+          <h1 className="text-2xl font-roboto mb-1">Role & Permission Management</h1>
           <p className="text-gray-500 text-sm">Control access levels and permissions</p>
         </div>
-        <button onClick={handleCreateRole} className="bg-blue-600 text-white px-5 py-2.5 rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2">
+        <button onClick={handleCreateRole} className="bg-blue-600 text-white px-7 py-2.5 rounded-lg hover:bg-[#0163D7] transition-colors flex items-center gap-3">
           + Create Role
         </button>
       </header>
