@@ -15,12 +15,6 @@ import {
   FiDatabase,
   FiLogOut,
 } from 'react-icons/fi';
-import {
-  LuBuilding2,
-} from 'react-icons/lu';
-import {
-  RiUserSettingsLine,
-} from 'react-icons/ri';
 
 const menuItems = [
   { name: 'Dashboard', icon: FiGrid, href: '/super-admin/dashboard' },
@@ -31,9 +25,9 @@ const menuItems = [
 
 const coreModules = [
   { name: 'Subscription Plans', icon: FiPackage, href: '/super-admin/subscription' },
-  { name: 'Vendors / Tenants', icon: LuBuilding2, href: '/super-admin/vendor' },
+  { name: 'Vendors / Tenants', icon: FiBuilding, href: '/super-admin/vendor' },
   { name: 'Franchise Management', icon: FiTrendingUp, href: '/super-admin/franchise-management' },
-  { name: 'Prime Admins', icon: RiUserSettingsLine, href: '/super-admin/prime-admins' },
+  { name: 'Prime Admins', icon: FiUsers, href: '/super-admin/prime-admins' },
   { name: 'Recruiters', icon: FiUsers, href: '/super-admin/recruiters' },
   { name: 'Payments', icon: FiCreditCard, href: '/super-admin/payments' },
   { name: 'Cold Data', icon: FiDatabase, href: '/super-admin/cold-data' },

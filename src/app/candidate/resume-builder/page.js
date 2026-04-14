@@ -295,7 +295,7 @@ export default function ResumeBuilderPage() {
 
                 <img src="/assets/home/sparks.svg" alt="sparks" className="w-6 h-6" />
 
-                <h2 className="text-lg sm:text-xl font-semibold text-gray-900">
+                <h2 className="text-lg sm:text-xl font-medium text-gray-900">
 
                   Build Your Resume
 
@@ -313,7 +313,7 @@ export default function ResumeBuilderPage() {
 
               {/* Tabs */}
 
-              <div className="flex items-center bg-gray-100 p-1 rounded-md">
+              <div className="flex items-center bg-gray-100 p-1 rounded-full">
 
                 {tabs.map((tab) => (
 
@@ -349,7 +349,7 @@ export default function ResumeBuilderPage() {
 
             {/* Tab Content */}
 
-            <div className="rounded-2xl border border-gray-200 bg-white overflow-hidden">
+            <div className="rounded border border-[#E5E7EB] bg-white overflow-hidden" style={{ borderTop: '1.58px solid #E5E7EB' }}>
 
               {activeTab === "personal" && (
 
@@ -373,7 +373,7 @@ export default function ResumeBuilderPage() {
 
                     <div className="flex items-center gap-2 mb-2">
 
-                      <label className="text-sm font-medium text-gray-700">
+                      <label className="text-sm font-semibold text-gray-700">
 
                         Full Name
 
@@ -411,11 +411,11 @@ export default function ResumeBuilderPage() {
 
                   {/* Professional Title - Full Width */}
 
-                  <div className="px-6">
+                  <div className="px-6 ">
 
                     <div className="flex items-center gap-2 mb-2">
 
-                      <label className="text-sm font-medium text-gray-700">
+                      <label className="text-sm font-semibold text-gray-700">
 
                         Professional Title
 
@@ -459,8 +459,9 @@ export default function ResumeBuilderPage() {
 
                       <div>
 
-                        <label className="text-sm font-medium text-gray-700 mb-2 block">
+                        <label className="text-sm font-semibold text-gray-700 mb-2 block flex items-center gap-2">
 
+                          <FiMail className="w-4 h-4 text-[#6A7282]" />
                           Email
 
                         </label>
@@ -487,8 +488,9 @@ export default function ResumeBuilderPage() {
 
                       <div>
 
-                        <label className="text-sm font-medium text-gray-700 mb-2 block">
+                        <label className="text-sm font-semibold text-gray-700 mb-2 block flex items-center gap-2">
 
+                          <FiPhone className="w-4 h-4 text-[#6A7282]" />
                           Phone
 
                         </label>
@@ -523,8 +525,9 @@ export default function ResumeBuilderPage() {
 
                   <div className="px-6">
 
-                    <label className="text-sm font-medium text-gray-700 mb-2 block">
+                    <label className="text-sm font-semibold text-gray-700 mb-2 block flex items-center gap-2">
 
+                      <FiMapPin className="w-4 h-4 text-[#6A7282]" />
                       Location
 
                     </label>
@@ -553,9 +556,9 @@ export default function ResumeBuilderPage() {
 
                   {/* Professional Summary - Textarea */}
 
-                  <div className="px-6 pb-6">
+                  <div className="px-6 pb-">
 
-                    <label className="text-sm font-medium text-gray-700 mb-2 block">
+                    <label className="text-sm font-semibold text-gray-700 mb-2 block">
 
                       Professional Summary
 
@@ -575,17 +578,17 @@ export default function ResumeBuilderPage() {
 
                       rows="4"
 
-                      placeholder="Brief description of your professional background and goals..."
+                      placeholder="Brief overview of your professional background..."
 
-                      maxLength="500"
+                      maxLength="240"
 
                     />
 
-                    <div className="text-right mt-1">
+                    <div className="text-left mt-1">
 
-                      <span className="text-xs text-gray-500">
+                      <span className="text-sm text-gray-500">
 
-                        {resumeData.personal.summary.length}/500
+                        240 characters
 
                       </span>
 
@@ -599,18 +602,15 @@ export default function ResumeBuilderPage() {
 
                   <div className="px-6 pb-6">
 
-                    <label className="text-sm font-medium text-gray-700 mb-2 block">
+                    <label className="text-sm font-semibold text-gray-700 mb-2 block">
 
                       Upload Photo
 
                     </label>
 
                     <div 
-
-                      className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-400 transition-colors cursor-pointer"
-
+                      className="w-full px-4 py-5 bg-gray-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 placeholder-gray-500 cursor-pointer hover:bg-gray-50 transition-colors flex items-center justify-center"
                       onClick={() => document.getElementById('photo-upload').click()}
-
                     >
 
                       <div className="flex items-center justify-center gap-4">
@@ -805,7 +805,7 @@ export default function ResumeBuilderPage() {
 
                             <div>
 
-                              <label className="text-sm font-medium text-gray-700 mb-2 block">
+                              <label className="text-sm font-semibold text-gray-700 mb-2 block">
 
                                 Company
 
@@ -843,7 +843,7 @@ export default function ResumeBuilderPage() {
 
                             <div>
 
-                              <label className="text-sm font-medium text-gray-700 mb-2 block">
+                              <label className="text-sm font-semibold text-gray-700 mb-2 block">
 
                                 Position
 
@@ -893,7 +893,7 @@ export default function ResumeBuilderPage() {
 
                             <div>
 
-                              <label className="text-sm font-medium text-gray-700 mb-2 block">
+                              <label className="text-sm font-semibold text-gray-700 mb-2 block">
 
                                 Start Date
 
@@ -929,7 +929,7 @@ export default function ResumeBuilderPage() {
 
                             <div>
 
-                              <label className="text-sm font-medium text-gray-700 mb-2 block">
+                              <label className="text-sm font-semibold text-gray-700 mb-2 block">
 
                                 End Date
 
@@ -1007,7 +1007,7 @@ export default function ResumeBuilderPage() {
 
                               <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600 peer-checked:after:translate-x-full peer-checked:after:border-white"></div>
 
-                              <span className="ml-3 text-sm font-medium text-gray-700">
+                              <span className="ml-3 text-sm font-semibold text-gray-700">
 
                                 Currently working here
 
@@ -1025,7 +1025,7 @@ export default function ResumeBuilderPage() {
 
                         <div className="px-6 pb-6">
 
-                          <label className="text-sm font-medium text-gray-700 mb-2 block">
+                          <label className="text-sm font-semibold text-gray-700 mb-2 block">
 
                             Description
 
@@ -1135,7 +1135,7 @@ export default function ResumeBuilderPage() {
 
                       <div className="p-6">
 
-                        <label className="text-sm font-medium text-gray-700 mb-2 block">
+                        <label className="text-sm font-semibold text-gray-700 mb-2 block">
 
                           Institution
 
@@ -1181,7 +1181,7 @@ export default function ResumeBuilderPage() {
 
                           <div>
 
-                            <label className="text-sm font-medium text-gray-700 mb-2 block">
+                            <label className="text-sm font-semibold text-gray-700 mb-2 block">
 
                               Degree
 
@@ -1219,7 +1219,7 @@ export default function ResumeBuilderPage() {
 
                           <div>
 
-                            <label className="text-sm font-medium text-gray-700 mb-2 block">
+                            <label className="text-sm font-semibold text-gray-700 mb-2 block">
 
                               Field of Study
 
@@ -1269,7 +1269,7 @@ export default function ResumeBuilderPage() {
 
                           <div>
 
-                            <label className="text-sm font-medium text-gray-700 mb-2 block">
+                            <label className="text-sm font-semibold text-gray-700 mb-2 block">
 
                               Start Date
 
@@ -1305,7 +1305,7 @@ export default function ResumeBuilderPage() {
 
                           <div>
 
-                            <label className="text-sm font-medium text-gray-700 mb-2 block">
+                            <label className="text-sm font-semibold text-gray-700 mb-2 block">
 
                               End Date
 
@@ -1381,7 +1381,7 @@ export default function ResumeBuilderPage() {
 
                           <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600 peer-checked:after:translate-x-full peer-checked:after:border-white"></div>
 
-                          <span className="ml-3 text-sm font-medium text-gray-700">
+                          <span className="ml-3 text-sm font-semibold text-gray-700">
 
                             Currently studying here
 
@@ -1463,7 +1463,7 @@ export default function ResumeBuilderPage() {
 
                       <div className="p-6">
 
-                        <label className="text-sm font-medium text-gray-700 mb-2 block">
+                        <label className="text-sm font-semibold text-gray-700 mb-2 block">
 
                           Skill Name
 
@@ -1505,23 +1505,23 @@ export default function ResumeBuilderPage() {
 
                       <div className="px-6 pb-6">
 
-                        <label className="text-sm font-medium text-gray-700 mb-2 block">
+                        <div className="flex items-center justify-between mb-2">
 
-                          Proficiency Level
+                          <label className="text-sm font-semibold text-gray-700">
 
-                        </label>
+                            Professional Level
+
+                          </label>
+
+                          <span className="text-sm font-medium text-gray-700 min-w-12 text-right px-2 py-1 bg-[#ECEEF2] rounded-lg">
+
+                            {skill.proficiency}%
+
+                          </span>
+
+                        </div>
 
                         <div className="space-y-2">
-
-                          <div className="flex items-center justify-between text-xs text-gray-500">
-
-                            <span>Beginner</span>
-
-                            <span>Intermediate</span>
-
-                            <span>Expert</span>
-
-                          </div>
 
                           <div className="flex items-center gap-4">
 
@@ -1559,11 +1559,15 @@ export default function ResumeBuilderPage() {
 
                             </div>
 
-                            <span className="text-sm font-medium text-gray-700 min-w-12 text-right">
+                          </div>
 
-                              {skill.proficiency}%
+                          <div className="flex items-center justify-between text-sm text-gray-500">
 
-                            </span>
+                            <span>Beginner</span>
+
+                            <span>Intermediate</span>
+
+                            <span>Expert</span>
 
                           </div>
 
@@ -1698,7 +1702,7 @@ export default function ResumeBuilderPage() {
 
                 {resumeData.personal.summary && (
 
-                  <div className="mb-6">
+                  <div className="mb-6 border-b-2 border-[#F3F4F6] pb-4">
 
                     <div className="flex items-center gap-2 mb-3">
 
@@ -1728,7 +1732,7 @@ export default function ResumeBuilderPage() {
 
                 {resumeData.experience.length > 0 && (
 
-                  <div className="mb-6">
+                  <div className="mb-6 border-b-2 border-[#F3F4F6] pb-4">
 
                     <div className="flex items-center gap-2 mb-3">
 
@@ -1736,7 +1740,7 @@ export default function ResumeBuilderPage() {
 
                       <h2 className="text-lg font-semibold text-gray-900">
 
-                        PROFESSIONAL SUMMARY
+                        EXPERIENCE
 
                       </h2>
 
@@ -1828,7 +1832,7 @@ export default function ResumeBuilderPage() {
 
                 {resumeData.education.length > 0 && (
 
-                  <div className="mb-6">
+                  <div className="mb-6 border-b-2 border-[#F3F4F6] pb-4">
 
                     <div className="flex items-center gap-2 mb-3">
 
@@ -1924,7 +1928,7 @@ export default function ResumeBuilderPage() {
 
                 {resumeData.skills.length > 0 && (
 
-                  <div className="mb-6">
+                  <div className="mb-6 border-b-2 border-[#F3F4F6] pb-4">
 
                     <div className="flex items-center gap-2 mb-3">
 
@@ -1938,7 +1942,7 @@ export default function ResumeBuilderPage() {
 
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ml-10">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ml-1">
 
                       {resumeData.skills.map((skill, index) => (
 
@@ -1946,7 +1950,7 @@ export default function ResumeBuilderPage() {
 
                           <div className="flex items-center justify-between w-3/4">
 
-                            <span className="text-sm text-gray-700 font-medium">
+                            <span className="text-xl text-gray-700 font-semibold">
 
                               {skill.name || "Skill Name"}
 
@@ -1982,23 +1986,6 @@ export default function ResumeBuilderPage() {
 
                 )}
 
-
-
-                {/* Bottom Bars */}
-
-                <div className="mt-8 pt-4 border-t border-gray-300">
-
-                  <div className="flex space-x-1">
-
-                    <div className="flex-1 h-1 bg-gray-800"></div>
-
-                    <div className="flex-1 h-1 bg-gray-600"></div>
-
-                    <div className="flex-1 h-1 bg-gray-400"></div>
-
-                  </div>
-
-                </div>
 
               </div>
 

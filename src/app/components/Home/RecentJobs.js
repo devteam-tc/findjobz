@@ -194,7 +194,7 @@ export default function RecentJobs({
   };
 
   return (
-    <section className="py-5">
+    <section className="py-3">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Results Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
@@ -262,17 +262,21 @@ export default function RecentJobs({
           {currentJobs.map((job, index) => (
             <div
               key={job.id}
-              className="bg-white border border-gray-200 rounded-lg p-4 sm:p-6 hover:shadow-md transition-shadow duration-300"
+              className="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200 p-4 sm:p-6 relative"
             >
-              <div className="flex flex-col lg:flex-row justify-between items-start gap-4">
-                {/* Left Content */}
+              {/* Bookmark Icon - Top Right */}
+              <button className="absolute top-4 right-4 p-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                <svg className="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                </svg>
+              </button>
+
+              <div className="flex flex-col lg:flex-row gap-4 lg:gap-6">
+                {/* Left Content - Job Info */}
                 <div className="flex-1 w-full">
-                  {/* Time and Bookmark */}
+                  {/* Time */}
                   <div className="flex justify-between items-center mb-3">
                     <span className="text-[#0163D6] text-xs sm:text-sm bg-[#E7F0FA] px-2 py-1 rounded">{job.time}</span>
-                    <div className="flex items-center gap-1">
-                      <CiBookmarkPlus className="w-4 h-4 sm:w-5 sm:h-5 stroke-1 text-gray-700 hover:text-blue-500 cursor-pointer transition-colors" />
-                    </div>
                   </div>
 
                   {/* Job Title and Company */}
@@ -330,13 +334,13 @@ export default function RecentJobs({
                     </span>
                   </div>
                 </div>
-
-                {/* Right Content - Apply Button */}
-                <div className="flex lg:flex-col items-start lg:items-end justify-between lg:justify-start gap-3 lg:gap-4 w-full lg:w-auto">
-                  <button className="w-full sm:w-auto px-4 sm:px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors duration-200 font-medium text-sm sm:text-base">
-                    Apply Now
-                  </button>
-                </div>
+              </div>
+              
+              {/* Job Details Button - Bottom */}
+              <div className=" border-t border-gray-100">
+                <button className="w-full sm:w-auto px-4 sm:px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors duration-200 font-medium text-sm sm:text-base">
+                  Job Details
+                </button>
               </div>
             </div>
           ))}
@@ -346,36 +350,6 @@ export default function RecentJobs({
         <div className="flex justify-between items-center mt-8">
           {/* Empty space on left */}
           <div></div>
-          
-          {/* Page Numbers - Centered */}
-          <div className="flex items-center space-x-1">
-            {[1, 2].map((pageNumber) => (
-              <button
-                key={pageNumber}
-                onClick={() => setCurrentPage(pageNumber)}
-                className={`w-8 h-8 rounded-md font-medium text-xs sm:text-sm transition-colors duration-200 ${
-                  currentPage === pageNumber
-                    ? 'bg-blue-500 text-white'
-                    : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
-                }`}
-              >
-                {pageNumber}
-              </button>
-            ))}
-          </div>
-          
-          {/* Next Button - Right Corner */}
-          <button
-            onClick={() => setCurrentPage(currentPage + 1)}
-            disabled={currentPage === Math.ceil(filteredJobs.length / jobsPerPage)}
-            className={`px-3 py-1.5 rounded-md font-medium text-xs sm:text-sm transition-colors duration-200 ${
-              currentPage === Math.ceil(filteredJobs.length / jobsPerPage)
-                ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
-            }`}
-          >
-            Next 
-          </button>
         </div>
       </div>
     </section>

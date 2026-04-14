@@ -4,7 +4,7 @@ import Image from 'next/image';
 
 export default function CtaSection() {
   return (
-    <section className="bg-white py-8 sm:py-12 lg:py-16 px-4 sm:px-6">
+    <section className="bg-white py-4 sm:py-6 lg:py-8 px-4 sm:px-6">
       <div className="max-w-5xl mx-auto">
         <div className="bg-[#0163D6] rounded-2xl p-6 sm:p-8 lg:p-12">
           <div className="grid grid-cols-1 items-center lg:grid-cols-2">

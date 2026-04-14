@@ -33,7 +33,7 @@ export default function SubscriptionPlans() {
   } = useSubscriptionData();
 
   return (
-    <div className="py-8">
+    <div className="py-8" style={{ backgroundColor: '#F8F9FF' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <SubscriptionHeader onAddPlan={openAdd} />

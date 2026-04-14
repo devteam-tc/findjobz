@@ -95,14 +95,14 @@ export default function SubscriptionTable({
                   <div className="flex items-center gap-3">
                     <button
                       onClick={() => onEditPlan(plan)}
-                      className="text-indigo-600 hover:text-indigo-800"
+                      className="text-gray-600 hover:text-gray-700"
                       title="Edit"
                     >
                       <FiEdit2 size={18} />
                     </button>
                     <button
                       onClick={() => onDeletePlan(plan.id)}
-                      className="text-red-600 hover:text-red-800"
+                      className="text-gray-600 hover:text-gray-700"
                       title="Delete"
                     >
                       <FontAwesomeIcon icon={faPowerOff} />

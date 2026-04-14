@@ -43,7 +43,7 @@ export default function PlanForm({ form, errors, onChange }) {
             Price<span className="text-red-500">*</span>
           </label>
           <div className="relative">
-            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-500">
+            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
               $79
             </span>
             <input
@@ -129,7 +129,7 @@ export default function PlanForm({ form, errors, onChange }) {
           <input
             type="checkbox"
             name="status"
-            checked={form.status}
+            checked={false}
             readOnly
             className="h-4 w-4 rounded border-gray-300 text-indigo-600"
           />

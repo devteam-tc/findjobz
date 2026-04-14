@@ -50,7 +50,7 @@ function SectionHeader({ title, description, rightSlot }) {
   return (
     <div className="flex items-start justify-between gap-4 px-6 pt-6 pb-4">
       <div>
-        <h2 className="text-sm font-bold text-slate-700">{title}</h2>
+        <h2 className="text-sm font-medium text-slate-1100">{title}</h2>
         {description && (
           <p className="mt-1 text-xs text-slate-500 max-w-md">{description}</p>
         )}
@@ -74,8 +74,8 @@ function SettingRow({ icon, iconLabel, title, description, actionLabel, actionIc
             {iconLabel}
           </span>
         )}
-        <div className="min-w-0">
-          <p className="text-sm font-medium text-slate-900">{title}</p>
+        <div className="min-w-2">
+          <p className="text-sm font-medium text-slate-1100">{title}</p>
           {description && (
             <p className="text-xs text-slate-500 mt-0.5">{description}</p>
           )}
@@ -174,7 +174,7 @@ export default function SecurityPage() {
                 title="Multi-Factor Authentication"
                 description="Add an extra layer of security to your account."
                 rightSlot={
-                  <span className="inline-flex items-center px-3 py-1 text-[11px] font-medium bg-emerald-50 text-emerald-700">
+                  <span className="rounded-md border border-slate-100 inline-flex items-center px-3 py-1 text-[11px] font-medium bg-emerald-50 text-emerald-700">
                     Enabled
                   </span>
                 }
@@ -207,7 +207,7 @@ export default function SecurityPage() {
             <SectionCard>
               <SectionHeader
                 title="Trusted Devices"
-                description="Manage the devices that have been marked as trusted for your account."
+                style={{ marginTop: '50px' }}
               />
               <div className="px-6 pb-6 pt-4 space-y-3">
                 {TRUSTED_DEVICES.map((device) => (

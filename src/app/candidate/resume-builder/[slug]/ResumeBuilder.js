@@ -1,8 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { FiSave, FiDownload, FiEye, FiEdit, FiChevronDown } from 'react-icons/fi';
-import { BiFile } from "react-icons/bi";
+import { FiSave, FiDownload, FiEye, FiEdit, FiChevronDown, FiFileText } from 'react-icons/fi';
 import { LuFileText } from "react-icons/lu";
 
 export default function ResumeBuilderHeader({ 
@@ -19,16 +18,16 @@ export default function ResumeBuilderHeader({
   return (
     <div className="bg-gray-100">
       <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-8 pt-4 sm:pt-6">
-        <header className="bg-white border border-gray-200 rounded-2xl shadow-sm">
+        <header className="bg-white border border-gray-200 rounded- shadow-sm">
           <div className="px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
             <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-blue-600 rounded-lg shadow-md flex items-center justify-center">
-                <BiFile className="w-5 h-5 text-white" />
+              <div className="w-10 h-10 rounded-2xl shadow-md flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #2B7FFF 0%, #394B73 100%)' }}>
+                <FiFileText className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-blue-600">Resume Builder Pro</h1>
+                <h1 className="text-xl font-medium text-blue-600">Resume Builder Pro</h1>
                 <p className="text-sm text-gray-500">Create your perfect resume in minutes</p>
               </div>
             </div>
@@ -72,10 +71,10 @@ export default function ResumeBuilderHeader({
               <button
                 onClick={() => setShowTemplateMenu(!showTemplateMenu)}
                 className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors"
-                style={{ backgroundColor: '#E5E7EB' }}
+                style={{ backgroundColor: '#F3F3F5' }}
               >
-                <div className="w-4 h-4 bg-blue-600 rounded-full"></div>
-                <span className="font-bold">Modern Template</span>
+                <div className="w-3 h-3 rounded-full" style={{ background: 'linear-gradient(90deg, #2B7FFF 0%, #9810FA 100%)' }}></div>
+                <span className="font-semibold">Modern Template</span>
                 <FiChevronDown className="w-4 h-4" />
               </button>
               
@@ -85,7 +84,7 @@ export default function ResumeBuilderHeader({
                     onClick={() => setShowTemplateMenu(false)}
                     className="w-full px-4 py-2 text-left hover:bg-gray-50 transition-colors"
                   >
-                    <span className="font-bold">Modern Template</span>
+                    <span className="font-inter">Modern Template</span>
                   </button>
                   <button
                     onClick={() => setShowTemplateMenu(false)}

@@ -26,18 +26,18 @@ export default function Header() {
   };
 
   return (
-    <nav className="sticky top-0 z-[60] bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-200">
+    <nav className="sticky top-0 z-[60] bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-200" style={{ backgroundColor: '#FFFFFF' }}>
       <div className="max-w-6xl lg:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Logo - left */}
           <div className="flex items-center flex-shrink-0">
-            <Link href="/" className="flex items-center gap-2">
+            <Link href="/" className="flex items-center gap-1">
               <Image
                 src="/assets/home/logo.png"
                 alt="RobNGrab logo"
                 width={180}
                 height={60}
-                className="h-12 sm:h-15 w-auto object-contain cursor-pointer transition-transform duration-200 hover:scale-105"
+                className="h-12 sm:h-15 w-auto object-contain cursor-pointer transition-transform duration-200 hover:scale-105 ml-80"
               />
             </Link>
           </div>
@@ -50,7 +50,7 @@ export default function Header() {
                 className={`text-sm lg:text-base px-4 py-2 rounded-md transition-colors ${
                   isActive('/') 
                     ? 'bg-[#0163D6] text-white font-semibold' 
-                    : 'text-[#4A5568] font-semibold hover:text-[#0163D6]'
+                    : 'text-[background: #211D1D;] font-normal hover:text-[#0163D6]'
                 }`}
               >
                 Home
@@ -60,14 +60,14 @@ export default function Header() {
                 className={`text-sm lg:text-base px-4 py-2 rounded-md transition-colors ${
                   isActive('/jobs') 
                     ? 'bg-[#0163D6] text-white font-semibold' 
-                    : 'text-[#4A5568] font-semibold hover:text-[#0163D6]'
+                    : 'text-[background: #211D1D;] font-normal hover:text-[#0163D6]'
                 }`}
               >
                 Jobs
               </Link>
               <Link
                 href="/contact-us"
-                className="text-sm lg:text-base px-4 py-2 rounded-md transition-colors text-[#4A5568] font-semibold hover:text-[#0163D6]"
+                className="text-sm lg:text-base px-4 py-2 rounded-md transition-colors text-[background: #211D1D;] font-normal hover:text-[#0163D6]"
               >
                 Contact Us
               </Link>
@@ -93,7 +93,7 @@ export default function Header() {
             {/* For Employees Dropdown - last on right side */}
             <div className="relative group">
               <button
-                className="text-gray-700 font-semibold text-sm lg:text-base flex items-center cursor-pointer transition-colors relative after:content-[''] after:absolute after:left-0 after:-bottom-[6px] after:h-[3px] after:w-0 after:bg-blue-600 after:transition-all group-hover:after:w-full group-hover:text-blue-600"
+                className="text-[#211D1D] font-normal text-sm lg:text-base flex items-center cursor-pointer transition-colors relative after:content-[''] after:absolute after:left-0 after:-bottom-[6px] after:h-[3px] after:w-0 after:bg-blue-600 after:transition-all group-hover:after:w-full group-hover:text-blue-600"
               >
                 For Employees
                 <FiChevronDown className="ml-2 w-4 h-4 sm:w-5 sm:h-5 text-gray-700 pointer-events-none" />

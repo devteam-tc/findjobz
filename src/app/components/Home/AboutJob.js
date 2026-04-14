@@ -4,7 +4,7 @@ import Image from 'next/image';
 
 export default function AboutJob() {
   return (
-    <section className="py-12 sm:py-16 lg:py-20 bg-white px-4 sm:px-6">
+    <section className="py-6 sm:py-8 lg:py-10 bg-white px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
         {/* Main Content */}
         <div className="grid grid-cols-1 gap-8 lg:gap-12 items-center mb-12 lg:mb-16 lg:grid-cols-2">

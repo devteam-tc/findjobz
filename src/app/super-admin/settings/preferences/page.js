@@ -54,7 +54,7 @@ export default function PreferencesPage() {
   
   return (
     <>
-      <div className="py-8">
+      <div className="py-8" style={{ backgroundColor: '#F8F9FF' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
             <div>
@@ -89,12 +89,8 @@ export default function PreferencesPage() {
           </div>
 
           <section className="bg-white rounded-2xl shadow-sm border border-slate-200 max-w-1xl mx-auto">
-            <div className="px-6 pt-6 pb-4 border-b border-slate-200">
-              <h2 className="text-sm font-semibold text-slate-900">System Preferences</h2>
-              <p className="mt-1 text-xs text-slate-500 max-w-md">
-                Choose your default language, timezone, date format, and which email updates you want to
-                receive.
-              </p>
+            <div className="px-6 pt-6 pb-4">
+              <h2 className="text-lg font-semibold text-slate-700">System Preferences</h2>
             </div>
 
             <form className="px-6 pb-6 pt-4 space-y-6">
