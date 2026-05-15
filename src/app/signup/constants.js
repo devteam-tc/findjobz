@@ -3,13 +3,15 @@
 export const SIGNUP_STAGES = ["Create", "Verify", "Ready"];
 
 export const INITIAL_FORM_DATA = {
-  fullName: "",
+  first_name: "",
+  last_name: "",
   email: "",
   password: "",
   confirmPassword: "",
   phone: "",
   jobTitle: "",
   location: "",
+  country_code: "+1",
   experienceLevel: "",
   agreeToTerms: false,
   twoFAMethod: "",

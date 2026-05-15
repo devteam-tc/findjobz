@@ -2,14 +2,35 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import { sendPasswordResetOTP } from '@/api/auth';
+import { useRouter } from 'next/navigation';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const router = useRouter();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Handle password reset logic here
-    console.log('Password reset requested for:', email);
+
+    if (!email) {
+      setError('Email is required');
+      return;
+    }
+
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      await sendPasswordResetOTP(email);
+      // Navigate to OTP verification page with email
+      router.push(`/forgot-password/verify?email=${encodeURIComponent(email)}`);
+    } catch (err) {
+      setError(err.message || 'Failed to send OTP. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleBackToLogin = () => {
@@ -58,7 +79,7 @@ export default function ForgotPasswordPage() {
 
         {/* Subtitle */}
         <p className="text-sm text-gray-600 mb-6 sm:mb-8 text-start leading-relaxed">
-          No worries! Enter your email and we'll send you reset instructions.
+          No worries! Enter your email and we'll send you an OTP to reset your password.
         </p>
 
         {/* Form */}
@@ -88,12 +109,20 @@ export default function ForgotPasswordPage() {
             </div>
           </div>
 
-          {/* Send Reset Link Button */}
+          {/* Error Message */}
+          {error && (
+            <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+              <p className="text-red-600 text-sm">{error}</p>
+            </div>
+          )}
+
+          {/* Send OTP Button */}
           <button
             type="submit"
-            className="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-medium hover:bg-blue-700 transition-all duration-200 flex items-center justify-center gap-2 shadow-md hover:shadow-lg"
+            disabled={isLoading}
+            className="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-medium hover:bg-blue-700 disabled:bg-blue-300 transition-all duration-200 flex items-center justify-center gap-2 shadow-md hover:shadow-lg disabled:cursor-not-allowed"
           >
-            Send Reset Link
+            {isLoading ? 'Sending...' : 'Send OTP'}
             <svg
               width="20"
               height="20"

@@ -6,6 +6,7 @@ import PermissionMatrix from '../roles/PermissionMatrix';
 import PermissionModal from '../roles/PermissionModal';
 import CreateRoleModal from '../roles/CreateRoleModal';
 import { AiOutlinePlus } from 'react-icons/ai';
+import { FaPlus } from "react-icons/fa";
 
 const rolesData = [
   {
@@ -128,15 +129,15 @@ export default function RolesAndPermissions() {
   };
   
   return (
-    <div className="max-w-7xl mx-auto px-10 py-8">
+    <div className="max-w-7xl mx-auto px-8 py-8 bg-[#F8F9FF]">
       {/* Header section */}
       <header className="flex items-center justify-between mb-7">
         <div>
           <h1 className="text-2xl font-roboto mb-1">Role & Permission Management</h1>
           <p className="text-gray-500 text-sm">Control access levels and permissions</p>
         </div>
-        <button onClick={handleCreateRole} className="bg-blue-600 text-white px-7 py-2.5 rounded-lg hover:bg-[#0163D7] transition-colors flex items-center gap-3">
-          + Create Role
+        <button onClick={handleCreateRole} className="bg-blue-600 text-[#F8F9FF] text-lg px-7 py-2.5 hover:bg-[#0163D7] transition-colors flex items-center gap-3" style={{ borderRadius: '14px' }}>
+          <FaPlus className="w-4 h-4 text-sm" /> Create Role
         </button>
       </header>
 

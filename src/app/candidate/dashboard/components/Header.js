@@ -99,12 +99,8 @@ const Header = () => {
                 onClick={handleProfileClick}
                 className="flex items-center space-x-2 hover:bg-gray-100 rounded-lg px-3 py-2 transition-colors"
               >
-                <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
-                  <img 
-                    src="https://via.placeholder.com/32x32/4F46E5/FFFFFF?text=JD" 
-                    alt="Profile" 
-                    className="w-8 h-8 rounded-full"
-                  />
+                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                  <span className="text-white text-sm font-semibold">JD</span>
                 </div>
                 <FiChevronDown className="w-4 h-4 text-gray-600" />
               </button>

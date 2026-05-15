@@ -66,13 +66,13 @@ export default function CreateRoleModal({ isOpen, onClose, onSave }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 backdrop-blur-sm bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0  bg-opacity-50 z-50 flex items-center justify-center p-4">
       <div className="max-w-xl bg-white rounded-xl shadow-xl w-full max-h-[90vh] flex flex-col">
         {/* Header */}
         <div className="p-4">
           <div className="flex items-start justify-between">
             <div>
-              <h2 className="text-3xl font-semibold text-gray-900">Create New Role</h2>
+              <h2 className="text-3xl font-inter text-gray-900">Create New Role</h2>
               
             </div>
             <button
@@ -85,7 +85,7 @@ export default function CreateRoleModal({ isOpen, onClose, onSave }) {
         </div>
 
         {/* Main Content - Scrollable */}
-        <div className="overflow-y-auto flex-1">
+        <div className="overflow-x-hidden flex-1">
           {/* Role Information */}
           <div className="p-4">
             <div className="space-y-4">
@@ -142,8 +142,8 @@ export default function CreateRoleModal({ isOpen, onClose, onSave }) {
                       type="checkbox"
                       checked={permissions.userManagement.create}
                       onChange={() => handlePermissionChange('userManagement', 'create')}
-                      className="w-4 h-4 appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer"
-                      style={{ backgroundColor: '#3C3C432E' }}
+                      className="appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer checked:bg-blue-600 checked:border-blue-600 transition-colors"
+                      style={{ width: '16.67px', height: '16.67px' }}
                     />
                     <FaCheck className="w-4 h-4 absolute pointer-events-none hidden peer-checked:block text-white" />
                     <span className="text-sm text-gray-700 ml-6">Create Users</span>
@@ -153,8 +153,8 @@ export default function CreateRoleModal({ isOpen, onClose, onSave }) {
                       type="checkbox"
                       checked={permissions.userManagement.edit}
                       onChange={() => handlePermissionChange('userManagement', 'edit')}
-                      className="w-4 h-4 appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer"
-                      style={{ backgroundColor: '#3C3C432E' }}
+                      className="appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer checked:bg-blue-600 checked:border-blue-600 transition-colors"
+                      style={{ width: '16.67px', height: '16.67px' }}
                     />
                     <FaCheck className="w-4 h-4 absolute pointer-events-none hidden peer-checked:block text-white" />
                     <span className="text-sm text-gray-700 ml-6">Edit Users</span>
@@ -164,8 +164,8 @@ export default function CreateRoleModal({ isOpen, onClose, onSave }) {
                       type="checkbox"
                       checked={permissions.userManagement.delete}
                       onChange={() => handlePermissionChange('userManagement', 'delete')}
-                      className="w-4 h-4 appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer"
-                      style={{ backgroundColor: '#3C3C432E' }}
+                      className="appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer checked:bg-blue-600 checked:border-blue-600 transition-colors"
+                      style={{ width: '16.67px', height: '16.67px' }}
                     />
                     <FaCheck className="w-4 h-4 absolute pointer-events-none hidden peer-checked:block text-white" />
                     <span className="text-sm text-gray-700 ml-6">Delete Users</span>
@@ -175,8 +175,8 @@ export default function CreateRoleModal({ isOpen, onClose, onSave }) {
                       type="checkbox"
                       checked={permissions.userManagement.view}
                       onChange={() => handlePermissionChange('userManagement', 'view')}
-                      className="w-4 h-4 appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer"
-                      style={{ backgroundColor: '#3C3C432E' }}
+                      className="appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer checked:bg-blue-600 checked:border-blue-600 transition-colors"
+                      style={{ width: '16.67px', height: '16.67px' }}
                     />
                     <FaCheck className="w-4 h-4 absolute pointer-events-none hidden peer-checked:block text-white" />
                     <span className="text-sm text-gray-700 ml-6">View Users</span>
@@ -207,8 +207,8 @@ export default function CreateRoleModal({ isOpen, onClose, onSave }) {
                       type="checkbox"
                       checked={permissions.vendorManagement.create}
                       onChange={() => handlePermissionChange('vendorManagement', 'create')}
-                      className="w-4 h-4 appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer"
-                      style={{ backgroundColor: '#3C3C432E' }}
+                      className="appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer checked:bg-blue-600 checked:border-blue-600 transition-colors"
+                      style={{ width: '16.67px', height: '16.67px' }}
                     />
                     <FaCheck className="w-4 h-4 absolute pointer-events-none hidden peer-checked:block text-white" />
                     <span className="text-sm text-gray-700 ml-6">Create Vendors</span>
@@ -218,8 +218,8 @@ export default function CreateRoleModal({ isOpen, onClose, onSave }) {
                       type="checkbox"
                       checked={permissions.vendorManagement.edit}
                       onChange={() => handlePermissionChange('vendorManagement', 'edit')}
-                      className="w-4 h-4 appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer"
-                      style={{ backgroundColor: '#3C3C432E' }}
+                      className="appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer checked:bg-blue-600 checked:border-blue-600 transition-colors"
+                      style={{ width: '16.67px', height: '16.67px' }}
                     />
                     <FaCheck className="w-4 h-4 absolute pointer-events-none hidden peer-checked:block text-white" />
                     <span className="text-sm text-gray-700 ml-6">Edit Vendors</span>
@@ -229,8 +229,8 @@ export default function CreateRoleModal({ isOpen, onClose, onSave }) {
                       type="checkbox"
                       checked={permissions.vendorManagement.delete}
                       onChange={() => handlePermissionChange('vendorManagement', 'delete')}
-                      className="w-4 h-4 appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer"
-                      style={{ backgroundColor: '#3C3C432E' }}
+                      className="appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer checked:bg-blue-600 checked:border-blue-600 transition-colors"
+                      style={{ width: '16.67px', height: '16.67px' }}
                     />
                     <FaCheck className="w-4 h-4 absolute pointer-events-none hidden peer-checked:block text-white" />
                     <span className="text-sm text-gray-700 ml-6">Delete Vendors</span>
@@ -240,8 +240,8 @@ export default function CreateRoleModal({ isOpen, onClose, onSave }) {
                       type="checkbox"
                       checked={permissions.vendorManagement.fullAccess}
                       onChange={() => handlePermissionChange('vendorManagement', 'fullAccess')}
-                      className="w-4 h-4 appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer"
-                      style={{ backgroundColor: '#3C3C432E' }}
+                      className="appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer checked:bg-blue-600 checked:border-blue-600 transition-colors"
+                      style={{ width: '16.67px', height: '16.67px' }}
                     />
                     <FaCheck className="w-4 h-4 absolute pointer-events-none hidden peer-checked:block text-white" />
                     <span className="text-sm text-gray-700 ml-6">Full Access</span>
@@ -272,8 +272,8 @@ export default function CreateRoleModal({ isOpen, onClose, onSave }) {
                       type="checkbox"
                       checked={permissions.financial.viewData}
                       onChange={() => handlePermissionChange('financial', 'viewData')}
-                      className="w-4 h-4 appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer"
-                      style={{ backgroundColor: '#3C3C432E' }}
+                      className="appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer checked:bg-blue-600 checked:border-blue-600 transition-colors"
+                      style={{ width: '16.67px', height: '16.67px' }}
                     />
                     <FaCheck className="w-4 h-4 absolute pointer-events-none hidden peer-checked:block text-white" />
                     <span className="text-sm text-gray-700 ml-6">View Data</span>
@@ -283,8 +283,8 @@ export default function CreateRoleModal({ isOpen, onClose, onSave }) {
                       type="checkbox"
                       checked={permissions.financial.manageSubscriptions}
                       onChange={() => handlePermissionChange('financial', 'manageSubscriptions')}
-                      className="w-4 h-4 appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer"
-                      style={{ backgroundColor: '#3C3C432E' }}
+                      className="appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer checked:bg-blue-600 checked:border-blue-600 transition-colors"
+                      style={{ width: '16.67px', height: '16.67px' }}
                     />
                     <FaCheck className="w-4 h-4 absolute pointer-events-none hidden peer-checked:block text-white" />
                     <span className="text-sm text-gray-700 ml-6">Manage Subs</span>
@@ -294,8 +294,8 @@ export default function CreateRoleModal({ isOpen, onClose, onSave }) {
                       type="checkbox"
                       checked={permissions.financial.generateReports}
                       onChange={() => handlePermissionChange('financial', 'generateReports')}
-                      className="w-4 h-4 appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer"
-                      style={{ backgroundColor: '#3C3C432E' }}
+                      className="appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer checked:bg-blue-600 checked:border-blue-600 transition-colors"
+                      style={{ width: '16.67px', height: '16.67px' }}
                     />
                     <FaCheck className="w-4 h-4 absolute pointer-events-none hidden peer-checked:block text-white" />
                     <span className="text-sm text-gray-700 ml-6">Generate Reports</span>
@@ -305,8 +305,8 @@ export default function CreateRoleModal({ isOpen, onClose, onSave }) {
                       type="checkbox"
                       checked={permissions.financial.approvePayments}
                       onChange={() => handlePermissionChange('financial', 'approvePayments')}
-                      className="w-4 h-4 appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer"
-                      style={{ backgroundColor: '#3C3C432E' }}
+                      className="appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer checked:bg-blue-600 checked:border-blue-600 transition-colors"
+                      style={{ width: '16.67px', height: '16.67px' }}
                     />
                     <FaCheck className="w-4 h-4 absolute pointer-events-none hidden peer-checked:block text-white" />
                     <span className="text-sm text-gray-700 ml-6">Approve Payments</span>
@@ -337,8 +337,8 @@ export default function CreateRoleModal({ isOpen, onClose, onSave }) {
                       type="checkbox"
                       checked={permissions.system.settings}
                       onChange={() => handlePermissionChange('system', 'settings')}
-                      className="w-4 h-4 appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer"
-                      style={{ backgroundColor: '#3C3C432E' }}
+                      className="appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer checked:bg-blue-600 checked:border-blue-600 transition-colors"
+                      style={{ width: '16.67px', height: '16.67px' }}
                     />
                     <FaCheck className="w-4 h-4 absolute pointer-events-none hidden peer-checked:block text-white" />
                     <span className="text-sm text-gray-700 ml-6">Settings</span>
@@ -348,8 +348,8 @@ export default function CreateRoleModal({ isOpen, onClose, onSave }) {
                       type="checkbox"
                       checked={permissions.system.securityLogs}
                       onChange={() => handlePermissionChange('system', 'securityLogs')}
-                      className="w-4 h-4 appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer"
-                      style={{ backgroundColor: '#3C3C432E' }}
+                      className="appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer checked:bg-blue-600 checked:border-blue-600 transition-colors"
+                      style={{ width: '16.67px', height: '16.67px' }}
                     />
                     <FaCheck className="w-4 h-4 absolute pointer-events-none hidden peer-checked:block text-white" />
                     <span className="text-sm text-gray-700 ml-6">Security Logs</span>
@@ -359,8 +359,8 @@ export default function CreateRoleModal({ isOpen, onClose, onSave }) {
                       type="checkbox"
                       checked={permissions.system.technicalSupport}
                       onChange={() => handlePermissionChange('system', 'technicalSupport')}
-                      className="w-4 h-4 appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer"
-                      style={{ backgroundColor: '#3C3C432E' }}
+                      className="appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer checked:bg-blue-600 checked:border-blue-600 transition-colors"
+                      style={{ width: '16.67px', height: '16.67px' }}
                     />
                     <FaCheck className="w-4 h-4 absolute pointer-events-none hidden peer-checked:block text-white" />
                     <span className="text-sm text-gray-700 ml-6">Tech Support</span>
@@ -389,8 +389,8 @@ export default function CreateRoleModal({ isOpen, onClose, onSave }) {
                       type="checkbox"
                       checked={permissions.requireApproval?.requestApproval || false}
                       onChange={() => handlePermissionChange('requireApproval', 'requestApproval')}
-                      className="w-4 h-4 appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer"
-                      style={{ backgroundColor: '#3C3C432E' }}
+                      className="appearance-none rounded border-2 border-gray-300 focus:ring-blue-500 peer checked:bg-blue-600 checked:border-blue-600 transition-colors"
+                      style={{ width: '16.67px', height: '16.67px' }}
                     />
                     <FaCheck className="w-4 h-4 absolute pointer-events-none hidden peer-checked:block text-white" />
                     <span className="text-sm font-semibold text-gray-700 ml-6">Require Approval for Success</span>

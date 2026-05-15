@@ -3,6 +3,7 @@
 
 
 import React, { useState } from "react";
+import Image from "next/image";
 
 import {
 
@@ -36,6 +37,8 @@ import { RiGraduationCapLine } from "react-icons/ri";
 import Header from "../dashboard/components/Header";
 
 import ResumeBuilder from "./[slug]/ResumeBuilder";
+
+import { uploadUpdateResume, getResume } from '@/api/profile';
 
 import "./resume-styles.css";
 
@@ -265,7 +268,97 @@ export default function ResumeBuilderPage() {
 
   };
 
+  const handleResumeUpload = async (file) => {
+    try {
+      // File validation
+      const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+      const maxSize = 5 * 1024 * 1024; // 5MB
 
+      if (!allowedTypes.includes(file.type)) {
+        alert('Please upload a PDF, DOC, or DOCX file');
+        return;
+      }
+
+      if (file.size > maxSize) {
+        alert('File size must be less than 5MB');
+        return;
+      }
+
+      // Get access token from localStorage
+      const accessToken = localStorage.getItem('access_token');
+      if (!accessToken) {
+        alert('Please login to upload resume');
+        return;
+      }
+
+      // Show loading state
+      const uploadButton = document.querySelector('#resume-upload').parentElement;
+      const originalContent = uploadButton.innerHTML;
+      uploadButton.innerHTML = '<div class="flex items-center gap-2"><div class="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-600"></div><span>Uploading...</span></div>';
+
+      // Upload the resume
+      await uploadUpdateResume(accessToken, file);
+      
+      // Show success message
+      alert('Resume uploaded successfully!');
+      
+      // Reset the upload area
+      uploadButton.innerHTML = originalContent;
+      
+    } catch (error) {
+      console.error('Error uploading resume:', error);
+      alert('Failed to upload resume: ' + error.message);
+      
+      // Reset the upload area
+      const uploadButton = document.querySelector('#resume-upload').parentElement;
+      uploadButton.innerHTML = originalContent;
+    }
+  };
+
+  const handleDownloadPDF = async () => {
+    try {
+      // Get access token from localStorage
+      const accessToken = localStorage.getItem('access_token');
+      if (!accessToken) {
+        alert('Please login to download resume');
+        return;
+      }
+
+      // Get the resume as blob
+      const blob = await getResume(accessToken);
+      
+      // Determine file extension from blob type or default to pdf
+      let fileExtension = 'pdf';
+      let mimeType = blob.type;
+      
+      if (mimeType.includes('application/pdf')) {
+        fileExtension = 'pdf';
+      } else if (mimeType.includes('application/msword')) {
+        fileExtension = 'doc';
+      } else if (mimeType.includes('application/vnd.openxmlformats-officedocument.wordprocessingml.document')) {
+        fileExtension = 'docx';
+      } else if (mimeType.includes('text/plain')) {
+        fileExtension = 'txt';
+      }
+      
+      // Create a download link
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `resume_${new Date().getTime()}.${fileExtension}`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+      
+      // Show success message
+      alert('Resume downloaded successfully!');
+      
+    } catch (error) {
+      console.error('Error downloading resume:', error);
+      alert('Failed to download resume: ' + error.message);
+    }
+  };
 
   return (
     <div className="bg-gray-100 min-h-screen">
@@ -273,7 +366,9 @@ export default function ResumeBuilderPage() {
       <Header />
 
       {/* Resume Builder Header */}
-      <ResumeBuilder />
+      <ResumeBuilder 
+        onDownload={handleDownloadPDF}
+      />
 
       <div className="py-4 sm:py-8">
 
@@ -293,7 +388,7 @@ export default function ResumeBuilderPage() {
 
               <div className="flex items-center gap-2 mb-2">
 
-                <img src="/assets/home/sparks.svg" alt="sparks" className="w-6 h-6" />
+                <Image src="/assets/home/sparks.svg" alt="sparks" width={24} height={24} />
 
                 <h2 className="text-lg sm:text-xl font-medium text-gray-900">
 
@@ -355,7 +450,7 @@ export default function ResumeBuilderPage() {
 
                 <div className="space-y-6">
 
-                  <div className="bg-gradient-to-r from-blue-50 to-purple-50 px-6 py-6 flex items-center gap-3 border-b border-gray-200">
+                  <div className="bg-linear-to-r from-blue-50 to-purple-50 px-6 py-6 flex items-center gap-3 border-b border-gray-200">
 
                     <FiUser className="w-6 h-6 text-blue-600" />
 
@@ -731,6 +826,87 @@ export default function ResumeBuilderPage() {
 
                   </div>
 
+                  {/* Resume Upload Section */}
+                  <div className="px-6 pb-6">
+                    <label className="text-sm font-semibold text-gray-700 mb-2 block">
+                      Upload Resume
+                    </label>
+                    <div 
+                      className="w-full px-4 py-8 bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 placeholder-gray-500 cursor-pointer hover:bg-gray-50 transition-colors flex items-center justify-center"
+                      onClick={() => document.getElementById('resume-upload').click()}
+                      onDragOver={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        e.currentTarget.classList.add('border-blue-500', 'bg-blue-50');
+                      }}
+                      onDragLeave={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        e.currentTarget.classList.remove('border-blue-500', 'bg-blue-50');
+                      }}
+                      onDrop={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        e.currentTarget.classList.remove('border-blue-500', 'bg-blue-50');
+                        
+                        const files = e.dataTransfer.files;
+                        if (files.length > 0) {
+                          handleResumeUpload(files[0]);
+                        }
+                      }}
+                    >
+                      <div className="flex flex-col items-center justify-center gap-4 text-center">
+                        <svg
+                          width="50"
+                          height="50"
+                          viewBox="0 0 76 76"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M37.8378 9.45703V47.2949"
+                            stroke="#0163D5"
+                            strokeWidth="3.86806"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                          <path
+                            d="M53.6036 25.2228L37.8378 9.45703L22.072 25.2228"
+                            stroke="#0163D5"
+                            strokeWidth="3.86806"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                          <path
+                            d="M66.2162 47.2949V59.9075C66.2162 61.5801 65.5518 63.1841 64.3692 64.3668C63.1865 65.5494 61.5825 66.2138 59.9099 66.2138H15.7658C14.0932 66.2138 12.4892 65.5494 11.3065 64.3668C10.1239 63.1841 9.45947 61.5801 9.45947 59.9075V47.2949"
+                            stroke="#0163D5"
+                            strokeWidth="3.86806"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                        <div>
+                          <p className="text-gray-600 font-medium mb-2">
+                            Drag & drop resume here
+                          </p>
+                          <p className="text-gray-500 text-sm">or click to browse (PDF, DOC, DOCX - Max 5MB)</p>
+                        </div>
+                      </div>
+                      <input
+                        id="resume-upload"
+                        type="file"
+                        accept=".pdf,.doc,.docx"
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files[0];
+                          if (file) {
+                            handleResumeUpload(file);
+                          }
+                        }}
+                      />
+                    </div>
+                  </div>
+
                 </div>
 
               )}
@@ -747,7 +923,7 @@ export default function ResumeBuilderPage() {
 
                       <p>
 
-                        No experience added yet. Click "Add Experience" to get
+                        No experience added yet. Click &quot;Add Experience&quot; to get
 
                         started.
 
@@ -767,7 +943,7 @@ export default function ResumeBuilderPage() {
 
                       >
 
-                        <div className="bg-gradient-to-r from-blue-50 to-purple-50 px-6 py-5 rounded-t-lg flex items-center justify-between border-b border-gray-200">
+                        <div className="bg-linear-to-r from-blue-50 to-purple-50 px-6 py-5 rounded-t-lg flex items-center justify-between border-b border-gray-200">
 
                           <div className="flex items-center space-x-2">
 
@@ -1005,7 +1181,7 @@ export default function ResumeBuilderPage() {
 
                               />
 
-                              <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600 peer-checked:after:translate-x-full peer-checked:after:border-white"></div>
+                              <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600 peer-checked:after:translate-x-full peer-checked:after:border-white"></div>
 
                               <span className="ml-3 text-sm font-semibold text-gray-700">
 
@@ -1101,7 +1277,7 @@ export default function ResumeBuilderPage() {
 
                     >
 
-                      <div className="bg-gradient-to-r from-blue-50 to-purple-50 px-6 py-5 rounded-t-lg flex items-center justify-between border-b border-gray-200">
+                      <div className="bg-linear-to-r from-blue-50 to-purple-50 px-6 py-5 rounded-t-lg flex items-center justify-between border-b border-gray-200">
 
                         <div className="flex items-center gap-3">
 
@@ -1379,7 +1555,7 @@ export default function ResumeBuilderPage() {
 
                           />
 
-                          <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600 peer-checked:after:translate-x-full peer-checked:after:border-white"></div>
+                          <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600 peer-checked:after:translate-x-full peer-checked:after:border-white"></div>
 
                           <span className="ml-3 text-sm font-semibold text-gray-700">
 

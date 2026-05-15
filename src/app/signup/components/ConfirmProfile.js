@@ -4,12 +4,9 @@ export default function ConfirmProfile({ formData }) {
   const router = useRouter();
  
   const handleGoToProfile = () => {
-    router.push('/candidate/profile');
+    router.push('/login');
   };
  
-  const handleCompleteProfile = () => {
-    router.push('/candidate/profile');
-  };
   return (
     <div className="flex items-start justify-center min-h-screen p-4 sm:p-6 lg:p-8 pt-8 sm:pt-12 lg:pt-16">
       <div className="w-full max-w-full lg:w-[38rem] bg-white rounded-2xl shadow-2xl p-6 sm:p-8">
@@ -31,7 +28,7 @@ export default function ConfirmProfile({ formData }) {
        
         <div className="text-center mb-8">
           <div className="text-5xl font-bold text-gray-800 mb-2">
-            Welcome to your career space, {formData.firstName || 'Amit'}
+            Welcome to your career space, {formData.first_name || formData.fullName || 'Amit'}
           </div>
           <div className="text-sm text-gray-500">
             Your secure profile is ready
@@ -87,14 +84,6 @@ export default function ConfirmProfile({ formData }) {
             className="w-full bg-blue-500 text-white py-3 px-6 rounded-lg hover:bg-blue-600 transition-all duration-200 font-medium shadow-md hover:shadow-lg"
           >
             Go to Profile
-          </button>
-         
-          <button
-            type="button"
-            onClick={handleCompleteProfile}
-            className="w-full border-2 border-blue-500 text-blue-500 py-3 px-6 rounded-lg hover:bg-blue-50 transition-all duration-200 font-medium"
-          >
-            Complete profile (recommended)
           </button>
         </div>
       </div>

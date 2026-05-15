@@ -1,7 +1,17 @@
 /** @type {import('next').NextConfig} */
+const backendOrigin =
+  process.env.BACKEND_ORIGIN || 'http://192.168.0.162:8000';
+
 const nextConfig = {
-  /* config options here */
   reactCompiler: true,
+  async rewrites() {
+    return [
+      {
+        source: '/api/:path*',
+        destination: `${backendOrigin.replace(/\/$/, '')}/:path*`,
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {

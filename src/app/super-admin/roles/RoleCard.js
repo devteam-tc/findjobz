@@ -91,7 +91,7 @@ export default function RoleCard({ role, onViewPermissions }) {
 
         <span className="text-gray-600">
 
-          {role.usersAssigned} {role.usersAssigned === 0 ? 'user' : 'users'} assigned
+          {role.usersAssigned} {role.usersAssigned === 1 ? 'user' : 'users'} assigned
 
         </span>
 
@@ -100,19 +100,21 @@ export default function RoleCard({ role, onViewPermissions }) {
       
 
       {/* View permissions link */}
-      <button 
-        onClick={() => onViewPermissions(role)}
-        className="text-sm font-semibold mt-2 inline-flex items-center gap-1 text-gray-700 hover:text-gray-900 transition-colors"
-      >
-        View Permissions
-        <FiArrowRight />
-      </button>
+      <div className="border-t border-[#F3F4F6] pt-3 mt-3">
+        <button 
+          onClick={() => onViewPermissions(role)}
+          className="text-sm font-semibold inline-flex items-center gap-1 text-gray-700 hover:text-gray-900 transition-colors"
+        >
+          View Permissions
+          <FiArrowRight />
+        </button>
+      </div>
 
       
 
       {role.protected && (
 
-        <div className="mt-2 px-3 py-1.5 text-s rounded-lg bg-[#FEFCE8] text-yellow-700 border" style={{ borderColor: '#FFF085' }}>
+        <div className="mt-2 px-3 py-1.5 text-sm rounded-lg bg-[#FEFCE8] text-yellow-700 border" style={{ borderColor: '#FFF085' }}>
 
           Protected role - Cannot be deleted
 

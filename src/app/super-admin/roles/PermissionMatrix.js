@@ -22,7 +22,7 @@ export default function PermissionMatrix({ roles }) {
   return (
     <div className=" p-6 border border-gray-100 rounded-2xl bg-White-50">
       {/* Title */}
-      <h2 className="text-xl font-semibold text-gray-900 mb-6">
+      <h2 className="text-lg font-inter text-gray-900 mb-6">
         Permission Matrix
       </h2>
 
@@ -30,18 +30,18 @@ export default function PermissionMatrix({ roles }) {
         {/* Header */}
         <thead>
           <tr className="text-[#4A5565]">
-            <th className="text-left px-6 py-3 font-bold text-base border-b border-gray-200">Permission</th>
-            <th className="text-center px-6 py-3 font-bold text-base border-b border-gray-200">Super Admin</th>
-            <th className="text-center px-6 py-3 font-bold text-base border-b border-gray-200">Prime Creator</th>
-            <th className="text-center px-6 py-3 font-bold text-base border-b border-gray-200">Prime Accountant</th>
-            <th className="text-center px-6 py-3 font-bold text-base border-b border-gray-200">Prime IT Services</th>
+            <th className="text-left px-6 py-3 font-bold text-md border-b border-gray-200">Permission</th>
+            <th className="text-center px-6 py-3 font-bold text-md border-b border-gray-200">Super Admin</th>
+            <th className="text-center px-6 py-3 font-bold text-md border-b border-gray-200">Prime Creator</th>
+            <th className="text-center px-6 py-3 font-bold text-md border-b border-gray-200">Prime Accountant</th>
+            <th className="text-center px-6 py-3 font-bold text-md border-b border-gray-200">Prime IT Services</th>
           </tr>
         </thead>
 
         <tbody className="text-gray-600">
           {/* USER MANAGEMENT */}
           <tr className="bg-[#F9FAFB] border-b-[#F3F4F6] border-b">
-            <td className="px-6 py-3 font-medium text-gray-700">User Management</td>
+            <td className="px-6 py-3 font-inter text-gray-700">User Management</td>
             <td></td><td></td><td></td><td></td>
           </tr>
 
@@ -79,7 +79,7 @@ export default function PermissionMatrix({ roles }) {
 
           {/* VENDOR MANAGEMENT */}
           <tr className="bg-[#F9FAFB] border-b-[#F3F4F6] border-b">
-            <td className="px-6 py-3 font-medium text-gray-700">Vendor Management</td>
+            <td className="px-6 py-3 font-inter text-gray-700">Vendor Management</td>
             <td></td><td></td><td></td><td></td>
           </tr>
 
@@ -117,7 +117,7 @@ export default function PermissionMatrix({ roles }) {
 
           {/* FINANCIAL */}
           <tr className="bg-[#F9FAFB] border-b-[#F3F4F6] border-b">
-            <td className="px-6 py-3 font-medium text-gray-700">Financial</td>
+            <td className="px-6 py-3 font-inter text-gray-700">Financial</td>
             <td></td><td></td><td></td><td></td>
           </tr>
 
@@ -155,7 +155,7 @@ export default function PermissionMatrix({ roles }) {
 
           {/* SYSTEM */}
           <tr className="bg-[#F9FAFB] border-b-[#F3F4F6] border-b">
-            <td className="px-6 py-3 font-medium text-gray-700">System</td>
+            <td className="px-6 py-3 font-inter text-gray-700">System</td>
             <td></td><td></td><td></td><td></td>
           </tr>
 

@@ -53,13 +53,9 @@ export default function ProfilePage() {
                 <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
                   <div className="text-center">
                     <div className="relative inline-block">
-                      <Image
-                        src="/alex-rivera.png"
-                        alt="Alex Rivera"
-                        width={200}
-                        height={200}
-                        className="rounded-full border-4 border-blue-200 "
-                      />
+                      <div className="w-[200px] h-[200px] bg-gray-300 rounded-full border-4 border-blue-200 flex items-center justify-center">
+                        <span className="text-gray-600 text-4xl font-bold">AR</span>
+                      </div>
                       <span className="absolute bottom-2 right-2 block h-4 w-4 rounded-full ring-2 ring-white bg-green-400"></span>
                     </div>
                     <h2 className="mt-4 text-xl font-bold text-gray-900">Alex Rivera</h2>

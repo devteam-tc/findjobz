@@ -16,6 +16,8 @@ function SignupContent() {
     setShowPassword,
     countdown,
     canResend,
+    isLoading,
+    error,
     handleChange,
     handleExperienceLevelSelect,
     handleTwoFAMethodSelect,
@@ -49,6 +51,8 @@ function SignupContent() {
             onPrevStep={prevStep}
             onCompleteSetup={handleCompleteSetup}
             currentMainStage={currentMainStage}
+            isLoading={isLoading}
+            error={error}
           />
         )}
 
@@ -59,6 +63,9 @@ function SignupContent() {
             countdown={countdown}
             canResend={canResend}
             onResendCode={handleResendCode}
+            email={formData.email}
+            isLoading={isLoading}
+            error={error}
           />
         )}
 

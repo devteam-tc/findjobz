@@ -5,12 +5,12 @@ import { FiSave, FiDownload, FiEye, FiEdit, FiChevronDown, FiFileText } from 're
 import { LuFileText } from "react-icons/lu";
 
 export default function ResumeBuilderHeader({ 
-  isPreviewMode, 
+  isPreviewMode = false, 
   onTogglePreview, 
   onSave, 
   onDownload,
-  isSaving,
-  resumeTitle 
+  isSaving = false,
+  resumeTitle = "" 
 }) {
   const [showDownloadMenu, setShowDownloadMenu] = useState(false);
   const [showTemplateMenu, setShowTemplateMenu] = useState(false);
@@ -104,7 +104,12 @@ export default function ResumeBuilderHeader({
             
             <div className="relative">
               <button
-                onClick={() => setShowDownloadMenu(!showDownloadMenu)}
+                onClick={() => {
+                  if (onDownload) {
+                    onDownload('pdf');
+                  }
+                  setShowDownloadMenu(false);
+                }}
                 className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
               >
                 <FiDownload className="w-4 h-4" />
@@ -114,13 +119,23 @@ export default function ResumeBuilderHeader({
               {showDownloadMenu && (
                 <div className="absolute right-0 top-12 w-48 bg-white rounded-lg shadow-lg border border-gray-200 z-10">
                   <button
-                    onClick={() => { onDownload('pdf'); setShowDownloadMenu(false); }}
+                    onClick={() => { 
+                      if (onDownload) {
+                        onDownload('pdf');
+                      }
+                      setShowDownloadMenu(false); 
+                    }}
                     className="w-full px-4 py-2 text-left hover:bg-gray-50 transition-colors"
                   >
                     <span className="font-bold">Download as PDF</span>
                   </button>
                   <button
-                    onClick={() => { onDownload('docx'); setShowDownloadMenu(false); }}
+                    onClick={() => { 
+                      if (onDownload) {
+                        onDownload('docx');
+                      }
+                      setShowDownloadMenu(false); 
+                    }}
                     className="w-full px-4 py-2 text-left hover:bg-gray-50 transition-colors"
                   >
                     <span className="font-bold">Download as DOCX</span>

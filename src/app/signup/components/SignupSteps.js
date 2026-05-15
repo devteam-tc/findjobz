@@ -1,8 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import { FiEye, FiEyeOff, FiUser, FiMail, FiLock, FiBriefcase, FiMapPin, FiArrowLeft, FiArrowRight, FiUpload } from "react-icons/fi";
+import { useState, useEffect } from "react";
+import { FiEye, FiEyeOff, FiUser, FiMail, FiLock, FiBriefcase, FiMapPin, FiArrowLeft, FiArrowRight, FiUpload, FiCheck, FiRefreshCw, FiPhone } from "react-icons/fi";
 import StepBar from './StepBar';
+import { sendRegistrationOTP, verifyRegistrationOTP } from '@/api/auth';
+import PhoneInput from 'react-phone-input-2';
+import 'react-phone-input-2/lib/style.css';
+import { Country } from 'country-state-city';
 
 const experienceLevels = [
   { id: "entry", title: "Fresher", subtitle: "0-2 years", value: "entry" },
@@ -18,17 +22,111 @@ export default function SignupSteps({
   onExperienceLevelSelect,
   onNextStep,
   onPrevStep,
-  onCompleteSetup
+  onCompleteSetup,
+  isLoading,
+  error
 }) {
   const [verificationCode, setVerificationCode] = useState("");
+  const [isEmailVerified, setIsEmailVerified] = useState(false);
+  const [showOtpInput, setShowOtpInput] = useState(false);
+  const [isSendingOtp, setIsSendingOtp] = useState(false);
+  const [isVerifyingOtp, setIsVerifyingOtp] = useState(false);
+  const [otpError, setOtpError] = useState(null);
+  const [otpCountdown, setOtpCountdown] = useState(0);
+  const [canResendOtp, setCanResendOtp] = useState(true);
+
+  // ✅ Restore email verification state from localStorage on component mount
+  useEffect(() => {
+    const storedId = localStorage.getItem('verified_id');
+    const storedEmail = localStorage.getItem('verified_email');
+    
+    // Only restore verification state if the email matches
+    if (storedId && storedEmail && formData.email === storedEmail) {
+      setIsEmailVerified(true);
+    } else {
+      // Clear stale data if email doesn't match
+      localStorage.removeItem('verified_id');
+      localStorage.removeItem('verified_email');
+      setIsEmailVerified(false);
+    }
+  }, [formData.email]);
+
+  // OTP countdown effect
+  useEffect(() => {
+    if (otpCountdown > 0) {
+      const timer = setTimeout(() => {
+        setOtpCountdown(otpCountdown - 1);
+      }, 1000);
+      return () => clearTimeout(timer);
+    } else if (otpCountdown === 0) {
+      setCanResendOtp(true);
+    }
+  }, [otpCountdown]);
+
+  // Handle sending OTP
+  const handleSendOtp = async () => {
+    if (!formData.email?.trim()) {
+      setOtpError('Please enter an email address');
+      return;
+    }
+
+    setIsSendingOtp(true);
+    setOtpError(null);
+
+    try {
+      await sendRegistrationOTP(formData.email);
+      setShowOtpInput(true);
+      setOtpCountdown(60);
+      setCanResendOtp(false);
+    } catch (err) {
+      setOtpError(err.message || "Failed to send OTP. Please try again.");
+    } finally {
+      setIsSendingOtp(false);
+    }
+  };
+
+  // Handle OTP verification
+  const handleVerifyOtp = async () => {
+    if (!verificationCode?.trim()) {
+      setOtpError("Please enter the OTP");
+      return;
+    }
+
+    setIsVerifyingOtp(true);
+    setOtpError(null);
+
+    try {
+      const response = await verifyRegistrationOTP(formData.email, verificationCode);
+      setIsEmailVerified(true);
+      setShowOtpInput(false);
+      // ✅ Store verified_id and email in localStorage for persistence and safety
+      localStorage.setItem('verified_id', response.verified_id);
+      localStorage.setItem('verified_email', formData.email);
+    } catch (err) {
+      setOtpError(err.message || "Invalid OTP. Please try again.");
+    } finally {
+      setIsVerifyingOtp(false);
+    }
+  };
+
+  // Handle resending OTP
+  const handleResendOtp = async () => {
+    if (!canResendOtp) return;
+    await handleSendOtp();
+  };
 
   // Step 1: Basic Info
   if (currentStep === 1) {
     const handleSubmit = (e) => {
       e.preventDefault();
       
-      if (!formData.fullName?.trim()) {
-        alert("Please enter your full name");
+      if (!formData.first_name?.trim()) {
+        alert("Please enter your first name");
+        return;
+      }
+      
+      if (!formData.last_name?.trim()) {
+        alert("Please enter your last name");
         return;
       }
       
@@ -57,6 +155,11 @@ export default function SignupSteps({
         return;
       }
       
+      if (!isEmailVerified) {
+        alert("Please verify your email address");
+        return;
+      }
+      
       onNextStep();
     };
 
@@ -65,44 +168,140 @@ export default function SignupSteps({
         <StepBar currentStep={currentStep} totalSteps={2} />
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Create your account</h1>
-          <p className="text-gray-600">Let's get you started with the basics</p>
+          <p className="text-gray-600">Let&apos;s get you started with the basics</p>
         </div>
 
         <form onSubmit={handleSubmit}>
           <div className="space-y-6">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <FiUser className="h-5 w-5 text-gray-400" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <FiUser className="h-5 w-5 text-gray-400" />
+                  </div>
+                  <input
+                    type="text"
+                    name="first_name"
+                    value={formData.first_name || ""}
+                    onChange={handleChange}
+                    className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder="Enter your first name"
+                    required
+                  />
                 </div>
-                <input
-                  type="text"
-                  name="fullName"
-                  value={formData.fullName || ""}
-                  onChange={handleChange}
-                  className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="Enter your full name"
-                  required
-                />
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <FiUser className="h-5 w-5 text-gray-400" />
+                  </div>
+                  <input
+                    type="text"
+                    name="last_name"
+                    value={formData.last_name || ""}
+                    onChange={handleChange}
+                    className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder="Enter your last name"
+                    required
+                  />
+                </div>
               </div>
             </div>
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <FiMail className="h-5 w-5 text-gray-400" />
+              <div className="space-y-2">
+                <div className="flex gap-2">
+                  <div className="relative flex-1">
+                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      <FiMail className="h-5 w-5 text-gray-400" />
+                    </div>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email || ""}
+                      onChange={handleChange}
+                      className={`block w-full pl-10 pr-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent ${
+                        isEmailVerified 
+                          ? 'border-green-500 bg-green-50' 
+                          : 'border-gray-300'
+                      }`}
+                      placeholder="Enter your email"
+                      required
+                      disabled={isEmailVerified}
+                    />
+                    {isEmailVerified && (
+                      <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
+                        <FiCheck className="h-5 w-5 text-green-500" />
+                      </div>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleSendOtp}
+                    disabled={isSendingOtp || isEmailVerified || !formData.email?.trim()}
+                    className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed whitespace-nowrap"
+                  >
+                    {isSendingOtp ? 'Sending...' : isEmailVerified ? 'Verified' : 'Verify'}
+                  </button>
                 </div>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email || ""}
-                  onChange={handleChange}
-                  className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="Enter your email"
-                  required
-                />
+                
+                {/* OTP Input Section */}
+                {showOtpInput && (
+                  <div className="mt-3 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <div className="space-y-3">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                          Enter OTP sent to your email
+                        </label>
+                        <div className="flex gap-2">
+                          <input
+                            type="text"
+                            value={verificationCode}
+                            onChange={(e) => setVerificationCode(e.target.value)}
+                            className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            placeholder="Enter 6-digit OTP"
+                            maxLength={6}
+                          />
+                          <button
+                            type="button"
+                            onClick={handleVerifyOtp}
+                            disabled={isVerifyingOtp || !verificationCode?.trim()}
+                            className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
+                          >
+                            {isVerifyingOtp ? 'Verifying...' : 'Submit'}
+                          </button>
+                        </div>
+                      </div>
+                      
+                      {/* Resend OTP */}
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="text-gray-600">
+                          Didn&apos;t receive the code?
+                        </span>
+                        <button
+                          type="button"
+                          onClick={handleResendOtp}
+                          disabled={!canResendOtp}
+                          className="text-blue-600 hover:text-blue-700 disabled:text-gray-400 disabled:cursor-not-allowed flex items-center gap-1"
+                        >
+                          <FiRefreshCw className="w-3 h-3" />
+                          {canResendOtp ? 'Resend OTP' : `Resend in ${otpCountdown}s`}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                
+                {/* OTP Error Message */}
+                {otpError && (
+                  <div className="mt-2 p-2 bg-red-50 border border-red-200 rounded-lg">
+                    <p className="text-red-600 text-sm">{otpError}</p>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -178,7 +377,7 @@ export default function SignupSteps({
       
       // Check if location is required for entry level
       if (formData.experienceLevel === "entry" && !formData.location?.trim()) {
-        alert("Please enter your location");
+        alert("Please select your country of residence");
         return;
       }
       
@@ -256,27 +455,73 @@ export default function SignupSteps({
             </div>
 
             {formData.experienceLevel === "entry" && (
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Location</label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <FiMapPin className="h-5 w-5 text-gray-400" />
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Location</label>
+                  <div className="relative">
+                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      <FiMapPin className="h-5 w-5 text-gray-400" />
+                    </div>
+                    <input
+                      type="text"
+                      name="location"
+                      value={formData.location || ""}
+                      onChange={handleChange}
+                      placeholder="Enter your location"
+                      className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      required
+                    />
                   </div>
-                  <input
-                    type="text"
-                    name="location"
-                    value={formData.location || ""}
-                    onChange={handleChange}
-                    className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    placeholder="City, Country"
+                </div>
+                
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                  <PhoneInput
+                    country={'in'}
+                    value={formData.country_code ? `${formData.country_code}${formData.phone || ''}` : (formData.phone || '')}
+                    onChange={(phone, country) => {
+                      console.log('Phone input - phone:', phone, 'country_code:', country.dialCode);
+                      // ✅ Separate phone and country code like Swagger
+                      const phoneWithoutCountry = phone.replace(country.dialCode, '').replace(/\s/g, '');
+                      handleChange({ target: { name: 'phone', value: phoneWithoutCountry } });
+                      handleChange({ target: { name: 'country_code', value: country.dialCode } });
+                    }}
+                    inputClass="!w-full !pl-12 !pr-3 !py-2 !border !border-gray-300 !rounded-lg !focus:ring-2 !focus:ring-blue-500 !focus:border-transparent"
+                    containerClass="!w-full"
+                    buttonClass="!border !border-gray-300 !rounded-l-lg"
+                    dropdownClass="!rounded-lg"
+                    placeholder="Enter phone number"
+                    required
                   />
                 </div>
               </div>
             )}
 
             {formData.experienceLevel === "experienced" && (
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-3">Resume/CV</label>
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                  <PhoneInput
+                    country={'in'}
+                    value={formData.country_code ? `${formData.country_code}${formData.phone || ''}` : (formData.phone || '')}
+                    onChange={(phone, country) => {
+                      console.log('Phone input - phone:', phone, 'country_code:', country.dialCode);
+                      // ✅ Separate phone and country code like Swagger
+                      const phoneWithoutCountry = phone.replace(country.dialCode, '').replace(/\s/g, '');
+                      handleChange({ target: { name: 'phone', value: phoneWithoutCountry } });
+                      handleChange({ target: { name: 'country_code', value: country.dialCode } });
+                    }}
+                    inputClass="!w-full !pl-12 !pr-3 !py-2 !border !border-gray-300 !rounded-lg !focus:ring-2 !focus:ring-blue-500 !focus:border-transparent"
+                    containerClass="!w-full"
+                    buttonClass="!border !border-gray-300 !rounded-l-lg"
+                    dropdownClass="!rounded-lg"
+                    placeholder="Enter phone number"
+                    required
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-3">Resume/CV</label>
                 
                 {/* Advanced Resume Upload Section */}
                 <div className="space-y-4">
@@ -315,7 +560,7 @@ export default function SignupSteps({
                     }}
                   >
                     <div className="flex flex-col items-center space-y-3">
-                      <div className="w-16 h-16 bg-gradient-to-br from-blue-100 to-purple-100 rounded-full flex items-center justify-center">
+                      <div className="w-16 h-16 bg-linear-to-br from-blue-100 to-purple-100 rounded-full flex items-center justify-center">
                         <svg className="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                         </svg>
@@ -377,24 +622,33 @@ export default function SignupSteps({
                     </div>
                   )}
                 </div>
+                </div>
               </div>
             )}
           </div>
+
+          {error && (
+            <div className="mt-6 p-3 bg-red-50 border border-red-200 rounded-lg">
+              <p className="text-red-600 text-sm">{error}</p>
+            </div>
+          )}
 
           <div className="mt-8 flex gap-4">
             <button
               type="button"
               onClick={onPrevStep}
-              className="flex-1 bg-gray-100 text-gray-700 py-3 rounded-lg font-medium hover:bg-gray-200 transition-colors flex items-center justify-center"
+              disabled={isLoading}
+              className="flex-1 bg-gray-100 text-gray-700 py-3 rounded-lg font-medium hover:bg-gray-200 transition-colors flex items-center justify-center disabled:bg-gray-50 disabled:cursor-not-allowed"
             >
               <FiArrowLeft className="w-5 h-5 mr-2" />
               Back
             </button>
             <button
               type="submit"
-              className="flex-1 bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors flex items-center justify-center"
+              disabled={isLoading}
+              className="flex-1 bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors flex items-center justify-center disabled:bg-blue-300 disabled:cursor-not-allowed"
             >
-              Complete Signup
+              {isLoading ? 'Registering...' : 'Complete Signup'}
               <FiArrowRight className="w-5 h-5 ml-2" />
             </button>
           </div>

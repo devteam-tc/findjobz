@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { FiMail } from "react-icons/fi";
 
-export default function Verify({ onVerify, onBack, countdown = 30, canResend = false, onResendCode }) {
+export default function Verify({ onVerify, onBack, countdown = 300, canResend = false, onResendCode, email, isLoading, error }) {
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
 
   const handleChange = (value, index) => {
@@ -63,9 +63,15 @@ export default function Verify({ onVerify, onBack, countdown = 30, canResend = f
           <p className="text-gray-500 text-sm mt-2">
             We sent a 6-digit code to <br />
             <span className="text-blue-600 font-medium">
-              Amit097@gmail.com
+              {email || 'your email'}
             </span>
           </p>
+
+          {error && (
+            <div className="mt-3 p-3 bg-red-50 border border-red-200 rounded-lg">
+              <p className="text-red-600 text-sm">{error}</p>
+            </div>
+          )}
 
           <form onSubmit={handleSubmit}>
             {/* OTP Inputs */}
@@ -84,15 +90,24 @@ export default function Verify({ onVerify, onBack, countdown = 30, canResend = f
             </div>
 
             <p className="text-sm text-gray-400 mt-3">
-              Resend code in <span className="text-blue-500">{countdown}s</span>
+              Didn&apos;t receive code?{' '}
+              <button
+                type="button"
+                onClick={handleResend}
+                disabled={!canResend || isLoading}
+                className={`font-medium ${canResend && !isLoading ? 'text-blue-500 hover:text-blue-600 cursor-pointer' : 'text-gray-400 cursor-not-allowed'}`}
+              >
+                {isLoading ? 'Sending...' : `Resend Code ${countdown > 0 && `in ${countdown}s`}`}
+              </button>
             </p>
 
             {/* Button */}
-            <button 
+            <button
               type="submit"
-              className="mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-medium transition"
+              disabled={isLoading}
+              className="mt-6 w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white py-3 rounded-lg font-medium transition"
             >
-              Verify & Continue →
+              {isLoading ? 'Verifying...' : 'Verify & Continue →'}
             </button>
           </form>
         </div>

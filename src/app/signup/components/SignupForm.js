@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FiArrowLeft } from "react-icons/fi";
 import SignupSteps from './SignupSteps';
 
-export default function SignupForm({ 
+export default function SignupForm({
   currentStep,
   formData,
   handleChange,
@@ -12,7 +12,9 @@ export default function SignupForm({
   onNextStep,
   onPrevStep,
   onCompleteSetup,
-  currentMainStage
+  currentMainStage,
+  isLoading,
+  error
 }) {
   return (
     <div className="flex flex-col lg:flex-row bg-white p-4 sm:p-6 lg:p-8 gap-6 lg:gap-8 min-h-screen">
@@ -103,6 +105,8 @@ export default function SignupForm({
             onNextStep={onNextStep}
             onPrevStep={onPrevStep}
             onCompleteSetup={onCompleteSetup}
+            isLoading={isLoading}
+            error={error}
           />
 
           {currentStep === 1 && (

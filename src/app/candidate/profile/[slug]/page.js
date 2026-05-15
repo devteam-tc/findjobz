@@ -80,13 +80,9 @@ export default function ProfileSlugPage({ params }) {
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
           <div className="flex items-start gap-6">
             <div className="relative">
-              <Image
-                src="/alex-rivera.png"
-                alt="Profile"
-                width={120}
-                height={120}
-                className="rounded-full border-4 border-gray-200"
-              />
+              <div className="w-30 h-30 bg-gray-300 rounded-full border-4 border-gray-200 flex items-center justify-center">
+                <span className="text-gray-600 text-2xl font-bold">AR</span>
+              </div>
               <div className="absolute bottom-0 right-0 bg-green-500 w-6 h-6 rounded-full border-2 border-white"></div>
             </div>
             <div className="flex-1">
