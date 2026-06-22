@@ -174,7 +174,8 @@ export const completeCandidateRegistration = async (registrationData, resumeFile
 
     const data = await response.json();
     return data;
-  } catch (error) {
+  } catch (error) 
+  {
     console.error('Error completing candidate registration:', error);
     throw error;
   }
